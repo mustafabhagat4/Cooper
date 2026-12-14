@@ -739,7 +739,6 @@ renderWatchlist();
 renderCatalog();
 renderExplore();
 renderCollections();
-initGargantua();
 navigate();
 recommend(readBrief(), true);
 
