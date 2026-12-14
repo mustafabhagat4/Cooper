@@ -21,6 +21,7 @@ ASSETS = {
     "/cooper.css": ("cooper.css", "text/css; charset=utf-8"),
     "/cooper.js": ("cooper.js", "text/javascript; charset=utf-8"),
     "/cooper-share.png": ("cooper-share.png", "image/png"),
+    "/favicon.svg": ("favicon.svg", "image/svg+xml"),
 }
 TMDB_API = "https://api.themoviedb.org/3"
 TMDB_IMAGE = "https://image.tmdb.org/t/p"
@@ -267,6 +268,10 @@ class CooperHandler(BaseHTTPRequestHandler):
         filename, mime = asset
         body = (STATIC / filename).read_bytes()
         public_url = os.environ.get("COOPER_PUBLIC_URL", "").rstrip("/")
+        if not public_url:
+            host = self.headers.get("Host", "").split(":", 1)[0]
+            if host and host not in {"127.0.0.1", "localhost", "0.0.0.0"}:
+                public_url = f"https://{host}"
         if filename == "index.html":
             catalog = json.dumps(self.server.catalog).replace("<", "\\u003c")
             body = body.replace(b'type="application/json">[]', f'type="application/json">{catalog}'.encode())
