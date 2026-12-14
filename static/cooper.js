@@ -293,9 +293,9 @@ function initGargantua() {
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return fallback();
   const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const position=gl.getAttribLocation(program,"position"); const res=gl.getUniformLocation(program,"resolution"); const clock=gl.getUniformLocation(program,"time");
-  let frame=0; const resize=()=>{ const rect=canvas.getBoundingClientRect(); const ratio=Math.min(devicePixelRatio||1,1.5); canvas.width=Math.max(1,Math.floor(rect.width*ratio)); canvas.height=Math.max(1,Math.floor(rect.height*ratio)); gl.viewport(0,0,canvas.width,canvas.height); };
-  const render=(now)=>{ resize(); gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0); gl.uniform2f(res,canvas.width,canvas.height); gl.uniform1f(clock,now*.001); gl.drawArrays(gl.TRIANGLES,0,3); if(!reducedMotion) frame=requestAnimationFrame(render); };
-  addEventListener("resize",resize,{passive:true}); resize(); render(0); if(reducedMotion) cancelAnimationFrame(frame);
+  let frame=0; const resize=()=>{ const rect=canvas.getBoundingClientRect(); const ratio=Math.min(devicePixelRatio||1,1.5); const width=Math.max(1,Math.floor(rect.width*ratio)); const height=Math.max(1,Math.floor(rect.height*ratio)); if(canvas.width===width && canvas.height===height) return; canvas.width=width; canvas.height=height; gl.viewport(0,0,width,height); };
+  const render=(now)=>{ if(document.hidden) { frame=0; return; } resize(); gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0); gl.uniform2f(res,canvas.width,canvas.height); gl.uniform1f(clock,now*.001); gl.drawArrays(gl.TRIANGLES,0,3); if(!reducedMotion) frame=requestAnimationFrame(render); };
+  addEventListener("resize",resize,{passive:true}); document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !reducedMotion && !frame) frame=requestAnimationFrame(render); }); resize(); render(0); if(reducedMotion) cancelAnimationFrame(frame);
 }
 
 function renderConstellation(entry, related = catalogNeighbors(entry)) {
