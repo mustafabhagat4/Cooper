@@ -380,9 +380,13 @@ body::before { opacity: .09; }
 /* Gargantua: a transparent, procedural lensing field rather than a decorative card. */
 .orbit-stage { min-height: 500px; border: 0; background: transparent; overflow: visible; isolation: isolate; }
 .orbit-stage::before, .orbit-stage::after { display: none; }
-.gargantua-canvas { display: block; width: min(100%, 720px); height: min(500px, 42vw); min-height: 320px; margin: 0 auto; filter: saturate(.92) contrast(1.08); opacity: .98; }
+.gargantua-image { display: block; width: min(112%, 840px); height: auto; max-height: 500px; object-fit: contain; object-position: center; margin: 0 auto; mix-blend-mode: screen; filter: saturate(.9) contrast(1.04); opacity: .97; }
 .orbit-caption { bottom: 6px; left: 0; color: rgba(213, 190, 153, .62); }
-@media (max-width: 960px) { .orbit-stage { min-height: 390px; } .gargantua-canvas { width: min(100%, 720px); height: min(390px, 68vw); min-height: 270px; } }
-@media (max-width: 620px) { .orbit-stage { min-height: 300px; margin-inline: -10px; } .gargantua-canvas { width: 112%; height: 270px; min-height: 240px; margin-left: -6%; } .orbit-caption { left: 10px; bottom: 0; } }
-@media (prefers-reduced-motion: reduce) { .gargantua-canvas { filter: saturate(.86) contrast(1.04); } }
+@media (max-width: 960px) { .orbit-stage { min-height: 390px; } .gargantua-image { width: min(112%, 760px); max-height: 390px; } }
+@media (max-width: 620px) { .orbit-stage { min-height: 300px; margin-inline: -10px; } .gargantua-image { width: 118%; max-height: 300px; margin-left: -9%; } .orbit-caption { left: 10px; bottom: 0; } }
+
+/* Type system: Inter for interface text, Instrument Serif only for editorial display moments. */
+:root { --font-ui: "Inter", system-ui, sans-serif; --font-display: "Instrument Serif", Georgia, serif; }
+html, body, input, select, button { font-family: var(--font-ui); }
+h1, .question, .question-intro, .editorial dt, .constellation-heading h2, .collection-card h2, .explore-title-button, .explore-card h2, .hero-tile-veil strong { font-family: var(--font-display); }
 
