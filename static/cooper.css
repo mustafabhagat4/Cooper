@@ -377,3 +377,12 @@ body::before { opacity: .09; }
 @media (max-width: 960px) { .layout { grid-template-columns: 140px minmax(0, 1fr); } .discovery-frame { grid-template-columns: 1fr; min-height: auto; } .orbit-stage { min-height: 360px; order: -1; } .hero-shelf { width: min(78%, 450px); } }
 @media (max-width: 620px) { .shell { padding-inline: 16px; } .masthead { min-height: 74px; } .layout { grid-template-columns: 1fr; } .rail { position: static; padding: 12px 0 4px; gap: 16px; } .discovery-copy { padding: 42px 0 50px; } .orbit-stage { min-height: 300px; } .hero-shelf { width: 88%; } .hero-tile--1 { transform: translateY(14px); } .question-intro { font-size: clamp(3rem, 14vw, 4.6rem); } .feature { margin-top: 12px; } .feature-copy { padding: 20px; } .dossier-aside { padding: 24px 20px; } .collection-card { min-height: 360px; } }
 
+/* Gargantua: a transparent, procedural lensing field rather than a decorative card. */
+.orbit-stage { min-height: 500px; border: 0; background: transparent; overflow: visible; isolation: isolate; }
+.orbit-stage::before, .orbit-stage::after { display: none; }
+.gargantua-canvas { display: block; width: min(100%, 720px); height: min(500px, 42vw); min-height: 320px; margin: 0 auto; filter: saturate(.92) contrast(1.08); opacity: .98; }
+.orbit-caption { bottom: 6px; left: 0; color: rgba(213, 190, 153, .62); }
+@media (max-width: 960px) { .orbit-stage { min-height: 390px; } .gargantua-canvas { width: min(100%, 720px); height: min(390px, 68vw); min-height: 270px; } }
+@media (max-width: 620px) { .orbit-stage { min-height: 300px; margin-inline: -10px; } .gargantua-canvas { width: 112%; height: 270px; min-height: 240px; margin-left: -6%; } .orbit-caption { left: 10px; bottom: 0; } }
+@media (prefers-reduced-motion: reduce) { .gargantua-canvas { filter: saturate(.86) contrast(1.04); } }
+
