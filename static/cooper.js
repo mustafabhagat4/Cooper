@@ -5,7 +5,14 @@ const form = byId("brief-form");
 const feature = byId("feature");
 const status = byId("status");
 const storageKey = "cooper.watchlist.v1";
-const catalog = JSON.parse(byId("cooper-catalog").textContent);
+const catalog = (() => {
+  try {
+    const value = JSON.parse(byId("cooper-catalog").textContent);
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+})();
 let saved = [];
 let pick = null;
 let lastRequest = null;
