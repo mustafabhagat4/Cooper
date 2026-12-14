@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191713">
-  <title>Cooper — Cinema is a universe worth exploring</title>
-  <meta name="description" content="Find films and series through mood, craft and connection with Cooper.">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Cooper — Find your next film</title>
+  <meta name="description" content="Find your next film through mood, story and style.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cooper">
-  <meta property="og:title" content="Cooper — Cinema is a universe worth exploring">
-  <meta property="og:description" content="Find films and series through mood, craft and connection with Cooper.">
+  <meta property="og:title" content="Cooper — Find your next film">
+  <meta property="og:description" content="Find your next film through mood, story and style.">
   <meta property="og:image" content="/cooper-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -26,33 +26,36 @@
   <div class="shell">
     <header class="masthead">
       <a class="brand" href="#discover" aria-label="Cooper home"><span class="brand-mark" aria-hidden="true"></span>Cooper<span>.</span></a>
-      <p class="masthead-note">An observatory for cinema</p>
+      <nav class="rail" aria-label="Main navigation">
+        <a href="#discover" id="discover-link" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg><span>Discover</span></a>
+        <a href="#browse" id="browse-link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Browse</span></a>
+        <a href="#explore" id="explore-link"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 7v8M7 11h8"/></svg><span>Explore</span></a>
+        <a href="#collections" id="collections-link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 5V3h8v2M8 10h8M8 14h5"/></svg><span>Collections</span></a>
+        <a href="#watchlist" id="watchlist-link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Watchlist <span id="saved-count">0</span></span></a>
+      </nav>
       <button class="global-search" type="button" id="open-search" aria-label="Open global search"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search cinema</span><kbd>CTRL K</kbd></button>
     </header>
     <div class="layout">
-      <nav class="rail" aria-label="Main navigation">
-        <a href="#discover" id="discover-link" aria-current="page">For you</a>
-        <a href="#browse" id="browse-link">Browse</a>
-        <a href="#explore" id="explore-link">Explore</a>
-        <a href="#collections" id="collections-link">Collections</a>
-        <a href="#watchlist" id="watchlist-link">Watchlist <span id="saved-count">0</span></a>
-      </nav>
-
     <main>
       <section id="discover" aria-label="Find something to watch">
         <div class="discovery-frame">
           <div class="orbit-stage" aria-label="Gargantua gravitational lensing visual">
-            <img class="gargantua-image" src="/cooper-share.png?v=3" alt="Gargantua's luminous gravitationally lensed accretion disk" fetchpriority="high">
-            <span class="orbit-caption">01 / follow the connection</span>
+            <img class="gargantua-image" src="/gargantua.png?v=4" alt="Gargantua's luminous gravitationally lensed accretion disk" fetchpriority="high">
           </div>
           <div class="discovery-copy">
-            <p class="kicker">A deeper way into cinema</p>
-            <p class="question-intro">Start with a feeling, a form, or a question.</p>
+            <p class="kicker">COOPER · CINEMA DISCOVERY</p>
+            <h1 class="question-intro">Find your next film.</h1>
         <form id="brief-form">
-          <label class="question" for="brief">What are you in the mood for?</label>
+          <label class="question" for="brief">What would you like to watch?</label>
           <div class="search-line">
-            <input id="brief" name="brief" required maxlength="500" value="A city at night. Less romance.">
+            <input id="brief" name="brief" required maxlength="500" placeholder="A quiet city night, a mystery, a friendship…">
             <button class="primary" type="submit">Find my pick <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="brief-suggestions" aria-label="Try an example">
+            <span>Try</span>
+            <button type="button" data-query="A quiet city night">Quiet city night</button>
+            <button type="button" data-query="Gentle comedy about friendship">Gentle friendship comedy</button>
+            <button type="button" data-query="A slow journey through a place">A slow journey</button>
           </div>
           <div class="filters">
             <label>Format <select id="kind"><option value="">Movies &amp; TV</option><option value="film">Movies</option><option value="series">TV series</option></select></label>
@@ -63,6 +66,14 @@
         <p id="status" role="status" aria-live="polite"></p>
           </div>
         </div>
+        <section class="home-shelf" aria-labelledby="home-selection-title">
+          <div class="shelf-heading"><div><p class="kicker">A place to begin</p><h2 id="home-selection-title">From the Cooper collection</h2></div><a href="#browse">Browse all <span aria-hidden="true">→</span></a></div>
+          <div id="home-catalog" class="poster-rail"></div>
+        </section>
+        <section class="home-shelf home-shelf--quiet" aria-labelledby="home-quiet-title">
+          <div class="shelf-heading"><div><p class="kicker">Quiet, observant cinema</p><h2 id="home-quiet-title">Small moments, lasting feeling</h2></div><a href="#explore">Explore films <span aria-hidden="true">→</span></a></div>
+          <div id="home-quiet" class="poster-rail"></div>
+        </section>
         <article id="feature" class="feature" hidden>
           <div class="feature-copy">
             <div id="pick-art" class="pick-art" aria-label="Poster artwork"></div>
@@ -82,19 +93,19 @@
             <a id="source" class="source" target="_blank" rel="noopener">Film reference ↗</a>
           </div>
           <aside class="dossier-aside" aria-label="Catalog context">
-            <div id="tmdb-context" class="dossier-block" hidden><p class="eyebrow">TMDB context</p><p id="tmdb-overview" class="tmdb-overview"></p><div id="tmdb-meta" class="tmdb-meta"></div><div id="tmdb-details" class="tmdb-details"></div><a id="tmdb-link" class="tmdb-link" target="_blank" rel="noopener">Open on TMDB ↗</a></div>
-            <div class="dossier-block"><p class="eyebrow">Catalog signals</p><ul id="pick-signals" class="signal-list"></ul></div>
-            <div class="dossier-block"><p class="eyebrow">Nearby in the catalog</p><div id="related-items" class="related-list"></div></div>
+            <div id="tmdb-context" class="dossier-block" hidden><p class="eyebrow">Film details</p><p id="tmdb-overview" class="tmdb-overview"></p><div id="tmdb-meta" class="tmdb-meta"></div><div id="tmdb-details" class="tmdb-details"></div><a id="tmdb-link" class="tmdb-link" target="_blank" rel="noopener">Open on TMDB ↗</a></div>
+            <div class="dossier-block"><p class="eyebrow">Shared qualities</p><ul id="pick-signals" class="signal-list"></ul></div>
+            <div class="dossier-block"><p class="eyebrow">Related films and series</p><div id="related-items" class="related-list"></div></div>
           </aside>
         </article>
         <section id="constellation" class="constellation" aria-labelledby="constellation-title" hidden>
-          <div class="constellation-heading"><div><p class="kicker">Algorithmic proximity</p><h2 id="constellation-title">Film constellation</h2></div><p>Shared catalog signals, not documented influence.</p></div>
-          <div class="constellation-layout"><div class="constellation-map" aria-hidden="true"><svg id="constellation-map-svg" viewBox="0 0 800 420" role="presentation"></svg></div><div class="constellation-alternative"><p class="eyebrow">Accessible list</p><ol id="constellation-list"></ol></div></div>
+          <div class="constellation-heading"><div><p class="kicker">Related by shared qualities</p><h2 id="constellation-title">Films in conversation</h2></div><p>Shared catalogue themes suggest similarity, not documented influence.</p></div>
+          <div class="constellation-layout"><div class="constellation-map" aria-hidden="true"><svg id="constellation-map-svg" viewBox="0 0 800 420" role="presentation"></svg></div><div class="constellation-alternative"><p class="eyebrow">Related titles</p><ol id="constellation-list"></ol></div></div>
         </section>
       </section>
       <section id="browse" aria-labelledby="browse-title" hidden>
-        <div class="page-intro"><p class="kicker">The pilot catalog</p><h1 id="browse-title">Browse</h1><p>Move through the current selection by format, then open any title for its recommendation context.</p></div>
-        <div class="browse-summary"><span id="browse-count"></span><span class="mono-note">Artwork via TMDB</span></div>
+        <div class="page-intro"><p class="kicker">Films and series</p><h1 id="browse-title">Browse</h1><p>Browse the current Cooper collection by format.</p></div>
+        <div class="browse-summary"><span id="browse-count"></span><span class="mono-note">Posters and details via TMDB</span></div>
         <div class="browse-filters" role="group" aria-label="Catalog format">
           <button type="button" data-format="" aria-pressed="true">All titles</button>
           <button type="button" data-format="film" aria-pressed="false">Movies</button>
@@ -109,13 +120,13 @@
         <ul id="saved-items"></ul>
       </section>
       <section id="explore" aria-labelledby="explore-title" hidden>
-        <div class="page-intro"><p class="kicker">Open-ended discovery</p><h1 id="explore-title">Explore</h1><p>Browse by signal. Follow the next title.</p></div>
-        <div class="explore-toolbar" role="group" aria-label="Explore by catalog signal"><button type="button" data-explore="" aria-pressed="true">All signals</button><button type="button" data-explore="quiet" aria-pressed="false">Quiet</button><button type="button" data-explore="city" aria-pressed="false">City</button><button type="button" data-explore="connection" aria-pressed="false">Connection</button><button type="button" data-explore="journey" aria-pressed="false">Journey</button><button type="button" data-explore="mystery" aria-pressed="false">Mystery</button></div>
-        <div class="browse-summary"><span id="explore-count"></span><span class="mono-note">Catalog signals, not ratings</span></div>
+        <div class="page-intro"><p class="kicker">Choose a feeling or setting</p><h1 id="explore-title">Explore</h1><p>Find stories with a similar pace, place or mood.</p></div>
+        <div class="explore-toolbar" role="group" aria-label="Explore by feeling or setting"><button type="button" data-explore="" aria-pressed="true">All titles</button><button type="button" data-explore="quiet" aria-pressed="false">Quiet</button><button type="button" data-explore="city" aria-pressed="false">City</button><button type="button" data-explore="connection" aria-pressed="false">Friendship</button><button type="button" data-explore="journey" aria-pressed="false">Journey</button><button type="button" data-explore="mystery" aria-pressed="false">Mystery</button></div>
+        <div class="browse-summary"><span id="explore-count"></span></div>
         <div id="explore-grid" class="explore-grid"></div>
       </section>
       <section id="collections" aria-labelledby="collections-title" hidden>
-        <div class="page-intro"><p class="kicker">Editorial directions</p><h1 id="collections-title">Collections</h1><p>Intentional routes through this catalog.</p></div>
+        <div class="page-intro"><p class="kicker">Film Pulse selects</p><h1 id="collections-title">Collections</h1><p>Thoughtful routes through films and series in the Cooper collection.</p></div>
         <div id="collection-grid" class="collection-grid"></div>
       </section>
     </main>

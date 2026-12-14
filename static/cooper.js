@@ -25,6 +25,13 @@ const tmdbSearchCache = new Map();
 const tmdbDetailsCache = new Map();
 const tmdbDetailsPending = new Map();
 let searchSequence = 0;
+const artworkObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((records) => records.forEach((record) => {
+    if (!record.isIntersecting) return;
+    artworkObserver.unobserve(record.target);
+    hydrateArtwork(record.target.dataset.title, record.target);
+  }), { rootMargin: "280px 0px" })
+  : null;
 const collections = [
   { title: "City after dark", description: "Night streets and changing directions.", traits: ["city", "night"] },
   { title: "The art of the ordinary", description: "Routines and small gestures that shape a life.", traits: ["routine", "quiet"] },
@@ -45,9 +52,10 @@ function createArtwork(entry, className = "poster-frame") {
   const frame = document.createElement("div");
   frame.className = className;
   frame.dataset.state = "loading";
+  frame.dataset.title = JSON.stringify(entry);
   frame.setAttribute("aria-label", `${entry.title} artwork`);
   frame.textContent = entry.title;
-  queueMicrotask(() => hydrateArtwork(entry, frame));
+  queueMicrotask(() => artworkObserver ? artworkObserver.observe(frame) : hydrateArtwork(entry, frame));
   return frame;
 }
 
@@ -70,7 +78,8 @@ async function getTmdbData(entry) {
   return artwork;
 }
 
-async function hydrateArtwork(entry, frame, options = {}) {
+async function hydrateArtwork(entryInput, frame, options = {}) {
+  const entry = typeof entryInput === "string" ? JSON.parse(entryInput) : entryInput;
   const artwork = await getTmdbData(entry);
   if (!frame.isConnected) return;
   const source = options.backdrop ? artwork.backdrop || artwork.poster : artwork.poster;
@@ -231,78 +240,55 @@ function openCatalogEntry(entry) {
   heading.focus();
 }
 
-function initGargantua() {
-  const canvas = byId("gargantua-canvas");
-  if (!canvas) return;
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fallback = () => {
-    const context = canvas.getContext("2d");
-    if (!context) return;
-    const rect = canvas.getBoundingClientRect();
-    const ratio = Math.min(devicePixelRatio || 1, 1.5);
-    canvas.width = Math.max(1, rect.width * ratio);
-    canvas.height = Math.max(1, rect.height * ratio);
-    context.scale(ratio, ratio);
-    const w = rect.width;
-    const h = rect.height;
-    const glow = context.createRadialGradient(w / 2, h / 2, 8, w / 2, h / 2, w * .52);
-    glow.addColorStop(0, "#000000");
-    glow.addColorStop(.2, "#000000");
-    glow.addColorStop(.36, "rgba(255, 211, 136, .9)");
-    glow.addColorStop(.46, "rgba(218, 126, 45, .42)");
-    glow.addColorStop(1, "transparent");
-    context.fillStyle = glow;
-    context.fillRect(0, 0, w, h);
-    context.fillStyle = "#000";
-    context.beginPath();
-    context.ellipse(w / 2, h / 2, Math.min(w, h) * .18, Math.min(w, h) * .28, 0, 0, Math.PI * 2);
-    context.fill();
-  };
-  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
-  if (!gl) return fallback();
-  const vertex = `attribute vec2 position; void main(){ gl_Position=vec4(position,0.0,1.0); }`;
-  const fragment = `
-    precision mediump float;
-    uniform vec2 resolution;
-    uniform float time;
-    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y); }
-    float fbm(vec2 p){ float v=0.0,a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p=p*2.03+7.1; a*=.5; } return v; }
-    void main(){
-      vec2 uv=(gl_FragCoord.xy-.5*resolution.xy)/resolution.y;
-      float t=${reducedMotion ? "0.0" : "time"};
-      vec2 lens=uv;
-      float r=length(lens);
-      float bend=0.13/(r+.055);
-      lens.y += sign(lens.y)*bend*(1.0-smoothstep(.16,.72,r));
-      float diskR=length(vec2(lens.x*1.02,lens.y*.28));
-      float band=exp(-pow((diskR-.235)/.035,2.0));
-      float inner=exp(-pow((diskR-.31)/.13,2.0));
-      float turbulence=fbm(vec2(atan(lens.y,lens.x)*3.0+ t*.035, diskR*22.0-t*.12));
-      float filament=smoothstep(.34,.78,turbulence)*(.45+.55*noise(vec2(lens.x*45.0,lens.y*11.0)));
-      float disk=(band*1.45+inner*.42)*(.63+filament*.8);
-      float upper=exp(-pow((abs(lens.y)-.18)/.065,2.0))*exp(-pow(lens.x/.58,2.0));
-      float shadow=smoothstep(.145,.175,length(vec2(uv.x*1.03,uv.y*.78)));
-      float edge=smoothstep(.78,.24,r);
-      vec3 warm=mix(vec3(1.0,.66,.25),vec3(1.0,.94,.73),smoothstep(.14,.42,turbulence));
-      vec3 col=(disk*warm + upper*vec3(1.0,.78,.4)*.66)*edge;
-      col += upper*vec3(1.0,.93,.7)*.2;
-      col *= shadow;
-      col += vec3(.0025,.002,.0015)*smoothstep(.9,.15,r);
-      float alpha=clamp(max(max(col.r,col.g),col.b)*1.25,0.0,.96);
-      gl_FragColor=vec4(col,alpha);
-    }`;
-  const compile = (type, source) => { const shader=gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader); return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null; };
-  const program=gl.createProgram();
-  const vs=compile(gl.VERTEX_SHADER,vertex); const fs=compile(gl.FRAGMENT_SHADER,fragment);
-  if (!vs || !fs) return fallback();
-  gl.attachShader(program,vs); gl.attachShader(program,fs); gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return fallback();
-  const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const position=gl.getAttribLocation(program,"position"); const res=gl.getUniformLocation(program,"resolution"); const clock=gl.getUniformLocation(program,"time");
-  let frame=0; const resize=()=>{ const rect=canvas.getBoundingClientRect(); const ratio=Math.min(devicePixelRatio||1,1.5); const width=Math.max(1,Math.floor(rect.width*ratio)); const height=Math.max(1,Math.floor(rect.height*ratio)); if(canvas.width===width && canvas.height===height) return; canvas.width=width; canvas.height=height; gl.viewport(0,0,width,height); };
-  const render=(now)=>{ if(document.hidden) { frame=0; return; } resize(); gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0); gl.uniform2f(res,canvas.width,canvas.height); gl.uniform1f(clock,now*.001); gl.drawArrays(gl.TRIANGLES,0,3); if(!reducedMotion) frame=requestAnimationFrame(render); };
-  addEventListener("resize",resize,{passive:true}); document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !reducedMotion && !frame) frame=requestAnimationFrame(render); }); resize(); render(0); if(reducedMotion) cancelAnimationFrame(frame);
+function createPosterCard(entry, options = {}) {
+  const card = document.createElement("article");
+  card.className = options.className || "poster-card";
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "poster-open";
+  open.setAttribute("aria-label", `Open ${entry.title}, ${entry.year}`);
+  open.append(createArtwork(entry));
+  const title = document.createElement("span");
+  title.className = "poster-title";
+  title.textContent = entry.title;
+  const meta = document.createElement("span");
+  meta.className = "poster-meta";
+  meta.textContent = `${entry.year} · ${entry.kind === "series" ? "TV series" : "Film"}${entry.minutes ? ` · ${entry.minutes} min` : ""}`;
+  open.append(title, meta);
+  open.addEventListener("click", () => openCatalogEntry(entry));
+  card.append(open);
+  if (options.save !== false) {
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "poster-save";
+    save.setAttribute("aria-label", `${isSaved(entry) ? "Remove" : "Add"} ${entry.title} ${isSaved(entry) ? "from" : "to"} watchlist`);
+    save.setAttribute("aria-pressed", String(isSaved(entry)));
+    save.textContent = isSaved(entry) ? "✓" : "+";
+    save.addEventListener("click", () => {
+      toggleSaved(entry);
+      save.setAttribute("aria-pressed", String(isSaved(entry)));
+      save.setAttribute("aria-label", `${isSaved(entry) ? "Remove" : "Add"} ${entry.title} ${isSaved(entry) ? "from" : "to"} watchlist`);
+      save.textContent = isSaved(entry) ? "✓" : "+";
+    });
+    card.append(save);
+  }
+  if (options.reason && entry.reason) {
+    const reason = document.createElement("p");
+    reason.className = "poster-reason";
+    reason.textContent = entry.reason;
+    card.append(reason);
+  }
+  return card;
+}
+
+function renderHomeShelves() {
+  const first = catalog.slice(0, 8);
+  const quiet = catalog.filter((entry) => entry.traits?.quiet).slice(0, 8);
+  byId("home-catalog").replaceChildren(...first.map((entry) => createPosterCard(entry)));
+  byId("home-quiet").replaceChildren(...quiet.map((entry) => createPosterCard(entry)));
+  byId("home-selection-title").textContent = first.length ? "From the Cooper collection" : "Films to explore";
+  byId("home-quiet-title").textContent = quiet.length ? "Small moments, lasting feeling" : "Take a closer look";
+  byId("home-quiet-title").closest(".home-shelf").hidden = !quiet.length;
 }
 
 function renderConstellation(entry, related = catalogNeighbors(entry)) {
@@ -424,36 +410,7 @@ function renderPick(entry, traits = []) {
 function renderCatalog() {
   const tiles = catalog.filter(entry => !browseFormat || entry.kind === browseFormat).map(entry => {
     const tile = document.createElement("li");
-    const button = document.createElement("a");
-    button.href = "#discover";
-    button.className = "catalog-tile";
-    button.append(createArtwork(entry));
-    const index = document.createElement("span");
-    index.className = "tile-index";
-    index.textContent = String(catalog.indexOf(entry) + 1).padStart(2, "0");
-    const title = document.createElement("span");
-    title.className = "tile-title";
-    title.textContent = entry.title;
-    const reason = document.createElement("span");
-    reason.className = "tile-reason";
-    reason.textContent = entry.reason;
-    const details = document.createElement("span");
-    details.className = "tile-details";
-    details.textContent = `${entry.year} · ${entry.kind === "series" ? "TV series" : "Movie"} · ${entry.minutes} min`;
-    button.append(index, title, reason, details);
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      if (busy) return;
-      lastRequest = null;
-      renderPick(entry);
-      showStatus("");
-      location.hash = "#discover";
-      navigate();
-      const heading = byId("pick-title");
-      heading.tabIndex = -1;
-      heading.focus();
-    });
-    tile.append(button);
+    tile.append(createPosterCard(entry));
     return tile;
   });
   byId("catalog-items").replaceChildren(...tiles);
@@ -498,28 +455,7 @@ function renderCollections() {
 function renderExplore() {
   const grid = byId("explore-grid");
   const entries = catalog.filter((entry) => !exploreTrait || entry.traits?.[exploreTrait]);
-  grid.replaceChildren(...entries.map((entry, index) => {
-    const card = document.createElement("article");
-    card.className = "explore-card";
-    const indexLabel = document.createElement("span");
-    indexLabel.className = "explore-index";
-    indexLabel.textContent = `${String(index + 1).padStart(2, "0")} / ${entry.kind === "series" ? "SERIES" : "FILM"}`;
-    card.append(createArtwork(entry));
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "explore-title-button";
-    button.textContent = entry.title;
-    const reason = document.createElement("p");
-    reason.textContent = entry.reason;
-    const meta = document.createElement("div");
-    meta.className = "explore-meta";
-    meta.innerHTML = `<span>${entry.year}</span><span>${entry.minutes} min</span>`;
-    button.addEventListener("click", () => {
-      openCatalogEntry(entry);
-    });
-    card.append(indexLabel, button, reason, meta);
-    return card;
-  }));
+  grid.replaceChildren(...entries.map((entry) => createPosterCard(entry, { className: "explore-card", reason: true })));
   byId("explore-count").textContent = `${entries.length} ${entries.length === 1 ? "title" : "titles"}`;
 }
 
@@ -535,7 +471,12 @@ async function recommend(request, initial = false) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
     });
-    const result = await response.json();
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("Cooper couldn’t reach the recommendation service. Please try again in a moment.");
+    }
     if (!response.ok) throw new Error(result.error ?? "Cooper couldn’t read that request.");
     if (!result.pick) {
       showStatus(feature.hidden
@@ -562,6 +503,13 @@ function readBrief() {
     excluded: [],
   };
 }
+
+document.querySelectorAll("[data-query]").forEach((button) => {
+  button.addEventListener("click", () => {
+    byId("brief").value = button.dataset.query;
+    byId("brief").focus();
+  });
+});
 
 function navigate() {
   const section = ["#browse", "#watchlist", "#collections", "#explore"].includes(location.hash) ? location.hash.slice(1) : "discover";
@@ -615,13 +563,14 @@ async function searchTmdb(query) {
   if (tmdbSearchCache.has(key)) return tmdbSearchCache.get(key);
   const params = new URLSearchParams({ query: key });
   const result = await fetch(`/api/tmdb/search?${params}`)
-    .then((response) => response.ok ? response.json() : { results: [] })
-    .catch(() => ({ results: [] }));
+    .then(async (response) => response.ok ? response.json() : { results: [], error: true })
+    .catch(() => ({ results: [], error: true }));
   tmdbSearchCache.set(key, result);
   return result;
 }
 
 function openSearchEntry(entry) {
+  rememberSearch(globalSearchInput.value);
   searchDialog.close();
   lastRequest = null;
   renderPick(entry);
@@ -676,6 +625,20 @@ function appendSearchResult(entry, remote = false) {
   globalSearchResults.append(result);
 }
 
+const recentSearchKey = "cooper.search.recent.v1";
+function recentSearches() {
+  try {
+    const values = JSON.parse(localStorage.getItem(recentSearchKey) || "[]");
+    return Array.isArray(values) ? values.filter((value) => typeof value === "string").slice(0, 5) : [];
+  } catch { return []; }
+}
+function rememberSearch(value) {
+  const query = value.trim().slice(0, 100);
+  if (!query) return;
+  const values = [query, ...recentSearches().filter((item) => item.toLowerCase() !== query.toLowerCase())].slice(0, 5);
+  try { localStorage.setItem(recentSearchKey, JSON.stringify(values)); } catch { /* Search remains available without storage. */ }
+}
+
 async function renderSearchResults(query = "") {
   const sequence = ++searchSequence;
   const normalized = query.trim().toLowerCase();
@@ -684,6 +647,24 @@ async function renderSearchResults(query = "") {
     return `${entry.title} ${entry.reason} ${Object.keys(entry.traits).join(" ")}`.toLowerCase().includes(normalized);
   }).slice(0, 8);
   globalSearchResults.replaceChildren();
+  if (!normalized) {
+    const recent = recentSearches();
+    if (recent.length) {
+      appendSearchLabel("Recent searches");
+      recent.forEach((term) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "search-result search-recent";
+        button.textContent = term;
+        button.addEventListener("click", () => {
+          globalSearchInput.value = term;
+          renderSearchResults(term);
+          globalSearchInput.focus();
+        });
+        globalSearchResults.append(button);
+      });
+    }
+  }
   if (localResults.length) {
     appendSearchLabel("Cooper catalog");
     localResults.forEach((entry) => appendSearchResult(entry));
@@ -710,13 +691,37 @@ async function renderSearchResults(query = "") {
     appendSearchLabel("From TMDB");
     remoteResults.forEach((entry) => appendSearchResult(entry, true));
   }
+  if ((remote.error || remote.configured === false) && localResults.length) {
+    const note = document.createElement("p");
+    note.className = "search-empty";
+    note.textContent = remote.error
+      ? "TMDB is temporarily unavailable; showing matching Cooper titles."
+      : "TMDB search is not connected; showing Cooper titles.";
+    globalSearchResults.append(note);
+  }
   if (!localResults.length && !remoteResults.length) {
     const empty = document.createElement("p");
-    empty.textContent = "No Cooper or TMDB title matches that search.";
+    empty.textContent = remote.error
+      ? "TMDB search is temporarily unavailable. Try again shortly."
+      : remote.configured === false
+        ? "TMDB search is not connected. Check the app’s TMDB setup."
+        : "No Cooper or TMDB title matches that search.";
     empty.className = "search-empty";
     globalSearchResults.append(empty);
   }
 }
+
+globalSearchInput.addEventListener("keydown", (event) => {
+  const results = [...globalSearchResults.querySelectorAll("button.search-result")];
+  if (!results.length || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+  event.preventDefault();
+  const active = results.findIndex((item) => item.getAttribute("aria-selected") === "true");
+  const next = event.key === "ArrowDown"
+    ? (active + 1) % results.length
+    : (active <= 0 ? results.length - 1 : active - 1);
+  results.forEach((item, index) => item.setAttribute("aria-selected", String(index === next)));
+  results[next].scrollIntoView({ block: "nearest" });
+});
 
 byId("open-search").addEventListener("click", () => {
   searchDialog.showModal();
@@ -732,7 +737,8 @@ globalSearchInput.addEventListener("input", () => {
 });
 byId("global-search-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  globalSearchResults.querySelector("button")?.click();
+  const selected = globalSearchResults.querySelector('button[aria-selected="true"]');
+  (selected || globalSearchResults.querySelector(".search-result:not(.search-recent)"))?.click();
 });
 window.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -746,6 +752,6 @@ renderWatchlist();
 renderCatalog();
 renderExplore();
 renderCollections();
+renderHomeShelves();
 navigate();
-recommend(readBrief(), true);
 
