@@ -1,0 +1,50 @@
+name: Cooper checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Cooper
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Compile Python modules
+        run: python -m py_compile server.py film_pulse.py
+
+      - name: Check JavaScript syntax
+        run: node --check static/cooper.js
+
+      - name: Smoke-test health endpoint
+        run: |
+          python - <<'PY'
+          import threading
+          import urllib.request
+          from http.server import ThreadingHTTPServer
+          from server import CooperHandler
+
+          server = ThreadingHTTPServer(("127.0.0.1", 0), CooperHandler)
+          server.catalog = []
+          thread = threading.Thread(target=server.serve_forever)
+          thread.start()
+          try:
+              url = f"http://127.0.0.1:{server.server_port}/healthz"
+              body = urllib.request.urlopen(url, timeout=5).read().decode()
+              assert '"ok": true' in body
+          finally:
+              server.shutdown()
+              thread.join()
+          PY
+
