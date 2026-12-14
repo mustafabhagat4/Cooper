@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.tmdb-token
+cooper-server*.log
+phase*-checks/
+.DS_Store
+Thumbs.db
+.vscode/
+

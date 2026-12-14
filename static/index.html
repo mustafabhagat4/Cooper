@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191713">
+  <title>Cooper — Cinema is a universe worth exploring</title>
+  <meta name="description" content="Find films and series through mood, craft and connection with Cooper.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cooper">
+  <meta property="og:title" content="Cooper — Cinema is a universe worth exploring">
+  <meta property="og:description" content="Find films and series through mood, craft and connection with Cooper.">
+  <meta property="og:image" content="/cooper-share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cooper wordmark with the words Find a movie or show for tonight">
+  <meta name="twitter:card" content="summary_large_image">
+  <script id="cooper-catalog" type="application/json">[]</script>
+  <link rel="stylesheet" href="/cooper.css">
+  <script defer src="/cooper.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#discover" aria-label="Cooper home"><span class="brand-mark" aria-hidden="true"></span>Cooper<span>.</span></a>
+      <p class="masthead-note">An observatory for cinema</p>
+      <button class="global-search" type="button" id="open-search" aria-label="Open global search"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search cinema</span><kbd>CTRL K</kbd></button>
+    </header>
+    <div class="layout">
+      <nav class="rail" aria-label="Main navigation">
+        <a href="#discover" id="discover-link" aria-current="page">For you</a>
+        <a href="#browse" id="browse-link">Browse</a>
+        <a href="#explore" id="explore-link">Explore</a>
+        <a href="#collections" id="collections-link">Collections</a>
+        <a href="#watchlist" id="watchlist-link">Watchlist <span id="saved-count">0</span></a>
+      </nav>
+
+    <main>
+      <section id="discover" aria-label="Find something to watch">
+        <div class="discovery-frame">
+          <div class="orbit-stage" aria-hidden="true"><div class="orbit"><span class="orbit-node"></span><span class="orbit-node orbit-node--two"></span><span class="orbit-core"></span></div><span class="orbit-caption">01 / follow the connection</span></div>
+          <div class="discovery-copy">
+            <p class="kicker">A deeper way into cinema</p>
+            <p class="question-intro">Start with a feeling, a form, or a question.</p>
+        <form id="brief-form">
+          <label class="question" for="brief">What are you in the mood for?</label>
+          <div class="search-line">
+            <input id="brief" name="brief" required maxlength="500" value="A city at night. Less romance.">
+            <button class="primary" type="submit">Find my pick <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="filters">
+            <label>Format <select id="kind"><option value="">Movies &amp; TV</option><option value="film">Movies</option><option value="series">TV series</option></select></label>
+            <label for="limit">Max minutes <input id="limit" type="number" min="1" max="600" placeholder="Any"></label>
+            <span id="runtime-note">TV limit applies to the premiere.</span>
+          </div>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <article id="feature" class="feature" hidden>
+          <div class="feature-copy">
+            <div id="pick-art" class="pick-art" aria-label="Poster artwork"></div>
+            <p class="eyebrow">Tonight’s pick</p>
+            <h1 id="pick-title"></h1>
+            <p class="meta" id="pick-meta"></p>
+            <dl class="editorial">
+              <div><dt>Why it fits</dt><dd id="pick-reason"></dd></div>
+              <div><dt>The trade-off</dt><dd id="pick-tradeoff"></dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" id="save" class="primary" aria-pressed="false">Save pick</button>
+              <button type="button" id="calmer">Make it calmer</button>
+              <button type="button" id="another">Another pick</button>
+              <button type="button" id="open-constellation" class="constellation-trigger">Open constellation</button>
+            </div>
+            <a id="source" class="source" target="_blank" rel="noopener">Film reference ↗</a>
+          </div>
+          <aside class="dossier-aside" aria-label="Catalog context">
+            <div id="tmdb-context" class="dossier-block" hidden><p class="eyebrow">TMDB context</p><p id="tmdb-overview" class="tmdb-overview"></p><div id="tmdb-meta" class="tmdb-meta"></div><div id="tmdb-details" class="tmdb-details"></div><a id="tmdb-link" class="tmdb-link" target="_blank" rel="noopener">Open on TMDB ↗</a></div>
+            <div class="dossier-block"><p class="eyebrow">Catalog signals</p><ul id="pick-signals" class="signal-list"></ul></div>
+            <div class="dossier-block"><p class="eyebrow">Nearby in the catalog</p><div id="related-items" class="related-list"></div></div>
+          </aside>
+        </article>
+        <section id="constellation" class="constellation" aria-labelledby="constellation-title" hidden>
+          <div class="constellation-heading"><div><p class="kicker">Algorithmic proximity</p><h2 id="constellation-title">Film constellation</h2></div><p>Shared catalog signals, not documented influence.</p></div>
+          <div class="constellation-layout"><div class="constellation-map" aria-hidden="true"><svg id="constellation-map-svg" viewBox="0 0 800 420" role="presentation"></svg></div><div class="constellation-alternative"><p class="eyebrow">Accessible list</p><ol id="constellation-list"></ol></div></div>
+        </section>
+      </section>
+      <section id="browse" aria-labelledby="browse-title" hidden>
+        <div class="page-intro"><p class="kicker">The pilot catalog</p><h1 id="browse-title">Browse</h1><p>Move through the current selection by format, then open any title for its recommendation context.</p></div>
+        <div class="browse-summary"><span id="browse-count"></span><span class="mono-note">Artwork via TMDB</span></div>
+        <div class="browse-filters" role="group" aria-label="Catalog format">
+          <button type="button" data-format="" aria-pressed="true">All titles</button>
+          <button type="button" data-format="film" aria-pressed="false">Movies</button>
+          <button type="button" data-format="series" aria-pressed="false">TV series</button>
+        </div>
+        <ul id="catalog-items" class="catalog-grid"></ul>
+      </section>
+      <section id="watchlist" aria-label="Watchlist" hidden>
+        <div class="page-intro"><p class="kicker">Your saved cinema</p><h1>Watchlist</h1><p>A quiet place for the films and series you want to return to.</p></div>
+        <div class="browse-summary"><span id="watchlist-count"></span><span class="mono-note">Stored in this browser</span></div>
+        <p id="empty-watchlist">Save a pick to find it here later.</p>
+        <ul id="saved-items"></ul>
+      </section>
+      <section id="explore" aria-labelledby="explore-title" hidden>
+        <div class="page-intro"><p class="kicker">Open-ended discovery</p><h1 id="explore-title">Explore</h1><p>Browse by signal. Follow the next title.</p></div>
+        <div class="explore-toolbar" role="group" aria-label="Explore by catalog signal"><button type="button" data-explore="" aria-pressed="true">All signals</button><button type="button" data-explore="quiet" aria-pressed="false">Quiet</button><button type="button" data-explore="city" aria-pressed="false">City</button><button type="button" data-explore="connection" aria-pressed="false">Connection</button><button type="button" data-explore="journey" aria-pressed="false">Journey</button><button type="button" data-explore="mystery" aria-pressed="false">Mystery</button></div>
+        <div class="browse-summary"><span id="explore-count"></span><span class="mono-note">Catalog signals, not ratings</span></div>
+        <div id="explore-grid" class="explore-grid"></div>
+      </section>
+      <section id="collections" aria-labelledby="collections-title" hidden>
+        <div class="page-intro"><p class="kicker">Editorial directions</p><h1 id="collections-title">Collections</h1><p>Intentional routes through this catalog.</p></div>
+        <div id="collection-grid" class="collection-grid"></div>
+      </section>
+    </main>
+    </div>
+  </div>
+  <footer class="tmdb-credit">This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+  <dialog id="search-dialog" class="search-dialog"><button id="close-search" class="dialog-close" type="button" aria-label="Close search">×</button><form id="global-search-form"><input id="global-search-input" autocomplete="off" placeholder="Search a film, feeling or theme…" aria-label="Search cinema"><span>ESC</span></form><div id="global-search-results" class="search-results"></div></dialog>
+</body>
+</html>
+
