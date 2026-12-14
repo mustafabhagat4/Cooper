@@ -214,6 +214,40 @@ function catalogNeighbors(entry) {
   }).sort((a, b) => b.shared - a.shared).filter(({ shared }) => shared > 0).slice(0, 3);
 }
 
+function openCatalogEntry(entry) {
+  lastRequest = null;
+  renderPick(entry);
+  location.hash = "#discover";
+  navigate();
+  const heading = byId("pick-title");
+  heading.tabIndex = -1;
+  heading.focus();
+}
+
+function renderHeroShelf() {
+  const shelf = byId("hero-shelf");
+  if (!shelf) return;
+  const featured = catalog.slice(0, 3);
+  shelf.replaceChildren(...featured.map((entry, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `hero-tile hero-tile--${index + 1}`;
+    card.setAttribute("aria-label", `Open ${entry.title}`);
+    card.append(createArtwork(entry, "hero-tile-art"));
+    const veil = document.createElement("span");
+    veil.className = "hero-tile-veil";
+    const label = document.createElement("span");
+    label.className = "hero-tile-label";
+    label.textContent = `${String(index + 1).padStart(2, "0")} / ${entry.kind === "series" ? "series" : "film"}`;
+    const title = document.createElement("strong");
+    title.textContent = entry.title;
+    veil.append(label, title);
+    card.append(veil);
+    card.addEventListener("click", () => openCatalogEntry(entry));
+    return card;
+  }));
+}
+
 function renderConstellation(entry, related = catalogNeighbors(entry)) {
   const svg = byId("constellation-map-svg");
   const list = byId("constellation-list");
@@ -395,18 +429,11 @@ function renderCollections() {
       const meta = document.createElement("small");
       meta.textContent = `${entry.year} · ${entry.kind === "series" ? "Series" : "Film"}`;
       button.append(title, meta);
-      button.addEventListener("click", () => {
-        lastRequest = null;
-        renderPick(entry);
-        location.hash = "#discover";
-        navigate();
-        byId("pick-title").tabIndex = -1;
-        byId("pick-title").focus();
-      });
+      button.addEventListener("click", () => openCatalogEntry(entry));
       item.append(button);
       list.append(item);
     });
-    card.append(indexLabel, heading, description, list);
+    card.append(createArtwork(entries[0], "collection-art"), indexLabel, heading, description, list);
     grid.append(card);
   });
 }
@@ -431,12 +458,7 @@ function renderExplore() {
     meta.className = "explore-meta";
     meta.innerHTML = `<span>${entry.year}</span><span>${entry.minutes} min</span>`;
     button.addEventListener("click", () => {
-      lastRequest = null;
-      renderPick(entry);
-      location.hash = "#discover";
-      navigate();
-      byId("pick-title").tabIndex = -1;
-      byId("pick-title").focus();
+      openCatalogEntry(entry);
     });
     card.append(indexLabel, button, reason, meta);
     return card;
@@ -667,6 +689,7 @@ renderWatchlist();
 renderCatalog();
 renderExplore();
 renderCollections();
+renderHeroShelf();
 navigate();
 recommend(readBrief(), true);
 
