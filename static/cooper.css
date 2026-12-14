@@ -53,7 +53,7 @@ a { color: inherit; }
 .global-search kbd { padding: 3px 6px; color: var(--quiet); font: 500 var(--text-xs)/1 var(--font-ui); border: 1px solid var(--rule); border-radius: 4px; }
 .layout, main { min-width: 0; }
 .discovery-frame { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.orbit-stage { position: relative; display: grid; width: min(100%, 900px); height: clamp(190px, 24vw, 300px); place-items: center; overflow: hidden; }
+.orbit-stage { position: relative; display: grid; width: min(100%, 960px); height: clamp(230px, 28vw, 340px); place-items: center; overflow: hidden; }
 .gargantua-image { display: block; width: min(100%, 780px); height: 100%; object-fit: contain; object-position: center; mix-blend-mode: screen; }
 .discovery-copy { width: min(100%, 760px); padding: 4px 0 30px; }
 .kicker { margin: 0 0 9px; color: var(--amber); font-size: var(--text-xs); font-weight: 600; letter-spacing: .045em; }
@@ -220,7 +220,7 @@ a { color: inherit; }
   .rail a { min-width: 0; min-height: 52px; flex-direction: column; justify-content: center; gap: 2px; padding: 3px 1px; font-size: 10px; line-height: 1.2; }
   .rail a svg { width: 18px; height: 18px; }
   #saved-count { font-size: 10px; }
-  .orbit-stage { height: clamp(160px, 48vw, 210px); }
+  .orbit-stage { height: clamp(180px, 55vw, 220px); }
   .gargantua-image { width: 115%; max-width: none; }
   .discovery-copy { padding: 3px 0 24px; }
   .question-intro { font-size: clamp(2.7rem, 12vw, 3.6rem); }
