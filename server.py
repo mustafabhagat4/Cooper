@@ -21,6 +21,7 @@ ASSETS = {
     "/cooper.css": ("cooper.css", "text/css; charset=utf-8"),
     "/cooper.js": ("cooper.js", "text/javascript; charset=utf-8"),
     "/cooper-share.png": ("cooper-share.png", "image/png"),
+    "/gargantua.png": ("gargantua.png", "image/png"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
 }
 TMDB_API = "https://api.themoviedb.org/3"
