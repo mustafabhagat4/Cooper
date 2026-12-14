@@ -224,28 +224,78 @@ function openCatalogEntry(entry) {
   heading.focus();
 }
 
-function renderHeroShelf() {
-  const shelf = byId("hero-shelf");
-  if (!shelf) return;
-  const featured = catalog.slice(0, 3);
-  shelf.replaceChildren(...featured.map((entry, index) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = `hero-tile hero-tile--${index + 1}`;
-    card.setAttribute("aria-label", `Open ${entry.title}`);
-    card.append(createArtwork(entry, "hero-tile-art"));
-    const veil = document.createElement("span");
-    veil.className = "hero-tile-veil";
-    const label = document.createElement("span");
-    label.className = "hero-tile-label";
-    label.textContent = `${String(index + 1).padStart(2, "0")} / ${entry.kind === "series" ? "series" : "film"}`;
-    const title = document.createElement("strong");
-    title.textContent = entry.title;
-    veil.append(label, title);
-    card.append(veil);
-    card.addEventListener("click", () => openCatalogEntry(entry));
-    return card;
-  }));
+function initGargantua() {
+  const canvas = byId("gargantua-canvas");
+  if (!canvas) return;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fallback = () => {
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    const rect = canvas.getBoundingClientRect();
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.max(1, rect.width * ratio);
+    canvas.height = Math.max(1, rect.height * ratio);
+    context.scale(ratio, ratio);
+    const w = rect.width;
+    const h = rect.height;
+    const glow = context.createRadialGradient(w / 2, h / 2, 8, w / 2, h / 2, w * .52);
+    glow.addColorStop(0, "#000000");
+    glow.addColorStop(.2, "#000000");
+    glow.addColorStop(.36, "rgba(255, 211, 136, .9)");
+    glow.addColorStop(.46, "rgba(218, 126, 45, .42)");
+    glow.addColorStop(1, "transparent");
+    context.fillStyle = glow;
+    context.fillRect(0, 0, w, h);
+    context.fillStyle = "#000";
+    context.beginPath();
+    context.ellipse(w / 2, h / 2, Math.min(w, h) * .18, Math.min(w, h) * .28, 0, 0, Math.PI * 2);
+    context.fill();
+  };
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+  if (!gl) return fallback();
+  const vertex = `attribute vec2 position; void main(){ gl_Position=vec4(position,0.0,1.0); }`;
+  const fragment = `
+    precision mediump float;
+    uniform vec2 resolution;
+    uniform float time;
+    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y); }
+    float fbm(vec2 p){ float v=0.0,a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p=p*2.03+7.1; a*=.5; } return v; }
+    void main(){
+      vec2 uv=(gl_FragCoord.xy-.5*resolution.xy)/resolution.y;
+      float t=${reducedMotion ? "0.0" : "time"};
+      vec2 lens=uv;
+      float r=length(lens);
+      float bend=0.13/(r+.055);
+      lens.y += sign(lens.y)*bend*(1.0-smoothstep(.16,.72,r));
+      float diskR=length(vec2(lens.x*1.02,lens.y*.28));
+      float band=exp(-pow((diskR-.235)/.035,2.0));
+      float inner=exp(-pow((diskR-.31)/.13,2.0));
+      float turbulence=fbm(vec2(atan(lens.y,lens.x)*3.0+ t*.035, diskR*22.0-t*.12));
+      float filament=smoothstep(.34,.78,turbulence)*(.45+.55*noise(vec2(lens.x*45.0,lens.y*11.0)));
+      float disk=(band*1.45+inner*.42)*(.63+filament*.8);
+      float upper=exp(-pow((abs(lens.y)-.18)/.065,2.0))*exp(-pow(lens.x/.58,2.0));
+      float shadow=smoothstep(.145,.175,length(vec2(uv.x*1.03,uv.y*.78)));
+      float edge=smoothstep(.78,.24,r);
+      vec3 warm=mix(vec3(1.0,.66,.25),vec3(1.0,.94,.73),smoothstep(.14,.42,turbulence));
+      vec3 col=(disk*warm + upper*vec3(1.0,.78,.4)*.66)*edge;
+      col += upper*vec3(1.0,.93,.7)*.2;
+      col *= shadow;
+      col += vec3(.0025,.002,.0015)*smoothstep(.9,.15,r);
+      float alpha=clamp(max(max(col.r,col.g),col.b)*1.25,0.0,.96);
+      gl_FragColor=vec4(col,alpha);
+    }`;
+  const compile = (type, source) => { const shader=gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader); return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null; };
+  const program=gl.createProgram();
+  const vs=compile(gl.VERTEX_SHADER,vertex); const fs=compile(gl.FRAGMENT_SHADER,fragment);
+  if (!vs || !fs) return fallback();
+  gl.attachShader(program,vs); gl.attachShader(program,fs); gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return fallback();
+  const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const position=gl.getAttribLocation(program,"position"); const res=gl.getUniformLocation(program,"resolution"); const clock=gl.getUniformLocation(program,"time");
+  let frame=0; const resize=()=>{ const rect=canvas.getBoundingClientRect(); const ratio=Math.min(devicePixelRatio||1,1.5); canvas.width=Math.max(1,Math.floor(rect.width*ratio)); canvas.height=Math.max(1,Math.floor(rect.height*ratio)); gl.viewport(0,0,canvas.width,canvas.height); };
+  const render=(now)=>{ resize(); gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0); gl.uniform2f(res,canvas.width,canvas.height); gl.uniform1f(clock,now*.001); gl.drawArrays(gl.TRIANGLES,0,3); if(!reducedMotion) frame=requestAnimationFrame(render); };
+  addEventListener("resize",resize,{passive:true}); resize(); render(0); if(reducedMotion) cancelAnimationFrame(frame);
 }
 
 function renderConstellation(entry, related = catalogNeighbors(entry)) {
@@ -689,7 +739,7 @@ renderWatchlist();
 renderCatalog();
 renderExplore();
 renderCollections();
-renderHeroShelf();
+initGargantua();
 navigate();
 recommend(readBrief(), true);
 
