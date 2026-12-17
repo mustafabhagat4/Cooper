@@ -18,6 +18,24 @@ PHRASES = {
     "work": ("work", "working day", "workplace"),
     "place": ("place", "architecture", "buildings", "sense of place"),
     "journey": ("journey", "road trip", "travel"),
+    "sf": ("science fiction", "sci fi", "space opera", "sci-fi"),
+    "horror": ("horror", "scary", "frightening"),
+    "suspense": ("suspense", "tense", "tension", "thriller"),
+    "crime": ("crime", "heist", "gangster"),
+    "psychological": ("psychological", "mind games"),
+    "reality": ("reality", "dream", "dreams", "surreal"),
+    "time": ("time travel", "time loop", "memory"),
+    "space": ("space", "astronaut", "spaceship"),
+    "lonely": ("lonely", "loneliness", "solitude"),
+    "visual": ("visually striking", "beautiful visuals", "visual"),
+    "animation": ("animation", "animated", "anime"),
+    "world": ("world cinema", "international", "foreign language"),
+    "classic": ("classic", "classics"),
+    "filmmaking": ("filmmaking", "films about film"),
+    "comfort": ("comfort", "heartwarming", "cozy", "cosy"),
+    "family": ("family", "families"),
+    "philosophy": ("philosophy", "existential"),
+    "slow": ("slow burn", "slow paced"),
 }
 
 
@@ -50,7 +68,7 @@ def rank(catalog, brief, reference=None, avoid=(), max_minutes=None, kind=None, 
     for item in catalog:
         if words(item["title"]) in excluded or (kind and item["kind"] != kind):
             continue
-        if max_minutes is not None and item["minutes"] > max_minutes:
+        if max_minutes is not None and (not item.get("minutes") or item["minutes"] > max_minutes):
             continue
         traits = item["traits"]
         if any(traits.get(trait, 0) > 0 for trait in hard_exclusions):
@@ -92,7 +110,7 @@ def main():
         print("The pilot catalog has no strong match for this brief.")
         return
     _, pick, matches = results[0]
-    duration = f"{pick['minutes']} min" + (" premiere" if pick["kind"] == "series" else "")
+    duration = (f"{pick['minutes']} min" + (" per episode" if pick["kind"] == "series" else "")) if pick.get("minutes") else "Runtime unavailable"
     print(f"{pick['title']} ({pick['year']}) | {duration}")
     print(f"Matched qualities: {', '.join(matches)}")
     print(pick["reason"])
@@ -102,4 +120,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

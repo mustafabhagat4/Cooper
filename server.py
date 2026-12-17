@@ -180,11 +180,13 @@ def tmdb_details(tmdb_id, media_type):
         "overview": payload.get("overview") or "",
         "date": payload.get("release_date") or payload.get("first_air_date") or "",
         "poster": f"{TMDB_IMAGE}/w500{payload['poster_path']}" if payload.get("poster_path") else None,
-        "crew": list(dict.fromkeys(person.get("name") for person in crew if person.get("job") in ("Director", "Writer", "Screenplay") and person.get("name")))[:5],
+        "rating": payload.get("vote_average"),
+        "vote_count": payload.get("vote_count"),
+        "crew": list(dict.fromkeys(person.get("name") for person in crew if person.get("job") in ("Director", "Writer", "Screenplay", "Producer", "Director of Photography", "Original Music Composer") and person.get("name")))[:20],
         "runtime": runtime,
         "genres": [genre.get("name") for genre in payload.get("genres") or [] if genre.get("name")],
         "creator": creator,
-        "cast": [person.get("name") for person in credits.get("cast") or [] if person.get("name")][:3],
+        "cast": [person.get("name") for person in credits.get("cast") or [] if person.get("name")][:20],
     }
     TMDB_CACHE[cache_key] = result
     return result
@@ -281,7 +283,9 @@ class CooperHandler(BaseHTTPRequestHandler):
                 public_url = f"https://{host}"
         if filename == "index.html":
             catalog = json.dumps(self.server.catalog).replace("<", "\\u003c")
-            body = body.replace(b'type="application/json">[]', f'type="application/json">{catalog}'.encode())
+            collections = json.dumps(self.server.collections).replace("<", "\\u003c")
+            body = body.replace(b'id="cooper-catalog" type="application/json">[]', f'id="cooper-catalog" type="application/json">{catalog}'.encode())
+            body = body.replace(b'id="cooper-collections" type="application/json">[]', f'id="cooper-collections" type="application/json">{collections}'.encode())
             if public_url:
                 image = escape(f"{public_url}/cooper-share.png", quote=True)
                 body = body.replace(b'content="/cooper-share.png"', f'content="{image}"'.encode())
@@ -337,6 +341,7 @@ def main():
         server = ThreadingHTTPServer((args.host, 0), CooperHandler)
     with server:
         server.catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+        server.collections = json.loads(Path(__file__).with_name("collections.json").read_text(encoding="utf-8"))
         display_host = "127.0.0.1" if args.host in ("0.0.0.0", "::") else args.host
         print(f"Cooper is running at http://{display_host}:{server.server_port}", flush=True)
         if args.open:

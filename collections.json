@@ -1,0 +1,550 @@
+[
+  {
+    "id": "city-after-dark",
+    "slug": "city-after-dark",
+    "title": "City after dark",
+    "description": "City streets, night shifts and encounters after sunset.",
+    "category": "Mood",
+    "films": [
+      "after-hours-1985-film",
+      "before-sunrise-1995-film",
+      "chungking-express-1994-film",
+      "lost-in-translation-2003-film",
+      "se7en-1995-film",
+      "heat-1995-film"
+    ],
+    "covers": [
+      "after-hours-1985-film",
+      "before-sunrise-1995-film",
+      "chungking-express-1994-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "the-art-of-the-ordinary",
+    "slug": "the-art-of-the-ordinary",
+    "title": "The art of the ordinary",
+    "description": "Daily rituals reveal the shape of a life.",
+    "category": "Themes",
+    "films": [
+      "perfect-days-2023-film",
+      "paterson-2016-film",
+      "the-lunchbox-2013-film",
+      "roma-2018-film",
+      "tokyo-story-1953-film",
+      "pather-panchali-1955-film"
+    ],
+    "covers": [
+      "perfect-days-2023-film",
+      "paterson-2016-film",
+      "the-lunchbox-2013-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "friendship-slowly",
+    "slug": "friendship-slowly",
+    "title": "Friendship, slowly",
+    "description": "Companionship built through patience and repetition.",
+    "category": "Mood",
+    "films": [
+      "detectorists-2014-series",
+      "columbus-2017-film",
+      "the-straight-story-1999-film",
+      "seven-samurai-1954-film",
+      "community-2009-series"
+    ],
+    "covers": [
+      "detectorists-2014-series",
+      "columbus-2017-film",
+      "the-straight-story-1999-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "journeys-with-no-hurry",
+    "slug": "journeys-with-no-hurry",
+    "title": "Journeys with no hurry",
+    "description": "Roads and landscapes that leave time for encounters.",
+    "category": "Mood",
+    "films": [
+      "the-straight-story-1999-film",
+      "nomadland-2020-film",
+      "stalker-1979-film",
+      "the-rider-2017-film",
+      "wendy-and-lucy-2008-film"
+    ],
+    "covers": [
+      "the-straight-story-1999-film",
+      "nomadland-2020-film",
+      "stalker-1979-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "beyond-the-stars",
+    "slug": "beyond-the-stars",
+    "title": "Beyond the Stars",
+    "description": "Space travel, strange worlds and the people who venture into them.",
+    "category": "Genre",
+    "films": [
+      "2001-a-space-odyssey-1968-film",
+      "interstellar-2014-film",
+      "alien-1979-film",
+      "solaris-1972-film",
+      "moon-2009-film",
+      "arrival-2016-film"
+    ],
+    "covers": [
+      "2001-a-space-odyssey-1968-film",
+      "interstellar-2014-film",
+      "alien-1979-film"
+    ],
+    "featured": true,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "time-is-a-flat-circle",
+    "slug": "time-is-a-flat-circle",
+    "title": "Time Is a Flat Circle",
+    "description": "Stories in which time folds, repeats or changes the meaning of memory.",
+    "category": "Themes",
+    "films": [
+      "groundhog-day-1993-film",
+      "dark-2017-series",
+      "arrival-2016-film",
+      "before-sunset-2004-film",
+      "a-ghost-story-2017-film",
+      "interstellar-2014-film"
+    ],
+    "covers": [
+      "groundhog-day-1993-film",
+      "dark-2017-series",
+      "arrival-2016-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "cities-after-midnight",
+    "slug": "cities-after-midnight",
+    "title": "Cities After Midnight",
+    "description": "Nocturnal cities where chance encounters become stories.",
+    "category": "Mood",
+    "films": [
+      "after-hours-1985-film",
+      "chungking-express-1994-film",
+      "lost-in-translation-2003-film",
+      "blade-runner-1982-film",
+      "mulholland-drive-2001-film"
+    ],
+    "covers": [
+      "after-hours-1985-film",
+      "chungking-express-1994-film",
+      "lost-in-translation-2003-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "the-beauty-of-ordinary-life",
+    "slug": "the-beauty-of-ordinary-life",
+    "title": "The Beauty of Ordinary Life",
+    "description": "Small gestures, work and routine seen with fresh attention.",
+    "category": "Themes",
+    "films": [
+      "paterson-2016-film",
+      "perfect-days-2023-film",
+      "roma-2018-film",
+      "the-lunchbox-2013-film",
+      "yi-yi-2000-film",
+      "pather-panchali-1955-film"
+    ],
+    "covers": [
+      "paterson-2016-film",
+      "perfect-days-2023-film",
+      "roma-2018-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "love-actually-complicated",
+    "slug": "love-actually-complicated",
+    "title": "Love, Actually Complicated",
+    "description": "Relationships shaped by timing, memory and difficult choices.",
+    "category": "Themes",
+    "films": [
+      "before-sunrise-1995-film",
+      "before-midnight-2013-film",
+      "portrait-of-a-lady-on-fire-2019-film",
+      "the-handmaiden-2016-film",
+      "the-worst-person-in-the-world-2021-film",
+      "normal-people-2020-series"
+    ],
+    "covers": [
+      "before-sunrise-1995-film",
+      "before-midnight-2013-film",
+      "portrait-of-a-lady-on-fire-2019-film"
+    ],
+    "featured": true,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "cinema-for-lonely-nights",
+    "slug": "cinema-for-lonely-nights",
+    "title": "Cinema for Lonely Nights",
+    "description": "Loneliness and unexpected connection in intimate stories.",
+    "category": "Mood",
+    "films": [
+      "lost-in-translation-2003-film",
+      "her-2013-film",
+      "aftersun-2022-film",
+      "manchester-by-the-sea-2016-film",
+      "wendy-and-lucy-2008-film",
+      "the-apartment-1960-film"
+    ],
+    "covers": [
+      "lost-in-translation-2003-film",
+      "her-2013-film",
+      "aftersun-2022-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "the-art-of-the-slow-burn",
+    "slug": "the-art-of-the-slow-burn",
+    "title": "The Art of the Slow Burn",
+    "description": "Patient stories that let tension and feeling gather gradually.",
+    "category": "Mood",
+    "films": [
+      "zodiac-2007-film",
+      "the-witch-2015-film",
+      "in-the-mood-for-love-2000-film",
+      "the-white-ribbon-2009-film",
+      "stalker-1979-film",
+      "better-call-saul-2015-series"
+    ],
+    "covers": [
+      "zodiac-2007-film",
+      "the-witch-2015-film",
+      "in-the-mood-for-love-2000-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "reality-is-questionable",
+    "slug": "reality-is-questionable",
+    "title": "Reality Is Questionable",
+    "description": "Dreams, simulations and unstable identities.",
+    "category": "Themes",
+    "films": [
+      "the-matrix-1999-film",
+      "inception-2010-film",
+      "paprika-2006-film",
+      "persona-1966-film",
+      "perfect-blue-1997-film",
+      "the-truman-show-1998-film"
+    ],
+    "covers": [
+      "the-matrix-1999-film",
+      "inception-2010-film",
+      "paprika-2006-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "beautifully-strange",
+    "slug": "beautifully-strange",
+    "title": "Beautifully Strange",
+    "description": "Distinctive worlds that reward a closer look.",
+    "category": "Essentials",
+    "films": [
+      "the-double-life-of-veronique-1991-film",
+      "spirited-away-2001-film",
+      "mulholland-drive-2001-film",
+      "the-grand-budapest-hotel-2014-film",
+      "pan-s-labyrinth-2006-film",
+      "akira-1988-film"
+    ],
+    "covers": [
+      "the-double-life-of-veronique-1991-film",
+      "spirited-away-2001-film",
+      "mulholland-drive-2001-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "beyond-the-mainstream",
+    "slug": "beyond-the-mainstream",
+    "title": "Beyond the Mainstream",
+    "description": "Independent voices and singular approaches to storytelling.",
+    "category": "Essentials",
+    "films": [
+      "columbus-2017-film",
+      "wendy-and-lucy-2008-film",
+      "the-rider-2017-film",
+      "a-ghost-story-2017-film",
+      "the-florida-project-2017-film",
+      "moon-2009-film"
+    ],
+    "covers": [
+      "columbus-2017-film",
+      "wendy-and-lucy-2008-film",
+      "the-rider-2017-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "animation-beyond-childhood",
+    "slug": "animation-beyond-childhood",
+    "title": "Animation Beyond Childhood",
+    "description": "Animation exploring memory, politics, identity and adult life.",
+    "category": "Genre",
+    "films": [
+      "perfect-blue-1997-film",
+      "paprika-2006-film",
+      "ghost-in-the-shell-1995-film",
+      "persepolis-2007-film",
+      "waltz-with-bashir-2008-film",
+      "akira-1988-film"
+    ],
+    "covers": [
+      "perfect-blue-1997-film",
+      "paprika-2006-film",
+      "ghost-in-the-shell-1995-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "cinema-without-borders",
+    "slug": "cinema-without-borders",
+    "title": "Cinema Without Borders",
+    "description": "Films across languages, places and filmmaking traditions.",
+    "category": "World cinema",
+    "films": [
+      "pather-panchali-1955-film",
+      "yi-yi-2000-film",
+      "a-separation-2011-film",
+      "the-battle-of-algiers-1966-film",
+      "memories-of-murder-2003-film",
+      "cinema-paradiso-1988-film"
+    ],
+    "covers": [
+      "pather-panchali-1955-film",
+      "yi-yi-2000-film",
+      "a-separation-2011-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "every-frame-a-painting",
+    "slug": "every-frame-a-painting",
+    "title": "Every Frame a Painting",
+    "description": "Composition and color as essential parts of the story.",
+    "category": "Filmmaking",
+    "films": [
+      "the-red-shoes-1948-film",
+      "barry-lyndon-1975-film",
+      "the-tale-of-the-princess-kaguya-2013-film",
+      "in-the-mood-for-love-2000-film",
+      "lawrence-of-arabia-1962-film"
+    ],
+    "covers": [
+      "the-red-shoes-1948-film",
+      "barry-lyndon-1975-film",
+      "the-tale-of-the-princess-kaguya-2013-film"
+    ],
+    "featured": true,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "the-art-of-suspense",
+    "slug": "the-art-of-suspense",
+    "title": "The Art of Suspense",
+    "description": "Tension built through observation, uncertainty and expectation.",
+    "category": "Genre",
+    "films": [
+      "rear-window-1954-film",
+      "psycho-1960-film",
+      "the-silence-of-the-lambs-1991-film",
+      "the-thing-1982-film",
+      "get-out-2017-film",
+      "vertigo-1958-film"
+    ],
+    "covers": [
+      "rear-window-1954-film",
+      "psycho-1960-film",
+      "the-silence-of-the-lambs-1991-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "the-american-dream",
+    "slug": "the-american-dream",
+    "title": "The American Dream",
+    "description": "Ambition, belonging and the costs of reinvention.",
+    "category": "Themes",
+    "films": [
+      "the-godfather-1972-film",
+      "the-apartment-1960-film",
+      "the-conversation-1974-film",
+      "the-last-picture-show-1971-film",
+      "the-florida-project-2017-film",
+      "goodfellas-1990-film"
+    ],
+    "covers": [
+      "the-godfather-1972-film",
+      "the-apartment-1960-film",
+      "the-conversation-1974-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "life-on-the-road",
+    "slug": "life-on-the-road",
+    "title": "Life on the Road",
+    "description": "Travel as a way to encounter unfamiliar lives.",
+    "category": "Themes",
+    "films": [
+      "the-motorcycle-diaries-2004-film",
+      "paris-texas-1984-film",
+      "y-tu-mama-tambien-2001-film",
+      "nomadland-2020-film",
+      "little-miss-sunshine-2006-film",
+      "the-rider-2017-film"
+    ],
+    "covers": [
+      "the-motorcycle-diaries-2004-film",
+      "paris-texas-1984-film",
+      "y-tu-mama-tambien-2001-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "films-about-making-films",
+    "slug": "films-about-making-films",
+    "title": "Films About Making Films",
+    "description": "The work, obsession and pleasure of cinema itself.",
+    "category": "Filmmaking",
+    "films": [
+      "812-1963-film",
+      "day-for-night-1973-film",
+      "the-player-1992-film",
+      "the-fabelmans-2022-film",
+      "singin-in-the-rain-1952-film",
+      "sunset-boulevard-1950-film"
+    ],
+    "covers": [
+      "812-1963-film",
+      "day-for-night-1973-film",
+      "the-player-1992-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "comfort-cinema",
+    "slug": "comfort-cinema",
+    "title": "Comfort Cinema",
+    "description": "Warmth, humor and companionship for an easy evening.",
+    "category": "Mood",
+    "films": [
+      "paddington-2-2017-film",
+      "chef-2014-film",
+      "fantastic-mr-fox-2009-film",
+      "wall-e-2008-film",
+      "singin-in-the-rain-1952-film",
+      "amelie-2001-film"
+    ],
+    "covers": [
+      "paddington-2-2017-film",
+      "chef-2014-film",
+      "fantastic-mr-fox-2009-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "the-horror-of-being-human",
+    "slug": "the-horror-of-being-human",
+    "title": "The Horror of Being Human",
+    "description": "Fear rooted in grief, isolation and social pressure.",
+    "category": "Genre",
+    "films": [
+      "hereditary-2018-film",
+      "the-babadook-2014-film",
+      "the-shining-1980-film",
+      "get-out-2017-film",
+      "rosemary-s-baby-1968-film",
+      "the-witch-2015-film"
+    ],
+    "covers": [
+      "hereditary-2018-film",
+      "the-babadook-2014-film",
+      "the-shining-1980-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  },
+  {
+    "id": "an-uncertain-future",
+    "slug": "an-uncertain-future",
+    "title": "An Uncertain Future",
+    "description": "Science fiction that questions what progress means.",
+    "category": "Genre",
+    "films": [
+      "blade-runner-1982-film",
+      "blade-runner-2049-2017-film",
+      "ex-machina-2014-film",
+      "ghost-in-the-shell-1995-film",
+      "the-iron-giant-1999-film",
+      "severance-2022-series"
+    ],
+    "covers": [
+      "blade-runner-1982-film",
+      "blade-runner-2049-2017-film",
+      "ex-machina-2014-film"
+    ],
+    "featured": false,
+    "attribution": "COOPER editorial selection",
+    "method": "editorial"
+  }
+]

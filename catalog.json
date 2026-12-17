@@ -1,13 +1,3864 @@
 [
-  {"title":"Before Sunrise","year":1995,"kind":"film","minutes":101,"traits":{"city":3,"night":3,"connection":3,"quiet":2,"romance":3},"reason":"A night spent walking through Vienna gives two strangers room for a conversation that keeps changing shape.","tradeoff":"The budding romance drives the film.","source":"https://www.criterion.com/films/28692-before-sunrise"},
-  {"title":"After Hours","year":1985,"kind":"film","minutes":97,"traits":{"city":3,"night":3,"anxiety":3,"comedy":3},"reason":"A night in SoHo keeps changing direction as a man's attempts to get home send him deeper into the neighborhood.","tradeoff":"The comic detours are increasingly frantic.","source":"https://www.criterion.com/films/29632-after-hours"},
-  {"title":"Paterson","year":2016,"kind":"film","minutes":118,"traits":{"city":2,"routine":3,"quiet":3,"work":3,"place":2},"reason":"The repetition of walks and bus routes makes small changes in an ordinary workday register.","tradeoff":"The film asks for patience with repetitions and small gestures.","source":"https://player.bfi.org.uk/rentals/film/watch-paterson-2016-online"},
-  {"title":"Perfect Days","year":2023,"kind":"film","minutes":124,"traits":{"city":2,"routine":3,"quiet":3,"work":3,"place":2},"reason":"Cleaning routes, cassette tapes, and photographs give Hirayama's days their shape.","tradeoff":"The pace is deliberately steady.","source":"https://www.criterion.com/films/34274-perfect-days"},
-  {"title":"The Lunchbox","year":2013,"kind":"film","minutes":104,"traits":{"city":2,"routine":3,"quiet":2,"work":2,"connection":3,"romance":2},"reason":"Workday deliveries give two lonely people a regular occasion to write to each other.","tradeoff":"The letters add romantic yearning.","source":"https://www.sonyclassics.com/thelunchbox/"},
-  {"title":"Where Is the Friend's House?","year":1987,"kind":"film","minutes":83,"traits":{"quiet":3,"routine":2,"connection":2,"place":2,"journey":2},"reason":"A boy's determination to return a classmate's notebook puts real weight on small everyday encounters.","tradeoff":"The errand gives the quiet film a definite urgency.","source":"https://www.criterion.com/films/28638"},
-  {"title":"Columbus","year":2017,"kind":"film","minutes":104,"traits":{"city":2,"quiet":3,"connection":3,"place":3},"reason":"Conversations framed by modernist buildings link the characters' private decisions to the town around them.","tradeoff":"The film makes space for long pauses and architectural observation.","source":"https://versusent.com/pelicula/columbus-2/"},
-  {"title":"The Straight Story","year":1999,"kind":"film","minutes":112,"traits":{"quiet":3,"connection":2,"journey":3,"place":2},"reason":"A slow journey leaves time for each encounter to register on its own terms.","tradeoff":"The rural pace and family concerns shape the trip.","source":"https://catalog.afi.com/Catalog/moviedetails/61718"},
-  {"title":"Detectorists","year":2014,"kind":"series","minutes":30,"traits":{"quiet":3,"comedy":2,"connection":3,"routine":2,"place":2},"reason":"Two friends searching fields for buried objects give the comedy room for small conversations and rituals.","tradeoff":"The friendship carries more of the story than the promise of a dramatic discovery.","source":"https://www.tvmaze.com/shows/3451/detectorists"},
-  {"title":"Poker Face","year":2023,"kind":"series","minutes":67,"traits":{"mystery":3,"journey":3,"comedy":2,"anxiety":1},"reason":"A perceptive traveler keeps stumbling into suspicious deaths and piecing together what happened.","tradeoff":"The mystery changes each episode, and episode lengths vary.","source":"https://www.peacocktv.com/watch-online/tv/poker-face/9091855651030489112/seasons/1"}
+  {
+    "title": "Before Sunrise",
+    "year": 1995,
+    "kind": "film",
+    "minutes": 105,
+    "traits": {
+      "city": 3,
+      "night": 3,
+      "connection": 3,
+      "quiet": 2,
+      "romance": 3
+    },
+    "reason": "A night spent walking through Vienna gives two strangers room for a conversation that keeps changing shape.",
+    "tradeoff": "The budding romance drives the film.",
+    "source": "https://www.criterion.com/films/28692-before-sunrise",
+    "id": 76,
+    "media_type": "movie",
+    "director": "Richard Linklater",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "before-sunrise-1995-film",
+    "poster": "https://image.tmdb.org/t/p/w342/jsQy4ZbPHA8hE2O6QU05PpofI61.jpg",
+    "countries": [
+      "AT",
+      "CH",
+      "US"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "After Hours",
+    "year": 1985,
+    "kind": "film",
+    "minutes": 97,
+    "traits": {
+      "city": 3,
+      "night": 3,
+      "anxiety": 3,
+      "comedy": 3
+    },
+    "reason": "A night in SoHo keeps changing direction as a man's attempts to get home send him deeper into the neighborhood.",
+    "tradeoff": "The comic detours are increasingly frantic.",
+    "source": "https://www.criterion.com/films/29632-after-hours",
+    "id": 10843,
+    "media_type": "movie",
+    "director": "Martin Scorsese",
+    "genres": [
+      "Comedy",
+      "Thriller",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "after-hours-1985-film",
+    "poster": "https://image.tmdb.org/t/p/w342/s5XkBqUMwE0wQv9NY0XERs64cgs.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "Paterson",
+    "year": 2016,
+    "kind": "film",
+    "minutes": 118,
+    "traits": {
+      "city": 2,
+      "routine": 3,
+      "quiet": 3,
+      "work": 3,
+      "place": 2
+    },
+    "reason": "The repetition of walks and bus routes makes small changes in an ordinary workday register.",
+    "tradeoff": "The film asks for patience with repetitions and small gestures.",
+    "source": "https://player.bfi.org.uk/rentals/film/watch-paterson-2016-online",
+    "id": 370755,
+    "media_type": "movie",
+    "director": "Jim Jarmusch",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "paterson-2016-film",
+    "poster": "https://image.tmdb.org/t/p/w342/AuJ1ZlfqwuAr9H5Qr1U9KILylse.jpg",
+    "countries": [
+      "FR",
+      "DE",
+      "US"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Perfect Days",
+    "year": 2023,
+    "kind": "film",
+    "minutes": 124,
+    "traits": {
+      "city": 2,
+      "routine": 3,
+      "quiet": 3,
+      "work": 3,
+      "place": 2
+    },
+    "reason": "Cleaning routes, cassette tapes, and photographs give Hirayama's days their shape.",
+    "tradeoff": "The pace is deliberately steady.",
+    "source": "https://www.criterion.com/films/34274-perfect-days",
+    "id": 976893,
+    "media_type": "movie",
+    "director": "Wim Wenders",
+    "genres": [
+      "Drama"
+    ],
+    "slug": "perfect-days-2023-film",
+    "poster": "https://image.tmdb.org/t/p/w500/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg",
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "The Lunchbox",
+    "year": 2013,
+    "kind": "film",
+    "minutes": 104,
+    "traits": {
+      "city": 2,
+      "routine": 3,
+      "quiet": 2,
+      "work": 2,
+      "connection": 3,
+      "romance": 2
+    },
+    "reason": "Workday deliveries give two lonely people a regular occasion to write to each other.",
+    "tradeoff": "The letters add romantic yearning.",
+    "source": "https://www.sonyclassics.com/thelunchbox/",
+    "id": 191714,
+    "media_type": "movie",
+    "director": "Ritesh Batra",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "hi",
+    "slug": "the-lunchbox-2013-film",
+    "poster": "https://image.tmdb.org/t/p/w342/xFJqU1W5WlJiKr4Witnb7h9HNHn.jpg",
+    "countries": [
+      "IN",
+      "FR",
+      "DE"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Where Is the Friend's House?",
+    "year": 1987,
+    "kind": "film",
+    "minutes": 83,
+    "traits": {
+      "quiet": 3,
+      "routine": 2,
+      "connection": 2,
+      "place": 2,
+      "journey": 2
+    },
+    "reason": "A boy's determination to return a classmate's notebook puts real weight on small everyday encounters.",
+    "tradeoff": "The errand gives the quiet film a definite urgency.",
+    "source": "https://www.criterion.com/films/28638",
+    "id": 49964,
+    "media_type": "movie",
+    "director": "Abbas Kiarostami",
+    "genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "slug": "where-is-the-friend-s-house-1987-film",
+    "poster": "https://image.tmdb.org/t/p/w342/l8B1IjhDnrPHQtHFQYJsZyNodIh.jpg",
+    "countries": [
+      "IR"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Columbus",
+    "year": 2017,
+    "kind": "film",
+    "minutes": 104,
+    "traits": {
+      "city": 2,
+      "quiet": 3,
+      "connection": 3,
+      "place": 3
+    },
+    "reason": "Conversations framed by modernist buildings link the characters' private decisions to the town around them.",
+    "tradeoff": "The film makes space for long pauses and architectural observation.",
+    "source": "https://versusent.com/pelicula/columbus-2/",
+    "id": 414453,
+    "media_type": "movie",
+    "director": "Kogonada",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "columbus-2017-film",
+    "poster": "https://image.tmdb.org/t/p/w342/1YM144vixTdsrCzSmGUjdsRmL4D.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "The Straight Story",
+    "year": 1999,
+    "kind": "film",
+    "minutes": 112,
+    "traits": {
+      "quiet": 3,
+      "connection": 2,
+      "journey": 3,
+      "place": 2
+    },
+    "reason": "A slow journey leaves time for each encounter to register on its own terms.",
+    "tradeoff": "The rural pace and family concerns shape the trip.",
+    "source": "https://catalog.afi.com/Catalog/moviedetails/61718",
+    "id": 404,
+    "media_type": "movie",
+    "director": "David Lynch",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "the-straight-story-1999-film",
+    "poster": "https://image.tmdb.org/t/p/w342/tT9cMiVDdtlcdZxOoFy3VRmEoKk.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Detectorists",
+    "year": 2014,
+    "kind": "series",
+    "minutes": 30,
+    "traits": {
+      "quiet": 3,
+      "comedy": 2,
+      "connection": 3,
+      "routine": 2,
+      "place": 2
+    },
+    "reason": "Two friends searching fields for buried objects give the comedy room for small conversations and rituals.",
+    "tradeoff": "The friendship carries more of the story than the promise of a dramatic discovery.",
+    "source": "https://www.tvmaze.com/shows/3451/detectorists",
+    "id": 61828,
+    "media_type": "tv",
+    "director": "Mackenzie Crook",
+    "genres": [
+      "Comedy"
+    ],
+    "slug": "detectorists-2014-series",
+    "poster": "https://image.tmdb.org/t/p/w500/5BCQaZ8HrLjq6diLsIQxZuzXqiK.jpg",
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Poker Face",
+    "year": 2023,
+    "kind": "series",
+    "minutes": 67,
+    "traits": {
+      "mystery": 3,
+      "journey": 3,
+      "comedy": 2,
+      "anxiety": 1
+    },
+    "reason": "A perceptive traveler keeps stumbling into suspicious deaths and piecing together what happened.",
+    "tradeoff": "The mystery changes each episode, and episode lengths vary.",
+    "source": "https://www.peacocktv.com/watch-online/tv/poker-face/9091855651030489112/seasons/1",
+    "id": 120998,
+    "media_type": "tv",
+    "director": "Rian Johnson",
+    "genres": [
+      "Crime",
+      "Mystery"
+    ],
+    "slug": "poker-face-2023-series",
+    "poster": "https://image.tmdb.org/t/p/w500/8Xm5dyMQC9whMJKnGdFugUAW73C.jpg",
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "2001: A Space Odyssey",
+    "year": 1968,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "visual": 2,
+      "philosophy": 2,
+      "space": 2
+    },
+    "reason": "A voyage from prehistoric earth to deep space unfolds through image, music and deliberate silence.",
+    "id": 62,
+    "media_type": "movie",
+    "minutes": 149,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Science Fiction",
+      "Mystery",
+      "Adventure"
+    ],
+    "language": "en",
+    "slug": "2001-a-space-odyssey-1968-film",
+    "source": "https://www.themoviedb.org/movie/62",
+    "poster": "https://image.tmdb.org/t/p/w342/90T7b2LIrL07ndYQBmSm09yqVEH.jpg",
+    "countries": [
+      "US",
+      "GB"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Alien",
+    "year": 1979,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "horror": 2,
+      "space": 2,
+      "suspense": 2
+    },
+    "reason": "Industrial corridors and patient pacing turn a spaceship into a haunted house.",
+    "id": 348,
+    "media_type": "movie",
+    "minutes": 117,
+    "director": "Ridley Scott",
+    "genres": [
+      "Horror",
+      "Action",
+      "Thriller",
+      "Science Fiction"
+    ],
+    "language": "en",
+    "slug": "alien-1979-film",
+    "source": "https://www.themoviedb.org/movie/348",
+    "poster": "https://image.tmdb.org/t/p/w342/2h00HrZs89SL3tXB4nbkiM7BKHs.jpg",
+    "countries": [
+      "US",
+      "GB"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "Blade Runner",
+    "year": 1982,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "city": 2,
+      "night": 2,
+      "visual": 2,
+      "philosophy": 2
+    },
+    "reason": "Rain-soaked streets give a detective story its questions about memory and identity.",
+    "id": 78,
+    "media_type": "movie",
+    "minutes": 117,
+    "director": "Ridley Scott",
+    "genres": [
+      "Science Fiction",
+      "Drama",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "blade-runner-1982-film",
+    "source": "https://www.themoviedb.org/movie/78",
+    "poster": "https://image.tmdb.org/t/p/w342/p64TtbZGCElxQHpAMWmDHkWJlH2.jpg",
+    "countries": [
+      "US",
+      "HK",
+      "GB"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "visual": 2,
+      "city": 2,
+      "lonely": 2,
+      "philosophy": 2
+    },
+    "reason": "A replicant follows a fragile clue through landscapes built around solitude.",
+    "id": 335984,
+    "media_type": "movie",
+    "minutes": 164,
+    "director": "Denis Villeneuve",
+    "genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "slug": "blade-runner-2049-2017-film",
+    "source": "https://www.themoviedb.org/movie/335984",
+    "poster": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Arrival",
+    "year": 2016,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "time": 2,
+      "connection": 2,
+      "philosophy": 2
+    },
+    "reason": "A linguist's encounter with an unfamiliar language makes time and grief inseparable.",
+    "id": 329865,
+    "media_type": "movie",
+    "minutes": 113,
+    "director": "Denis Villeneuve",
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Science Fiction",
+      "Mystery"
+    ],
+    "language": "en",
+    "slug": "arrival-2016-film",
+    "source": "https://www.themoviedb.org/movie/329865",
+    "poster": "https://image.tmdb.org/t/p/w342/hLudzvGfpi6JlwUnsNhXwKKg4j.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Interstellar",
+    "year": 2014,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "space": 2,
+      "time": 2,
+      "connection": 2,
+      "visual": 2
+    },
+    "reason": "An interstellar voyage measures cosmic distances against years lost to family.",
+    "id": 157336,
+    "media_type": "movie",
+    "minutes": 169,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "language": "en",
+    "slug": "interstellar-2014-film",
+    "source": "https://www.themoviedb.org/movie/157336",
+    "poster": "https://image.tmdb.org/t/p/w342/nBNZadXqJSdt05SHLqgT0HuC5Gm.jpg",
+    "countries": [
+      "CA",
+      "US",
+      "GB"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Solaris",
+    "year": 1972,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "space": 2,
+      "quiet": 2,
+      "philosophy": 2,
+      "lonely": 2
+    },
+    "reason": "A space station gives grief an unsettling physical form.",
+    "id": 593,
+    "media_type": "movie",
+    "minutes": 167,
+    "director": "Andrei Tarkovsky",
+    "genres": [
+      "Drama",
+      "Science Fiction",
+      "Adventure",
+      "Mystery"
+    ],
+    "language": "ru",
+    "slug": "solaris-1972-film",
+    "source": "https://www.themoviedb.org/movie/593",
+    "poster": "https://image.tmdb.org/t/p/w342/nsGLKlwEOtqatz8yRdxOlAw5utr.jpg",
+    "countries": [
+      "RU"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Stalker",
+    "year": 1979,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "journey": 2,
+      "quiet": 2,
+      "philosophy": 2,
+      "visual": 2
+    },
+    "reason": "Three travelers cross a forbidden landscape where the journey tests their beliefs.",
+    "id": 1398,
+    "media_type": "movie",
+    "minutes": 163,
+    "director": "Andrei Tarkovsky",
+    "genres": [
+      "Drama",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "language": "ru",
+    "slug": "stalker-1979-film",
+    "source": "https://www.themoviedb.org/movie/1398",
+    "poster": "https://image.tmdb.org/t/p/w342/ezt0Z9wIcPIxiks0J4dm8zJn575.jpg",
+    "countries": [
+      "RU"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Moon",
+    "year": 2009,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "space": 2,
+      "lonely": 2,
+      "mystery": 2
+    },
+    "reason": "A lone lunar worker begins to question the terms of his assignment.",
+    "id": 17431,
+    "media_type": "movie",
+    "minutes": 97,
+    "director": "Duncan Jones",
+    "genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "moon-2009-film",
+    "source": "https://www.themoviedb.org/movie/17431",
+    "poster": "https://image.tmdb.org/t/p/w342/2tgl9q3ZaVQUfSsbftqhRxXCElB.jpg",
+    "countries": [
+      "GB"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Ex Machina",
+    "year": 2014,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "psychological": 2,
+      "suspense": 2,
+      "philosophy": 2
+    },
+    "reason": "A secluded interview becomes a tense study of control and perception.",
+    "id": 264660,
+    "media_type": "movie",
+    "minutes": 108,
+    "director": "Alex Garland",
+    "genres": [
+      "Drama",
+      "Science Fiction"
+    ],
+    "slug": "ex-machina-2014-film",
+    "source": "https://www.themoviedb.org/movie/264660",
+    "poster": "https://image.tmdb.org/t/p/w342/btbRB7BrD887j5NrvjxceRDmaot.jpg",
+    "countries": [
+      "GB"
+    ],
+    "context": "Choose this when you want tension to build as the story unfolds."
+  },
+  {
+    "title": "The Matrix",
+    "year": 1999,
+    "kind": "film",
+    "traits": {
+      "sf": 2,
+      "reality": 2,
+      "action": 2,
+      "philosophy": 2
+    },
+    "reason": "A computer hacker discovers a world of rules that can be broken.",
+    "id": 603,
+    "media_type": "movie",
+    "minutes": 136,
+    "director": "Lilly Wachowski",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "language": "en",
+    "slug": "the-matrix-1999-film",
+    "source": "https://www.themoviedb.org/movie/603",
+    "poster": "https://image.tmdb.org/t/p/w342/hEpWvX6Bp79eLxY1kX5ZZJcme5U.jpg",
+    "countries": [
+      "AU",
+      "US"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "The Thing",
+    "year": 1982,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "suspense": 2,
+      "psychological": 2,
+      "lonely": 2
+    },
+    "reason": "An Antarctic outpost becomes a pressure cooker when trust is the only defense.",
+    "id": 1091,
+    "media_type": "movie",
+    "minutes": 109,
+    "director": "John Carpenter",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Science Fiction"
+    ],
+    "language": "en",
+    "slug": "the-thing-1982-film",
+    "source": "https://www.themoviedb.org/movie/1091",
+    "poster": "https://image.tmdb.org/t/p/w342/s5fH3GqFcHbi2F0NSBSh4KRNTc0.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "The Shining",
+    "year": 1980,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "psychological": 2,
+      "visual": 2,
+      "suspense": 2
+    },
+    "reason": "A winter caretaker's isolation turns a hotel's geometry into a source of dread.",
+    "id": 694,
+    "media_type": "movie",
+    "minutes": 144,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "the-shining-1980-film",
+    "source": "https://www.themoviedb.org/movie/694",
+    "poster": "https://image.tmdb.org/t/p/w342/9fgh3Ns1iRzlQNYuJyK0ARQZU7w.jpg",
+    "countries": [
+      "US",
+      "GB"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "Get Out",
+    "year": 2017,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "suspense": 2,
+      "satire": 2,
+      "psychological": 2
+    },
+    "reason": "A family visit shifts from uneasy comedy to a nightmare of social control.",
+    "id": 419430,
+    "media_type": "movie",
+    "minutes": 104,
+    "director": "Jordan Peele",
+    "genres": [
+      "Mystery",
+      "Thriller",
+      "Horror"
+    ],
+    "language": "en",
+    "slug": "get-out-2017-film",
+    "source": "https://www.themoviedb.org/movie/419430",
+    "poster": "https://image.tmdb.org/t/p/w342/1SwAVYpuLj8KsHxllTF8Dt9dSSX.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "The Witch",
+    "year": 2015,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "slow": 2,
+      "visual": 2,
+      "period": 2
+    },
+    "reason": "A remote farming family confronts suspicion in a spare, wintry visual world.",
+    "id": 310131,
+    "media_type": "movie",
+    "minutes": 92,
+    "director": "Robert Eggers",
+    "genres": [
+      "Horror",
+      "Fantasy",
+      "Mystery"
+    ],
+    "slug": "the-witch-2015-film",
+    "source": "https://www.themoviedb.org/movie/310131",
+    "poster": "https://image.tmdb.org/t/p/w342/jfGsfzq5JrMAKbAOV2TmhsOs3tf.jpg",
+    "countries": [
+      "CA",
+      "US"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "Hereditary",
+    "year": 2018,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "psychological": 2,
+      "family": 2,
+      "suspense": 2
+    },
+    "reason": "A family's mourning gradually reveals a terrifying pattern beneath domestic life.",
+    "id": 493922,
+    "media_type": "movie",
+    "minutes": 128,
+    "director": "Ari Aster",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "slug": "hereditary-2018-film",
+    "source": "https://www.themoviedb.org/movie/493922",
+    "poster": "https://image.tmdb.org/t/p/w500/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "The Babadook",
+    "year": 2014,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "family": 2,
+      "psychological": 2
+    },
+    "reason": "A children's book gives a grieving mother's exhaustion a disturbing shape.",
+    "id": 242224,
+    "media_type": "movie",
+    "minutes": 93,
+    "director": "Jennifer Kent",
+    "genres": [
+      "Drama",
+      "Thriller",
+      "Horror"
+    ],
+    "language": "en",
+    "slug": "the-babadook-2014-film",
+    "source": "https://www.themoviedb.org/movie/242224",
+    "poster": "https://image.tmdb.org/t/p/w342/ohg11LlgBhuM2HKDslUpXSXjO6p.jpg",
+    "countries": [
+      "CA",
+      "AU"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "Psycho",
+    "year": 1960,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "suspense": 2,
+      "psychological": 2,
+      "classic": 2
+    },
+    "reason": "A roadside motel becomes the pivot of a meticulously controlled thriller.",
+    "id": 539,
+    "media_type": "movie",
+    "minutes": 109,
+    "director": "Alfred Hitchcock",
+    "genres": [
+      "Drama",
+      "Horror",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "psycho-1960-film",
+    "source": "https://www.themoviedb.org/movie/539",
+    "poster": "https://image.tmdb.org/t/p/w342/81d8oyEFgj7FlxJqSDXWr8JH8kV.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "Rosemary's Baby",
+    "year": 1968,
+    "kind": "film",
+    "traits": {
+      "horror": 2,
+      "city": 2,
+      "psychological": 2,
+      "suspense": 2
+    },
+    "reason": "An apartment and its friendly neighbors turn pregnancy into a study of paranoia.",
+    "id": 805,
+    "media_type": "movie",
+    "minutes": 136,
+    "director": "Roman Polanski",
+    "genres": [
+      "Horror",
+      "Drama",
+      "Mystery"
+    ],
+    "language": "en",
+    "slug": "rosemary-s-baby-1968-film",
+    "source": "https://www.themoviedb.org/movie/805",
+    "poster": "https://image.tmdb.org/t/p/w342/kqA1pt9ovovArgJZi2Lu4Unf6He.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "The Silence of the Lambs",
+    "year": 1991,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "psychological": 2,
+      "suspense": 2,
+      "mystery": 2
+    },
+    "reason": "A trainee investigator's conversations with a prisoner sharpen a procedural into psychological combat.",
+    "id": 274,
+    "media_type": "movie",
+    "minutes": 119,
+    "director": "Jonathan Demme",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "the-silence-of-the-lambs-1991-film",
+    "source": "https://www.themoviedb.org/movie/274",
+    "poster": "https://image.tmdb.org/t/p/w342/qjAyTj2BSth1EQ89vNfo0JYVPFN.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Se7en",
+    "year": 1995,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "mystery": 2,
+      "suspense": 2,
+      "city": 2,
+      "night": 2
+    },
+    "reason": "A rain-dark investigation follows two detectives through a punishing city.",
+    "id": 807,
+    "media_type": "movie",
+    "minutes": 127,
+    "director": "David Fincher",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "se7en-1995-film",
+    "source": "https://www.themoviedb.org/movie/807",
+    "poster": "https://image.tmdb.org/t/p/w342/8zw8IL4zEPjkh8Aysdcd0FwGMb0.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Zodiac",
+    "year": 2007,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "mystery": 2,
+      "slow": 2,
+      "work": 2,
+      "city": 2
+    },
+    "reason": "The long search for a killer shows how evidence and obsession wear down ordinary lives.",
+    "id": 1949,
+    "media_type": "movie",
+    "minutes": 157,
+    "director": "David Fincher",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "zodiac-2007-film",
+    "source": "https://www.themoviedb.org/movie/1949",
+    "poster": "https://image.tmdb.org/t/p/w342/bgLyOROfFQI3FqYL7jQbiaV8lkN.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Heat",
+    "year": 1995,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "city": 2,
+      "night": 2,
+      "connection": 2,
+      "visual": 2
+    },
+    "reason": "A detective and a thief recognize the cost of their choices across a restless Los Angeles.",
+    "id": 949,
+    "media_type": "movie",
+    "minutes": 170,
+    "director": "Michael Mann",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "heat-1995-film",
+    "source": "https://www.themoviedb.org/movie/949",
+    "poster": "https://image.tmdb.org/t/p/w342/zMyfPUelumio3tiDKPffaUpsQTD.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "The Godfather",
+    "year": 1972,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "family": 2,
+      "classic": 2,
+      "slow": 2
+    },
+    "reason": "A son's entry into his family's business unfolds through intimate rituals of power.",
+    "id": 238,
+    "media_type": "movie",
+    "minutes": 175,
+    "director": "Francis Ford Coppola",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "language": "en",
+    "slug": "the-godfather-1972-film",
+    "source": "https://www.themoviedb.org/movie/238",
+    "poster": "https://image.tmdb.org/t/p/w342/rPdtLWNsZmAtoZl9PK7S2wE3qiS.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Goodfellas",
+    "year": 1990,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "city": 2,
+      "anxiety": 2
+    },
+    "reason": "A seductive rush through mob life gradually gives way to suspicion and collapse.",
+    "id": 769,
+    "media_type": "movie",
+    "minutes": 145,
+    "director": "Martin Scorsese",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "language": "en",
+    "slug": "goodfellas-1990-film",
+    "source": "https://www.themoviedb.org/movie/769",
+    "poster": "https://image.tmdb.org/t/p/w342/hAPeXBdGDGmXRPj4OZZ0poH65Iu.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "The Conversation",
+    "year": 1974,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "psychological": 2,
+      "lonely": 2,
+      "mystery": 2
+    },
+    "reason": "A surveillance expert's careful work turns inward as a recording troubles his conscience.",
+    "id": 592,
+    "media_type": "movie",
+    "minutes": 113,
+    "director": "Francis Ford Coppola",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "language": "en",
+    "slug": "the-conversation-1974-film",
+    "source": "https://www.themoviedb.org/movie/592",
+    "poster": "https://image.tmdb.org/t/p/w342/un30a9MWgCzMIBpOp3P29W5eHvZ.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Double Indemnity",
+    "year": 1944,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "romance": 2,
+      "suspense": 2,
+      "classic": 2
+    },
+    "reason": "A murder plot is told through the fatalistic confession of an insurance salesman.",
+    "id": 996,
+    "media_type": "movie",
+    "minutes": 107,
+    "director": "Billy Wilder",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "double-indemnity-1944-film",
+    "source": "https://www.themoviedb.org/movie/996",
+    "poster": "https://image.tmdb.org/t/p/w342/nW0cCpfuGcR1JG7EinDbdL2Ijf2.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Memories of Murder",
+    "year": 2003,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "mystery": 2,
+      "slow": 2,
+      "place": 2,
+      "world": 2
+    },
+    "reason": "A provincial investigation exposes the limits of detectives and their institutions.",
+    "id": 11423,
+    "media_type": "movie",
+    "minutes": 129,
+    "director": "Bong Joon Ho",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "language": "ko",
+    "slug": "memories-of-murder-2003-film",
+    "source": "https://www.themoviedb.org/movie/11423",
+    "poster": "https://image.tmdb.org/t/p/w342/gawnVe9cFowdoDLo9Pok12NTw39.jpg",
+    "countries": [
+      "KR"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Parasite",
+    "year": 2019,
+    "kind": "film",
+    "traits": {
+      "satire": 2,
+      "family": 2,
+      "suspense": 2,
+      "visual": 2,
+      "world": 2
+    },
+    "reason": "The architecture of two homes makes a precarious arrangement between families visible.",
+    "id": 496243,
+    "media_type": "movie",
+    "minutes": 133,
+    "director": "Bong Joon Ho",
+    "genres": [
+      "Comedy",
+      "Thriller",
+      "Drama"
+    ],
+    "slug": "parasite-2019-film",
+    "source": "https://www.themoviedb.org/movie/496243",
+    "poster": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "context": "Choose this when you want tension to build as the story unfolds."
+  },
+  {
+    "title": "No Country for Old Men",
+    "year": 2007,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "suspense": 2,
+      "journey": 2,
+      "visual": 2
+    },
+    "reason": "A stolen case sets a spare pursuit in motion across an unforgiving landscape.",
+    "id": 6977,
+    "media_type": "movie",
+    "minutes": 122,
+    "director": "Joel Coen",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "no-country-for-old-men-2007-film",
+    "source": "https://www.themoviedb.org/movie/6977",
+    "poster": "https://image.tmdb.org/t/p/w342/6o0UWX2naW7HK45PDNYmoMIk5qs.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Fargo",
+    "year": 1996,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "comedy": 2,
+      "suspense": 2,
+      "place": 2
+    },
+    "reason": "A modest kidnapping scheme spirals through snowy landscapes and darkly comic conversations.",
+    "id": 275,
+    "media_type": "movie",
+    "minutes": 98,
+    "director": "Joel Coen",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "fargo-1996-film",
+    "source": "https://www.themoviedb.org/movie/275",
+    "poster": "https://image.tmdb.org/t/p/w342/pyEkyYgtyjOX1R9EYyUcgbK1sTn.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "visual": 2,
+      "period": 2,
+      "connection": 2
+    },
+    "reason": "A concierge's loyalty anchors an intricately framed tale of a disappearing world.",
+    "id": 120467,
+    "media_type": "movie",
+    "minutes": 99,
+    "director": "Wes Anderson",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "the-grand-budapest-hotel-2014-film",
+    "source": "https://www.themoviedb.org/movie/120467",
+    "poster": "https://image.tmdb.org/t/p/w342/nX5XotM9yprCKarRH4fzOq1VM1J.jpg",
+    "countries": [
+      "GB",
+      "US",
+      "DE"
+    ],
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "Some Like It Hot",
+    "year": 1959,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "romance": 2,
+      "classic": 2,
+      "journey": 2
+    },
+    "reason": "Two musicians in disguise turn a train journey into a nimble romantic farce.",
+    "id": 239,
+    "media_type": "movie",
+    "minutes": 122,
+    "director": "Billy Wilder",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "some-like-it-hot-1959-film",
+    "source": "https://www.themoviedb.org/movie/239",
+    "poster": "https://image.tmdb.org/t/p/w342/pxc9EFCMYkItESpqqrI783yl8Gh.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Groundhog Day",
+    "year": 1993,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "time": 2,
+      "romance": 2,
+      "routine": 2
+    },
+    "reason": "A weatherman's repeated day turns comic irritation into an experiment in empathy.",
+    "id": 137,
+    "media_type": "movie",
+    "minutes": 101,
+    "director": "Harold Ramis",
+    "genres": [
+      "Romance",
+      "Fantasy",
+      "Drama",
+      "Comedy"
+    ],
+    "language": "en",
+    "slug": "groundhog-day-1993-film",
+    "source": "https://www.themoviedb.org/movie/137",
+    "poster": "https://image.tmdb.org/t/p/w342/vXjVd0Vu0MXRZnga7wEnHIIhO5B.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "The Apartment",
+    "year": 1960,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "romance": 2,
+      "city": 2,
+      "lonely": 2,
+      "classic": 2
+    },
+    "reason": "An office worker's borrowed apartment becomes the uneasy meeting point of ambition and affection.",
+    "id": 284,
+    "media_type": "movie",
+    "minutes": 125,
+    "director": "Billy Wilder",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "the-apartment-1960-film",
+    "source": "https://www.themoviedb.org/movie/284",
+    "poster": "https://image.tmdb.org/t/p/w342/6OH3HlplEGoGjqeqRmWaVBGqbav.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Playtime",
+    "year": 1967,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "visual": 2,
+      "city": 2,
+      "place": 2,
+      "classic": 2
+    },
+    "reason": "Glass and steel frame tiny comic encounters in a city full of visual rhymes.",
+    "id": 10227,
+    "media_type": "movie",
+    "minutes": 124,
+    "director": "Jacques Tati",
+    "genres": [
+      "Comedy"
+    ],
+    "language": "fr",
+    "slug": "playtime-1967-film",
+    "source": "https://www.themoviedb.org/movie/10227",
+    "poster": "https://image.tmdb.org/t/p/w342/usi14aw1qnFN2xl5FaNbpXErS4F.jpg",
+    "countries": [
+      "FR",
+      "IT"
+    ],
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "The Big Lebowski",
+    "year": 1998,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "crime": 2,
+      "city": 2
+    },
+    "reason": "A laid-back bowler drifts through an absurdly complicated Los Angeles mystery.",
+    "id": 115,
+    "media_type": "movie",
+    "minutes": 117,
+    "director": "Joel Coen",
+    "genres": [
+      "Comedy",
+      "Crime"
+    ],
+    "language": "en",
+    "slug": "the-big-lebowski-1998-film",
+    "source": "https://www.themoviedb.org/movie/115",
+    "poster": "https://image.tmdb.org/t/p/w342/qiE3ovg9TPylHReZjizQ40LsKZV.jpg",
+    "countries": [
+      "GB",
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Little Miss Sunshine",
+    "year": 2006,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "family": 2,
+      "journey": 2,
+      "connection": 2
+    },
+    "reason": "A family road trip finds tenderness in the shared effort of an awkward pageant.",
+    "id": 773,
+    "media_type": "movie",
+    "minutes": 102,
+    "director": "Jonathan Dayton",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "little-miss-sunshine-2006-film",
+    "source": "https://www.themoviedb.org/movie/773",
+    "poster": "https://image.tmdb.org/t/p/w342/5ZuviyEOkelod8x5j5CWa45jsw2.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "Paddington 2",
+    "year": 2017,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "connection": 2,
+      "comfort": 2,
+      "visual": 2
+    },
+    "reason": "A generous bear's trust in his neighbors makes a prison comedy unexpectedly warm.",
+    "id": 346648,
+    "media_type": "movie",
+    "minutes": 104,
+    "director": "Paul King",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Family"
+    ],
+    "slug": "paddington-2-2017-film",
+    "source": "https://www.themoviedb.org/movie/346648",
+    "poster": "https://image.tmdb.org/t/p/w500/1OJ9vkD5xPt3skC6KguyXAgagRZ.jpg",
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "Chef",
+    "year": 2014,
+    "kind": "film",
+    "traits": {
+      "comedy": 2,
+      "journey": 2,
+      "work": 2,
+      "connection": 2,
+      "comfort": 2
+    },
+    "reason": "A chef rebuilds a relationship with his son through food and a cross-country drive.",
+    "id": 212778,
+    "media_type": "movie",
+    "minutes": 114,
+    "director": "Jon Favreau",
+    "genres": [
+      "Comedy"
+    ],
+    "language": "en",
+    "slug": "chef-2014-film",
+    "source": "https://www.themoviedb.org/movie/212778",
+    "poster": "https://image.tmdb.org/t/p/w342/dwweMX2MqYOYGg2Z2lZ8f6uopcg.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "The Truman Show",
+    "year": 1998,
+    "kind": "film",
+    "traits": {
+      "reality": 2,
+      "comedy": 2,
+      "philosophy": 2,
+      "visual": 2
+    },
+    "reason": "A man's immaculate hometown becomes strange as the seams of his reality show appear.",
+    "id": 37165,
+    "media_type": "movie",
+    "minutes": 103,
+    "director": "Peter Weir",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "the-truman-show-1998-film",
+    "source": "https://www.themoviedb.org/movie/37165",
+    "poster": "https://image.tmdb.org/t/p/w342/EelZzudHRvJmjWccWscN1S5vmI.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "Mulholland Drive",
+    "year": 2001,
+    "kind": "film",
+    "traits": {
+      "reality": 2,
+      "psychological": 2,
+      "mystery": 2,
+      "night": 2,
+      "visual": 2
+    },
+    "reason": "A hopeful arrival in Hollywood dissolves into a dream of fractured identities.",
+    "id": 1018,
+    "media_type": "movie",
+    "minutes": 147,
+    "director": "David Lynch",
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Mystery"
+    ],
+    "language": "en",
+    "slug": "mulholland-drive-2001-film",
+    "source": "https://www.themoviedb.org/movie/1018",
+    "poster": "https://image.tmdb.org/t/p/w342/oKyY4TFaLjQTgyX8oRde82GinOw.jpg",
+    "countries": [
+      "FR",
+      "US"
+    ],
+    "context": "Expect a story that plays with perception and interpretation."
+  },
+  {
+    "title": "Eternal Sunshine of the Spotless Mind",
+    "year": 2004,
+    "kind": "film",
+    "traits": {
+      "reality": 2,
+      "romance": 2,
+      "time": 2,
+      "connection": 2
+    },
+    "reason": "A couple's disappearing memories make the texture of a relationship visible.",
+    "id": 38,
+    "media_type": "movie",
+    "minutes": 108,
+    "director": "Michel Gondry",
+    "genres": [
+      "Science Fiction",
+      "Drama",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "eternal-sunshine-of-the-spotless-mind-2004-film",
+    "source": "https://www.themoviedb.org/movie/38",
+    "poster": "https://image.tmdb.org/t/p/w342/7y3eYvTsGjxPYDtSnumCLIMDkrV.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Inception",
+    "year": 2010,
+    "kind": "film",
+    "traits": {
+      "reality": 2,
+      "sf": 2,
+      "suspense": 2,
+      "time": 2
+    },
+    "reason": "Nested dreams turn a heist into a puzzle about perception and loss.",
+    "id": 27205,
+    "media_type": "movie",
+    "minutes": 148,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Science Fiction",
+      "Mystery",
+      "Adventure"
+    ],
+    "language": "en",
+    "slug": "inception-2010-film",
+    "source": "https://www.themoviedb.org/movie/27205",
+    "poster": "https://image.tmdb.org/t/p/w342/qmDpIHrmpJINaRKAfWQfftjCdyi.jpg",
+    "countries": [
+      "GB",
+      "US"
+    ],
+    "context": "Choose this when you want tension to build as the story unfolds."
+  },
+  {
+    "title": "Perfect Blue",
+    "year": 1997,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "reality": 2,
+      "psychological": 2,
+      "horror": 2
+    },
+    "reason": "An idol's screen persona fractures the boundary between performance and private life.",
+    "id": 10494,
+    "media_type": "movie",
+    "minutes": 81,
+    "director": "Satoshi Kon",
+    "genres": [
+      "Animation",
+      "Thriller"
+    ],
+    "language": "ja",
+    "slug": "perfect-blue-1997-film",
+    "source": "https://www.themoviedb.org/movie/10494",
+    "poster": "https://image.tmdb.org/t/p/w342/qDLeGIVhni3bRDunByBzhgY4wKZ.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "Paprika",
+    "year": 2006,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "reality": 2,
+      "sf": 2,
+      "visual": 2
+    },
+    "reason": "A dream device unleashes a parade of images that spills into waking Tokyo.",
+    "id": 4977,
+    "media_type": "movie",
+    "minutes": 90,
+    "director": "Satoshi Kon",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Mystery",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "language": "ja",
+    "slug": "paprika-2006-film",
+    "source": "https://www.themoviedb.org/movie/4977",
+    "poster": "https://image.tmdb.org/t/p/w342/dJI2FSs3qfEPW82cWYfIaV8cVmN.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "The Double Life of Véronique",
+    "year": 1991,
+    "kind": "film",
+    "traits": {
+      "reality": 2,
+      "romance": 2,
+      "visual": 2,
+      "philosophy": 2
+    },
+    "reason": "Two women's lives echo through music, color and sensations neither can explain.",
+    "id": 1600,
+    "media_type": "movie",
+    "minutes": 97,
+    "director": "Krzysztof Kieślowski",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "language": "fr",
+    "slug": "the-double-life-of-veronique-1991-film",
+    "source": "https://www.themoviedb.org/movie/1600",
+    "poster": "https://image.tmdb.org/t/p/w342/CuBNIdRCfFbTQTZtK0G99mxI42.jpg",
+    "countries": [
+      "FR",
+      "NO",
+      "PL"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Persona",
+    "year": 1966,
+    "kind": "film",
+    "traits": {
+      "reality": 2,
+      "psychological": 2,
+      "classic": 2,
+      "visual": 2
+    },
+    "reason": "Two women's identities begin to blur in an austere island retreat.",
+    "id": 797,
+    "media_type": "movie",
+    "minutes": 85,
+    "director": "Ingmar Bergman",
+    "genres": [
+      "Drama"
+    ],
+    "language": "sv",
+    "slug": "persona-1966-film",
+    "source": "https://www.themoviedb.org/movie/797",
+    "poster": "https://image.tmdb.org/t/p/w342/cjAnlvCrp9ZY7atASUsxRrhve7o.jpg",
+    "countries": [
+      "SE"
+    ],
+    "context": "Expect a story that plays with perception and interpretation."
+  },
+  {
+    "title": "Tokyo Story",
+    "year": 1953,
+    "kind": "film",
+    "traits": {
+      "quiet": 2,
+      "family": 2,
+      "classic": 2,
+      "world": 2,
+      "slow": 2
+    },
+    "reason": "An elderly couple's visit lets ordinary courtesies reveal a painful distance between generations.",
+    "id": 18148,
+    "media_type": "movie",
+    "minutes": 136,
+    "director": "Yasujirō Ozu",
+    "genres": [
+      "Drama"
+    ],
+    "language": "ja",
+    "slug": "tokyo-story-1953-film",
+    "source": "https://www.themoviedb.org/movie/18148",
+    "poster": "https://image.tmdb.org/t/p/w342/mMlPycVtj0bYZvTBpHe5BpVBk2S.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "In the Mood for Love",
+    "year": 2000,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "slow": 2,
+      "city": 2,
+      "visual": 2,
+      "world": 2
+    },
+    "reason": "Neighbors' restrained encounters turn hallways, music and repeated gestures into longing.",
+    "id": 843,
+    "media_type": "movie",
+    "minutes": 98,
+    "director": "Wong Kar-wai",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "cn",
+    "slug": "in-the-mood-for-love-2000-film",
+    "source": "https://www.themoviedb.org/movie/843",
+    "poster": "https://image.tmdb.org/t/p/w342/unOW3SxFxBdd7LMWjmRONdHWKPb.jpg",
+    "countries": [
+      "CN",
+      "HK"
+    ],
+    "context": "Expect an unhurried rhythm and attention to detail."
+  },
+  {
+    "title": "Chungking Express",
+    "year": 1994,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "city": 2,
+      "night": 2,
+      "world": 2,
+      "connection": 2
+    },
+    "reason": "Two drifting Hong Kong romances find rhythm in food counters and passing crowds.",
+    "id": 11104,
+    "media_type": "movie",
+    "minutes": 102,
+    "director": "Wong Kar-wai",
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Romance"
+    ],
+    "language": "cn",
+    "slug": "chungking-express-1994-film",
+    "source": "https://www.themoviedb.org/movie/11104",
+    "poster": "https://image.tmdb.org/t/p/w342/yQUjZTzwgskqOJdr3jhwQ4yTkvb.jpg",
+    "countries": [
+      "HK"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Happy Together",
+    "year": 1997,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "journey": 2,
+      "lonely": 2,
+      "world": 2,
+      "visual": 2
+    },
+    "reason": "A couple's move to Buenos Aires exposes the distance between wanting closeness and sustaining it.",
+    "id": 18329,
+    "media_type": "movie",
+    "minutes": 96,
+    "director": "Wong Kar-wai",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "zh",
+    "slug": "happy-together-1997-film",
+    "source": "https://www.themoviedb.org/movie/18329",
+    "poster": "https://image.tmdb.org/t/p/w342/bBzEiEXV3TPPtWntfEN4KFCMsVo.jpg",
+    "countries": [
+      "HK"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "A Separation",
+    "year": 2011,
+    "kind": "film",
+    "traits": {
+      "family": 2,
+      "psychological": 2,
+      "world": 2,
+      "suspense": 2
+    },
+    "reason": "A household dispute reveals competing obligations without offering an easy verdict.",
+    "id": 60243,
+    "media_type": "movie",
+    "minutes": 123,
+    "director": "Asghar Farhadi",
+    "genres": [
+      "Drama"
+    ],
+    "language": "fa",
+    "slug": "a-separation-2011-film",
+    "source": "https://www.themoviedb.org/movie/60243",
+    "poster": "https://image.tmdb.org/t/p/w342/hMQXRvVmlo52rSZjehkBU42ljue.jpg",
+    "countries": [
+      "IR",
+      "FR"
+    ],
+    "context": "Choose this when you want tension to build as the story unfolds."
+  },
+  {
+    "title": "The White Ribbon",
+    "year": 2009,
+    "kind": "film",
+    "traits": {
+      "period": 2,
+      "mystery": 2,
+      "slow": 2,
+      "world": 2,
+      "visual": 2
+    },
+    "reason": "A village's unexplained incidents expose tensions beneath rigid social rituals.",
+    "id": 37903,
+    "media_type": "movie",
+    "minutes": 144,
+    "director": "Michael Haneke",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "language": "de",
+    "slug": "the-white-ribbon-2009-film",
+    "source": "https://www.themoviedb.org/movie/37903",
+    "poster": "https://image.tmdb.org/t/p/w342/gcEY6iTlh8cj9uSlIoKMyBzRvsW.jpg",
+    "countries": [
+      "AT",
+      "FR",
+      "DE",
+      "IT"
+    ],
+    "context": "Expect an unhurried rhythm and attention to detail."
+  },
+  {
+    "title": "The Handmaiden",
+    "year": 2016,
+    "kind": "film",
+    "traits": {
+      "period": 2,
+      "romance": 2,
+      "crime": 2,
+      "visual": 2,
+      "world": 2
+    },
+    "reason": "A confidence trick shifts perspective through elaborate interiors and unexpected desire.",
+    "id": 290098,
+    "media_type": "movie",
+    "minutes": 145,
+    "director": "Park Chan-wook",
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Romance"
+    ],
+    "language": "ko",
+    "slug": "the-handmaiden-2016-film",
+    "source": "https://www.themoviedb.org/movie/290098",
+    "poster": "https://image.tmdb.org/t/p/w342/wvzfK5QR6dGLwND8MCzWjsQWG4Q.jpg",
+    "countries": [
+      "KR"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Pan's Labyrinth",
+    "year": 2006,
+    "kind": "film",
+    "traits": {
+      "fantasy": 2,
+      "horror": 2,
+      "visual": 2,
+      "world": 2,
+      "period": 2
+    },
+    "reason": "A child's fairy-tale trials unfold beside the brutal authority of postwar Spain.",
+    "id": 1417,
+    "media_type": "movie",
+    "minutes": 118,
+    "director": "Guillermo del Toro",
+    "genres": [
+      "Fantasy",
+      "Drama",
+      "War"
+    ],
+    "language": "es",
+    "slug": "pan-s-labyrinth-2006-film",
+    "source": "https://www.themoviedb.org/movie/1417",
+    "poster": "https://image.tmdb.org/t/p/w342/t0TDsqbCTgSi0AL7k4baZrOYYhi.jpg",
+    "countries": [
+      "ES",
+      "US",
+      "MX"
+    ],
+    "context": "Choose this for unsettling material and sustained tension."
+  },
+  {
+    "title": "City of God",
+    "year": 2002,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "city": 2,
+      "world": 2,
+      "visual": 2,
+      "anxiety": 2
+    },
+    "reason": "A young photographer narrates the changing lives of a Rio neighborhood through restless editing.",
+    "id": 598,
+    "media_type": "movie",
+    "minutes": 130,
+    "director": "Fernando Meirelles",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "language": "pt",
+    "slug": "city-of-god-2002-film",
+    "source": "https://www.themoviedb.org/movie/598",
+    "poster": "https://image.tmdb.org/t/p/w342/gCqnQaq8T4CfioP9uETLx9iMJF4.jpg",
+    "countries": [
+      "BR",
+      "FR"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Roma",
+    "year": 2018,
+    "kind": "film",
+    "traits": {
+      "quiet": 2,
+      "routine": 2,
+      "family": 2,
+      "world": 2,
+      "visual": 2
+    },
+    "reason": "A domestic worker's daily labor anchors a richly observed portrait of Mexico City.",
+    "id": 426426,
+    "media_type": "movie",
+    "minutes": 135,
+    "director": "Alfonso Cuarón",
+    "genres": [
+      "Drama"
+    ],
+    "slug": "roma-2018-film",
+    "source": "https://www.themoviedb.org/movie/426426",
+    "poster": "https://image.tmdb.org/t/p/w500/dtIIyQyALk57ko5bjac7hi01YQ.jpg",
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "The Secret in Their Eyes",
+    "year": 2009,
+    "kind": "film",
+    "traits": {
+      "crime": 2,
+      "mystery": 2,
+      "romance": 2,
+      "time": 2,
+      "world": 2
+    },
+    "reason": "A retired investigator revisits an old case and the life he left unresolved.",
+    "id": 25376,
+    "media_type": "movie",
+    "minutes": 129,
+    "director": "Juan José Campanella",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery",
+      "Romance"
+    ],
+    "language": "es",
+    "slug": "the-secret-in-their-eyes-2009-film",
+    "source": "https://www.themoviedb.org/movie/25376",
+    "poster": "https://image.tmdb.org/t/p/w342/z2mUzEqDi7DtA1E4mYzVjbzXnqE.jpg",
+    "countries": [
+      "AR",
+      "ES"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "The Battle of Algiers",
+    "year": 1966,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "crime": 2,
+      "world": 2,
+      "period": 2
+    },
+    "reason": "A street-level reconstruction follows the escalating struggle for control of Algiers.",
+    "id": 17295,
+    "media_type": "movie",
+    "minutes": 121,
+    "director": "Gillo Pontecorvo",
+    "genres": [
+      "Drama",
+      "War",
+      "History"
+    ],
+    "language": "it",
+    "slug": "the-battle-of-algiers-1966-film",
+    "source": "https://www.themoviedb.org/movie/17295",
+    "poster": "https://image.tmdb.org/t/p/w342/zsNc43QfSqeMBW186o9Fozfmkst.jpg",
+    "countries": [
+      "IT",
+      "DZ"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Seven Samurai",
+    "year": 1954,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "action": 2,
+      "world": 2,
+      "period": 2,
+      "connection": 2
+    },
+    "reason": "A village's defense gives an ensemble time to show the work of becoming a team.",
+    "id": 346,
+    "media_type": "movie",
+    "minutes": 207,
+    "director": "Akira Kurosawa",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "language": "ja",
+    "slug": "seven-samurai-1954-film",
+    "source": "https://www.themoviedb.org/movie/346",
+    "poster": "https://image.tmdb.org/t/p/w342/v6xrz4fr92KY1oNC3HsEvrsvR1n.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "A fit for exploring a story through its historical setting."
+  },
+  {
+    "title": "Spirited Away",
+    "year": 2001,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "fantasy": 2,
+      "world": 2,
+      "journey": 2,
+      "visual": 2
+    },
+    "reason": "A child navigates a bathhouse of spirits through work, courage and strange hospitality.",
+    "id": 129,
+    "media_type": "movie",
+    "minutes": 125,
+    "director": "Hayao Miyazaki",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Animation",
+      "Family"
+    ],
+    "language": "ja",
+    "slug": "spirited-away-2001-film",
+    "source": "https://www.themoviedb.org/movie/129",
+    "poster": "https://image.tmdb.org/t/p/w342/ynXoOxmDHNQ4UAy0oU6avW71HVW.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "Choose this to explore animation as a storytelling medium."
+  },
+  {
+    "title": "Princess Mononoke",
+    "year": 1997,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "fantasy": 2,
+      "world": 2,
+      "visual": 2,
+      "journey": 2
+    },
+    "reason": "A forest conflict refuses simple heroes as industry and nature collide.",
+    "id": 128,
+    "media_type": "movie",
+    "minutes": 134,
+    "director": "Hayao Miyazaki",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Animation"
+    ],
+    "language": "ja",
+    "slug": "princess-mononoke-1997-film",
+    "source": "https://www.themoviedb.org/movie/128",
+    "poster": "https://image.tmdb.org/t/p/w342/gzlJkVfWV5VEG5xK25cvFGJgkDz.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "Choose this to explore animation as a storytelling medium."
+  },
+  {
+    "title": "Akira",
+    "year": 1988,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "sf": 2,
+      "city": 2,
+      "visual": 2,
+      "anxiety": 2,
+      "world": 2
+    },
+    "reason": "A motorcycle gang's fate spirals through an explosive vision of a rebuilt Tokyo.",
+    "id": 149,
+    "media_type": "movie",
+    "minutes": 124,
+    "director": "Katsuhiro Ōtomo",
+    "genres": [
+      "Science Fiction",
+      "Animation"
+    ],
+    "language": "ja",
+    "slug": "akira-1988-film",
+    "source": "https://www.themoviedb.org/movie/149",
+    "poster": "https://image.tmdb.org/t/p/w342/8Pt7hlu7fkc5IIR0VZ2kNGY8sT4.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Ghost in the Shell",
+    "year": 1995,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "sf": 2,
+      "city": 2,
+      "philosophy": 2,
+      "visual": 2,
+      "world": 2
+    },
+    "reason": "A cybernetic officer moves through a city that questions where the self resides.",
+    "id": 9323,
+    "media_type": "movie",
+    "minutes": 83,
+    "director": "Mamoru Oshii",
+    "genres": [
+      "Action",
+      "Animation",
+      "Science Fiction"
+    ],
+    "language": "ja",
+    "slug": "ghost-in-the-shell-1995-film",
+    "source": "https://www.themoviedb.org/movie/9323",
+    "poster": "https://image.tmdb.org/t/p/w342/9gC88zYUBARRSThcG93MvW14sqx.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "The Tale of the Princess Kaguya",
+    "year": 2013,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "world": 2,
+      "visual": 2,
+      "period": 2
+    },
+    "reason": "Expressive brushwork follows a foundling caught between freedom and prescribed status.",
+    "id": 149871,
+    "media_type": "movie",
+    "minutes": 137,
+    "director": "Isao Takahata",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Fantasy"
+    ],
+    "language": "ja",
+    "slug": "the-tale-of-the-princess-kaguya-2013-film",
+    "source": "https://www.themoviedb.org/movie/149871",
+    "poster": "https://image.tmdb.org/t/p/w342/11Az4sMt1C9sm8atgB199Z0BsIQ.jpg",
+    "countries": [
+      "JP"
+    ],
+    "context": "Choose this to explore animation as a storytelling medium."
+  },
+  {
+    "title": "Persepolis",
+    "year": 2007,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "world": 2,
+      "period": 2,
+      "connection": 2
+    },
+    "reason": "A young Iranian woman's coming of age uses stark graphic images to hold public and private history together.",
+    "id": 2011,
+    "media_type": "movie",
+    "minutes": 95,
+    "director": "Vincent Paronnaud",
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "language": "fr",
+    "slug": "persepolis-2007-film",
+    "source": "https://www.themoviedb.org/movie/2011",
+    "poster": "https://image.tmdb.org/t/p/w342/dYvyF1RlNokAd1N7Nek0vDpYsV6.jpg",
+    "countries": [
+      "FR",
+      "US"
+    ],
+    "context": "Choose this to explore animation as a storytelling medium."
+  },
+  {
+    "title": "Waltz with Bashir",
+    "year": 2008,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "world": 2,
+      "philosophy": 2,
+      "mystery": 2
+    },
+    "reason": "An animated inquiry into missing memories makes the limits of recollection part of the story.",
+    "id": 8885,
+    "media_type": "movie",
+    "minutes": 90,
+    "director": "Ari Folman",
+    "genres": [
+      "Drama",
+      "Animation",
+      "War"
+    ],
+    "language": "he",
+    "slug": "waltz-with-bashir-2008-film",
+    "source": "https://www.themoviedb.org/movie/8885",
+    "poster": "https://image.tmdb.org/t/p/w342/qPINEHB2j0PUKDqo8MNLcGEjoB7.jpg",
+    "countries": [
+      "IL",
+      "FR",
+      "DE"
+    ],
+    "context": "Choose this to explore animation as a storytelling medium."
+  },
+  {
+    "title": "Fantastic Mr. Fox",
+    "year": 2009,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "comedy": 2,
+      "comfort": 2,
+      "family": 2,
+      "visual": 2
+    },
+    "reason": "Handmade textures and precise comic timing accompany a fox's increasingly risky schemes.",
+    "id": 10315,
+    "media_type": "movie",
+    "minutes": 87,
+    "director": "Wes Anderson",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family"
+    ],
+    "language": "en",
+    "slug": "fantastic-mr-fox-2009-film",
+    "source": "https://www.themoviedb.org/movie/10315",
+    "poster": "https://image.tmdb.org/t/p/w342/750pfEttsYAVmynRg2vmt1AXh4q.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this to explore animation as a storytelling medium."
+  },
+  {
+    "title": "The Iron Giant",
+    "year": 1999,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "sf": 2,
+      "comfort": 2,
+      "connection": 2
+    },
+    "reason": "A boy befriends a giant machine in a story about choosing who to become.",
+    "id": 10386,
+    "media_type": "movie",
+    "minutes": 86,
+    "director": "Brad Bird",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Family",
+      "Fantasy",
+      "Science Fiction"
+    ],
+    "language": "en",
+    "slug": "the-iron-giant-1999-film",
+    "source": "https://www.themoviedb.org/movie/10386",
+    "poster": "https://image.tmdb.org/t/p/w342/rdN6IjV4xlDDhrT8ewkkJfPvp2e.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "WALL-E",
+    "year": 2008,
+    "kind": "film",
+    "traits": {
+      "animation": 2,
+      "sf": 2,
+      "connection": 2,
+      "visual": 2,
+      "comfort": 2
+    },
+    "reason": "A silent machine's collection of discarded objects gives a planetary story its human scale.",
+    "id": 10681,
+    "media_type": "movie",
+    "minutes": 98,
+    "director": "Andrew Stanton",
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "language": "en",
+    "slug": "wall-e-2008-film",
+    "source": "https://www.themoviedb.org/movie/10681",
+    "poster": "https://image.tmdb.org/t/p/w342/9cJETuLMc6R0bTWRA5i7ctY9bxk.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "The Red Shoes",
+    "year": 1948,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "visual": 2,
+      "romance": 2,
+      "filmmaking": 2
+    },
+    "reason": "A dancer's artistic obsession takes flight in an extravagant ballet sequence.",
+    "id": 19542,
+    "media_type": "movie",
+    "minutes": 133,
+    "director": "Michael Powell",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "the-red-shoes-1948-film",
+    "source": "https://www.themoviedb.org/movie/19542",
+    "poster": "https://image.tmdb.org/t/p/w342/oyOtIdNJJO8zVwPyCtxVRxPLuHO.jpg",
+    "countries": [
+      "GB"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "The 400 Blows",
+    "year": 1959,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "world": 2,
+      "quiet": 2,
+      "journey": 2
+    },
+    "reason": "A Parisian boy's encounters with school and home build toward an open-ended escape.",
+    "id": 147,
+    "media_type": "movie",
+    "minutes": 99,
+    "director": "François Truffaut",
+    "genres": [
+      "Drama"
+    ],
+    "language": "fr",
+    "slug": "the-400-blows-1959-film",
+    "source": "https://www.themoviedb.org/movie/147",
+    "poster": "https://image.tmdb.org/t/p/w342/nKVXTcCtOc3Zuu4yCEDMOUyeXfH.jpg",
+    "countries": [
+      "FR"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Breathless",
+    "year": 1960,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "world": 2,
+      "crime": 2,
+      "city": 2,
+      "filmmaking": 2
+    },
+    "reason": "Jump cuts and street photography make a fugitive romance feel newly improvised.",
+    "id": 269,
+    "media_type": "movie",
+    "minutes": 90,
+    "director": "Jean-Luc Godard",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "language": "fr",
+    "slug": "breathless-1960-film",
+    "source": "https://www.themoviedb.org/movie/269",
+    "poster": "https://image.tmdb.org/t/p/w342/o5xay1pqvpnIXcFAzgFyWcF6tua.jpg",
+    "countries": [
+      "FR"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Vertigo",
+    "year": 1958,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "psychological": 2,
+      "romance": 2,
+      "mystery": 2,
+      "visual": 2
+    },
+    "reason": "A detective's fixation is mapped through San Francisco's color, heights and repetitions.",
+    "id": 426,
+    "media_type": "movie",
+    "minutes": 128,
+    "director": "Alfred Hitchcock",
+    "genres": [
+      "Mystery",
+      "Romance",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "vertigo-1958-film",
+    "source": "https://www.themoviedb.org/movie/426",
+    "poster": "https://image.tmdb.org/t/p/w342/obhM86qyv8RsE69XSMTtT9FdE0b.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Rear Window",
+    "year": 1954,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "mystery": 2,
+      "suspense": 2,
+      "city": 2,
+      "filmmaking": 2
+    },
+    "reason": "A photographer's courtyard view turns looking itself into a suspenseful cinematic device.",
+    "id": 567,
+    "media_type": "movie",
+    "minutes": 112,
+    "director": "Alfred Hitchcock",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "language": "en",
+    "slug": "rear-window-1954-film",
+    "source": "https://www.themoviedb.org/movie/567",
+    "poster": "https://image.tmdb.org/t/p/w342/oXbT7vlLmZ76kWoHe5XJYuyJUgp.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this when you want tension to build as the story unfolds."
+  },
+  {
+    "title": "Citizen Kane",
+    "year": 1941,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "mystery": 2,
+      "filmmaking": 2,
+      "visual": 2
+    },
+    "reason": "A reporter's search for a final word opens a fractured portrait of a newspaper magnate.",
+    "id": 15,
+    "media_type": "movie",
+    "minutes": 119,
+    "director": "Orson Welles",
+    "genres": [
+      "Mystery",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "citizen-kane-1941-film",
+    "source": "https://www.themoviedb.org/movie/15",
+    "poster": "https://image.tmdb.org/t/p/w342/oFWvF7OJfT2ydAAatlnsgChV4FP.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit for viewers interested in the process and culture of filmmaking."
+  },
+  {
+    "title": "Sunset Boulevard",
+    "year": 1950,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "crime": 2,
+      "filmmaking": 2,
+      "psychological": 2
+    },
+    "reason": "A struggling writer enters a silent star's mansion and a dark portrait of Hollywood memory.",
+    "id": 599,
+    "media_type": "movie",
+    "minutes": 110,
+    "director": "Billy Wilder",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "sunset-boulevard-1950-film",
+    "source": "https://www.themoviedb.org/movie/599",
+    "poster": "https://image.tmdb.org/t/p/w342/oFwzvRgfxJc0FUr2mwYTi10dk3G.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Singin' in the Rain",
+    "year": 1952,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "comedy": 2,
+      "filmmaking": 2,
+      "comfort": 2,
+      "romance": 2
+    },
+    "reason": "The transition to sound becomes a buoyant musical about the labor behind screen glamour.",
+    "id": 872,
+    "media_type": "movie",
+    "minutes": 103,
+    "director": "Stanley Donen",
+    "genres": [
+      "Comedy",
+      "Music",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "singin-in-the-rain-1952-film",
+    "source": "https://www.themoviedb.org/movie/872",
+    "poster": "https://image.tmdb.org/t/p/w342/d5J53CwrVs6txB8zhE6qS2QhIV.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "8½",
+    "year": 1963,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "filmmaking": 2,
+      "reality": 2,
+      "world": 2,
+      "psychological": 2
+    },
+    "reason": "A director's creative impasse opens into memories, fantasies and the machinery of production.",
+    "id": 422,
+    "media_type": "movie",
+    "minutes": 138,
+    "director": "Federico Fellini",
+    "genres": [
+      "Fantasy",
+      "Drama"
+    ],
+    "language": "it",
+    "slug": "812-1963-film",
+    "source": "https://www.themoviedb.org/movie/422",
+    "poster": "https://image.tmdb.org/t/p/w342/5pQlc8dp5dXzWg1yM70DZrsDpOl.jpg",
+    "countries": [
+      "IT",
+      "FR"
+    ],
+    "context": "Expect a story that plays with perception and interpretation."
+  },
+  {
+    "title": "Day for Night",
+    "year": 1973,
+    "kind": "film",
+    "traits": {
+      "filmmaking": 2,
+      "world": 2,
+      "comedy": 2,
+      "connection": 2
+    },
+    "reason": "A film crew's practical mishaps reveal the affection and labor behind a production.",
+    "id": 1675,
+    "media_type": "movie",
+    "minutes": 115,
+    "director": "François Truffaut",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "language": "fr",
+    "slug": "day-for-night-1973-film",
+    "source": "https://www.themoviedb.org/movie/1675",
+    "poster": "https://image.tmdb.org/t/p/w342/zvKZPqLyFfZ1wi8BFKG2KgNZ5mY.jpg",
+    "countries": [
+      "FR",
+      "IT"
+    ],
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "The Player",
+    "year": 1992,
+    "kind": "film",
+    "traits": {
+      "filmmaking": 2,
+      "crime": 2,
+      "satire": 2,
+      "city": 2
+    },
+    "reason": "A Hollywood executive's paranoia becomes a sharp satire of the business of storytelling.",
+    "id": 10403,
+    "media_type": "movie",
+    "minutes": 124,
+    "director": "Robert Altman",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "the-player-1992-film",
+    "source": "https://www.themoviedb.org/movie/10403",
+    "poster": "https://image.tmdb.org/t/p/w342/g20oPyKrX317mRpOV5skpdQqf3p.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Cinema Paradiso",
+    "year": 1988,
+    "kind": "film",
+    "traits": {
+      "filmmaking": 2,
+      "world": 2,
+      "connection": 2,
+      "comfort": 2,
+      "period": 2
+    },
+    "reason": "A projectionist and a boy share a love of cinema across years of change.",
+    "id": 11216,
+    "media_type": "movie",
+    "minutes": 124,
+    "director": "Giuseppe Tornatore",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "it",
+    "slug": "cinema-paradiso-1988-film",
+    "source": "https://www.themoviedb.org/movie/11216",
+    "poster": "https://image.tmdb.org/t/p/w342/xKAweeF2ZPMNn6ce4GclSbr59Pv.jpg",
+    "countries": [
+      "IT",
+      "FR"
+    ],
+    "context": "A fit for viewers interested in the process and culture of filmmaking."
+  },
+  {
+    "title": "The Fabelmans",
+    "year": 2022,
+    "kind": "film",
+    "traits": {
+      "filmmaking": 2,
+      "family": 2,
+      "period": 2,
+      "connection": 2
+    },
+    "reason": "A young filmmaker discovers how editing can reveal truths about his family.",
+    "id": 804095,
+    "media_type": "movie",
+    "minutes": 151,
+    "director": "Steven Spielberg",
+    "genres": [
+      "Drama"
+    ],
+    "slug": "the-fabelmans-2022-film",
+    "source": "https://www.themoviedb.org/movie/804095",
+    "poster": "https://image.tmdb.org/t/p/w500/h7llKkqkkJtJrTOaDLuVeUYDQ7I.jpg",
+    "context": "A fit for viewers interested in the process and culture of filmmaking."
+  },
+  {
+    "title": "Lost in Translation",
+    "year": 2003,
+    "kind": "film",
+    "traits": {
+      "lonely": 2,
+      "city": 2,
+      "night": 2,
+      "connection": 2,
+      "quiet": 2
+    },
+    "reason": "Two visitors share an unlikely connection in the anonymous spaces of Tokyo hotels.",
+    "id": 153,
+    "media_type": "movie",
+    "minutes": 102,
+    "director": "Sofia Coppola",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "lost-in-translation-2003-film",
+    "source": "https://www.themoviedb.org/movie/153",
+    "poster": "https://image.tmdb.org/t/p/w342/5T8VvuFTdaawKLJk34i69Utaw7o.jpg",
+    "countries": [
+      "JP",
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Her",
+    "year": 2013,
+    "kind": "film",
+    "traits": {
+      "lonely": 2,
+      "sf": 2,
+      "romance": 2,
+      "city": 2,
+      "connection": 2
+    },
+    "reason": "A man's relationship with an operating system explores the intimacy and limits of mediated conversation.",
+    "id": 152601,
+    "media_type": "movie",
+    "minutes": 126,
+    "director": "Spike Jonze",
+    "genres": [
+      "Romance",
+      "Science Fiction",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "her-2013-film",
+    "source": "https://www.themoviedb.org/movie/152601",
+    "poster": "https://image.tmdb.org/t/p/w342/fsoTLnUXEUTNuVCBxAJMY0HPPd.jpg",
+    "countries": [
+      "CN",
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Paris, Texas",
+    "year": 1984,
+    "kind": "film",
+    "traits": {
+      "lonely": 2,
+      "journey": 2,
+      "family": 2,
+      "visual": 2
+    },
+    "reason": "A wanderer's return to his family is shaped by wide landscapes and a late, intimate conversation.",
+    "id": 655,
+    "media_type": "movie",
+    "minutes": 147,
+    "director": "Wim Wenders",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "paris-texas-1984-film",
+    "source": "https://www.themoviedb.org/movie/655",
+    "poster": "https://image.tmdb.org/t/p/w342/vbtDskCLmlDKtzpqdiJYszBhKY2.jpg",
+    "countries": [
+      "DE",
+      "FR",
+      "GB",
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Aftersun",
+    "year": 2022,
+    "kind": "film",
+    "traits": {
+      "lonely": 2,
+      "family": 2,
+      "quiet": 2,
+      "time": 2
+    },
+    "reason": "A daughter's memories of a holiday leave room for what a child could not understand.",
+    "id": 965150,
+    "media_type": "movie",
+    "minutes": 101,
+    "director": "Charlotte Wells",
+    "genres": [
+      "Drama"
+    ],
+    "slug": "aftersun-2022-film",
+    "source": "https://www.themoviedb.org/movie/965150",
+    "poster": "https://image.tmdb.org/t/p/w500/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Manchester by the Sea",
+    "year": 2016,
+    "kind": "film",
+    "traits": {
+      "lonely": 2,
+      "family": 2,
+      "quiet": 2,
+      "connection": 2
+    },
+    "reason": "An unexpected guardianship makes grief visible through practical obligations and awkward pauses.",
+    "id": 334541,
+    "media_type": "movie",
+    "minutes": 135,
+    "director": "Kenneth Lonergan",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "manchester-by-the-sea-2016-film",
+    "source": "https://www.themoviedb.org/movie/334541",
+    "poster": "https://image.tmdb.org/t/p/w342/e8daDzP0vFOnGyKmve95Yv0D0io.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Wendy and Lucy",
+    "year": 2008,
+    "kind": "film",
+    "traits": {
+      "quiet": 2,
+      "journey": 2,
+      "lonely": 2,
+      "work": 2
+    },
+    "reason": "A stalled trip and a missing dog reveal the fragility of a traveler's resources.",
+    "id": 8942,
+    "media_type": "movie",
+    "minutes": 80,
+    "director": "Kelly Reichardt",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "wendy-and-lucy-2008-film",
+    "source": "https://www.themoviedb.org/movie/8942",
+    "poster": "https://image.tmdb.org/t/p/w342/gVsJK34vymqXs5aVweg9RpWGvuA.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "The Rider",
+    "year": 2017,
+    "kind": "film",
+    "traits": {
+      "quiet": 2,
+      "journey": 2,
+      "place": 2,
+      "work": 2
+    },
+    "reason": "A rodeo rider faces the difficult distance between his body and his sense of purpose.",
+    "id": 453278,
+    "media_type": "movie",
+    "minutes": 103,
+    "director": "Chloé Zhao",
+    "genres": [
+      "Drama",
+      "Western"
+    ],
+    "slug": "the-rider-2017-film",
+    "source": "https://www.themoviedb.org/movie/453278",
+    "poster": "https://image.tmdb.org/t/p/w500/cFsrA0Is5xode2INrPj1VJcQ18n.jpg",
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Nomadland",
+    "year": 2020,
+    "kind": "film",
+    "traits": {
+      "journey": 2,
+      "quiet": 2,
+      "place": 2,
+      "work": 2,
+      "visual": 2
+    },
+    "reason": "A seasonal worker's travels connect landscapes with the fragile bonds of a mobile community.",
+    "id": 581734,
+    "media_type": "movie",
+    "minutes": 108,
+    "director": "Chloé Zhao",
+    "genres": [
+      "Drama"
+    ],
+    "slug": "nomadland-2020-film",
+    "source": "https://www.themoviedb.org/movie/581734",
+    "poster": "https://image.tmdb.org/t/p/w500/8Vc5EOUEIF1EUXuX9eLFf7BvN3P.jpg",
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "The Motorcycle Diaries",
+    "year": 2004,
+    "kind": "film",
+    "traits": {
+      "journey": 2,
+      "world": 2,
+      "connection": 2,
+      "period": 2
+    },
+    "reason": "Two young travelers' South American journey changes how they see the people they meet.",
+    "id": 1653,
+    "media_type": "movie",
+    "minutes": 126,
+    "director": "Walter Salles",
+    "genres": [
+      "Drama"
+    ],
+    "language": "es",
+    "slug": "the-motorcycle-diaries-2004-film",
+    "source": "https://www.themoviedb.org/movie/1653",
+    "poster": "https://image.tmdb.org/t/p/w342/uNMLsBv48WwIohS7n5DVe1fsFcb.jpg",
+    "countries": [
+      "BR",
+      "AR",
+      "CL",
+      "FR",
+      "DE",
+      "PE",
+      "GB",
+      "US"
+    ],
+    "context": "Choose this when the journey itself is part of the appeal."
+  },
+  {
+    "title": "Y tu mamá también",
+    "year": 2001,
+    "kind": "film",
+    "traits": {
+      "journey": 2,
+      "romance": 2,
+      "world": 2,
+      "connection": 2
+    },
+    "reason": "A road trip through Mexico exposes the class and emotional tensions among three travelers.",
+    "id": 1391,
+    "media_type": "movie",
+    "minutes": 106,
+    "director": "Alfonso Cuarón",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "es",
+    "slug": "y-tu-mama-tambien-2001-film",
+    "source": "https://www.themoviedb.org/movie/1391",
+    "poster": "https://image.tmdb.org/t/p/w342/lA52Zr0MGkCDDAzwno9ruCjDwK0.jpg",
+    "countries": [
+      "MX"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "The Florida Project",
+    "year": 2017,
+    "kind": "film",
+    "traits": {
+      "family": 2,
+      "place": 2,
+      "visual": 2,
+      "quiet": 2
+    },
+    "reason": "A child's summer near a theme park reveals both imaginative freedom and economic precarity.",
+    "id": 394117,
+    "media_type": "movie",
+    "minutes": 112,
+    "director": "Sean Baker",
+    "genres": [
+      "Drama"
+    ],
+    "slug": "the-florida-project-2017-film",
+    "source": "https://www.themoviedb.org/movie/394117",
+    "poster": "https://image.tmdb.org/t/p/w500/5QnDxdJg1fi6uMSkSi4x8tHsltm.jpg",
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Bicycle Thieves",
+    "year": 1948,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "world": 2,
+      "work": 2,
+      "journey": 2,
+      "family": 2
+    },
+    "reason": "A worker and his son cross postwar Rome in search of a stolen bicycle.",
+    "id": 5156,
+    "media_type": "movie",
+    "minutes": 93,
+    "director": "Vittorio De Sica",
+    "genres": [
+      "Drama"
+    ],
+    "language": "it",
+    "slug": "bicycle-thieves-1948-film",
+    "source": "https://www.themoviedb.org/movie/5156",
+    "poster": "https://image.tmdb.org/t/p/w342/8ipMMbjgAA9M4wpoPc9yxFEiIeA.jpg",
+    "countries": [
+      "IT"
+    ],
+    "context": "Choose this when the journey itself is part of the appeal."
+  },
+  {
+    "title": "Pather Panchali",
+    "year": 1955,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "world": 2,
+      "family": 2,
+      "quiet": 2,
+      "visual": 2
+    },
+    "reason": "A rural Bengali childhood is observed through the textures of everyday life.",
+    "id": 5801,
+    "media_type": "movie",
+    "minutes": 125,
+    "director": "Satyajit Ray",
+    "genres": [
+      "Drama"
+    ],
+    "language": "bn",
+    "slug": "pather-panchali-1955-film",
+    "source": "https://www.themoviedb.org/movie/5801",
+    "poster": "https://image.tmdb.org/t/p/w342/frZj5djlU9hFEjMcL21RJZVuG5O.jpg",
+    "countries": [
+      "IN"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "A Brighter Summer Day",
+    "year": 1991,
+    "kind": "film",
+    "traits": {
+      "world": 2,
+      "period": 2,
+      "crime": 2,
+      "slow": 2,
+      "connection": 2
+    },
+    "reason": "A young student's loyalties play out against the pressures of 1960s Taipei.",
+    "id": 15804,
+    "media_type": "movie",
+    "minutes": 237,
+    "director": "Edward Yang",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Romance"
+    ],
+    "language": "zh",
+    "slug": "a-brighter-summer-day-1991-film",
+    "source": "https://www.themoviedb.org/movie/15804",
+    "poster": "https://image.tmdb.org/t/p/w342/rUmXrzRxzLiHnAQUyxyuhcLEWNy.jpg",
+    "countries": [
+      "TW"
+    ],
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Yi Yi",
+    "year": 2000,
+    "kind": "film",
+    "traits": {
+      "world": 2,
+      "family": 2,
+      "quiet": 2,
+      "city": 2,
+      "connection": 2
+    },
+    "reason": "A Taipei family sees the same life from many generations and angles.",
+    "id": 25538,
+    "media_type": "movie",
+    "minutes": 173,
+    "director": "Edward Yang",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "zh",
+    "slug": "yi-yi-2000-film",
+    "source": "https://www.themoviedb.org/movie/25538",
+    "poster": "https://image.tmdb.org/t/p/w342/hhsYCYVPy1V0eTjkGNGdvpDO2qk.jpg",
+    "countries": [
+      "TW",
+      "JP"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "The Seventh Seal",
+    "year": 1957,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "philosophy": 2,
+      "journey": 2,
+      "world": 2,
+      "period": 2
+    },
+    "reason": "A knight's journey with Death gives shape to questions of faith and doubt.",
+    "id": 490,
+    "media_type": "movie",
+    "minutes": 96,
+    "director": "Ingmar Bergman",
+    "genres": [
+      "Fantasy",
+      "Drama"
+    ],
+    "language": "sv",
+    "slug": "the-seventh-seal-1957-film",
+    "source": "https://www.themoviedb.org/movie/490",
+    "poster": "https://image.tmdb.org/t/p/w342/iJXSumDrz64AvmFZaHHNBGDO1ex.jpg",
+    "countries": [
+      "SE"
+    ],
+    "context": "Choose this when the journey itself is part of the appeal."
+  },
+  {
+    "title": "Spartacus",
+    "year": 1960,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "period": 2,
+      "action": 2
+    },
+    "reason": "An uprising is staged on an epic scale while individual loyalties carry its emotional weight.",
+    "id": 967,
+    "media_type": "movie",
+    "minutes": 197,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Action",
+      "Drama",
+      "History"
+    ],
+    "language": "en",
+    "slug": "spartacus-1960-film",
+    "source": "https://www.themoviedb.org/movie/967",
+    "poster": "https://image.tmdb.org/t/p/w342/hpICDCTdMIpcqEeNa0k3rcedw2B.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "A fit for exploring a story through its historical setting."
+  },
+  {
+    "title": "Lawrence of Arabia",
+    "year": 1962,
+    "kind": "film",
+    "traits": {
+      "classic": 2,
+      "period": 2,
+      "journey": 2,
+      "visual": 2
+    },
+    "reason": "Desert compositions frame a complicated figure's role in a wartime campaign.",
+    "id": 947,
+    "media_type": "movie",
+    "minutes": 216,
+    "director": "David Lean",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "History",
+      "War"
+    ],
+    "language": "en",
+    "slug": "lawrence-of-arabia-1962-film",
+    "source": "https://www.themoviedb.org/movie/947",
+    "poster": "https://image.tmdb.org/t/p/w342/j21UXCOq0EbV8EPTtmPn1CGePfB.jpg",
+    "countries": [
+      "GB"
+    ],
+    "context": "Choose this when the journey itself is part of the appeal."
+  },
+  {
+    "title": "Barry Lyndon",
+    "year": 1975,
+    "kind": "film",
+    "traits": {
+      "period": 2,
+      "visual": 2,
+      "classic": 2,
+      "journey": 2
+    },
+    "reason": "Candlelit interiors and painterly landscapes accompany a social climber's rise and fall.",
+    "id": 3175,
+    "media_type": "movie",
+    "minutes": 184,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Drama",
+      "Romance",
+      "War"
+    ],
+    "language": "en",
+    "slug": "barry-lyndon-1975-film",
+    "source": "https://www.themoviedb.org/movie/3175",
+    "poster": "https://image.tmdb.org/t/p/w342/hxl6rjUCmWD65GbVCYX5IYn1E0f.jpg",
+    "countries": [
+      "GB",
+      "US"
+    ],
+    "context": "Choose this when the journey itself is part of the appeal."
+  },
+  {
+    "title": "The Last Picture Show",
+    "year": 1971,
+    "kind": "film",
+    "traits": {
+      "period": 2,
+      "lonely": 2,
+      "place": 2,
+      "connection": 2
+    },
+    "reason": "A small town's closing cinema mirrors the departures of its young residents.",
+    "id": 25188,
+    "media_type": "movie",
+    "minutes": 118,
+    "director": "Peter Bogdanovich",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "the-last-picture-show-1971-film",
+    "source": "https://www.themoviedb.org/movie/25188",
+    "poster": "https://image.tmdb.org/t/p/w342/jfewjE8LYKoSluDlSszeZka2TCO.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "A Ghost Story",
+    "year": 2017,
+    "kind": "film",
+    "traits": {
+      "time": 2,
+      "lonely": 2,
+      "quiet": 2,
+      "philosophy": 2
+    },
+    "reason": "A ghost's stillness makes the passage of years through a single house palpable.",
+    "id": 428449,
+    "media_type": "movie",
+    "minutes": 92,
+    "director": "David Lowery",
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "a-ghost-story-2017-film",
+    "source": "https://www.themoviedb.org/movie/428449",
+    "poster": "https://image.tmdb.org/t/p/w342/ydENrBUenr4khaP6tj4JZn1CpMs.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "The Tree of Life",
+    "year": 2011,
+    "kind": "film",
+    "traits": {
+      "time": 2,
+      "family": 2,
+      "philosophy": 2,
+      "visual": 2
+    },
+    "reason": "A childhood in Texas is placed beside an immense visual account of creation.",
+    "id": 8967,
+    "media_type": "movie",
+    "minutes": 139,
+    "director": "Terrence Malick",
+    "genres": [
+      "Drama",
+      "Fantasy"
+    ],
+    "language": "en",
+    "slug": "the-tree-of-life-2011-film",
+    "source": "https://www.themoviedb.org/movie/8967",
+    "poster": "https://image.tmdb.org/t/p/w342/ptDOdfOg0srtk4TGdeYbLqxv2nd.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for its distinctive visual storytelling."
+  },
+  {
+    "title": "Before Sunset",
+    "year": 2004,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "city": 2,
+      "connection": 2,
+      "time": 2
+    },
+    "reason": "Two former travelers meet again in Paris with only an afternoon to speak.",
+    "id": 80,
+    "media_type": "movie",
+    "minutes": 80,
+    "director": "Richard Linklater",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "language": "en",
+    "slug": "before-sunset-2004-film",
+    "source": "https://www.themoviedb.org/movie/80",
+    "poster": "https://image.tmdb.org/t/p/w342/gycdE1ARByGQcK4fYR2mgpU6OO.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Before Midnight",
+    "year": 2013,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "connection": 2,
+      "quiet": 2,
+      "place": 2
+    },
+    "reason": "A couple's holiday conversation exposes the strain beneath a long relationship.",
+    "id": 132344,
+    "media_type": "movie",
+    "minutes": 108,
+    "director": "Richard Linklater",
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "before-midnight-2013-film",
+    "source": "https://www.themoviedb.org/movie/132344",
+    "poster": "https://image.tmdb.org/t/p/w342/uDdobcCBfPObD2pqDSTjXxELt3c.jpg",
+    "countries": [
+      "GR",
+      "US"
+    ],
+    "context": "A fit for a reflective viewing session that leaves room for small gestures."
+  },
+  {
+    "title": "Portrait of a Lady on Fire",
+    "year": 2019,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "slow": 2,
+      "period": 2,
+      "visual": 2,
+      "world": 2
+    },
+    "reason": "A commissioned portrait becomes a study of looking, memory and mutual desire.",
+    "id": 531428,
+    "media_type": "movie",
+    "minutes": 121,
+    "director": "Céline Sciamma",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "slug": "portrait-of-a-lady-on-fire-2019-film",
+    "source": "https://www.themoviedb.org/movie/531428",
+    "poster": "https://image.tmdb.org/t/p/w500/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg",
+    "context": "Expect an unhurried rhythm and attention to detail."
+  },
+  {
+    "title": "Amélie",
+    "year": 2001,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "city": 2,
+      "comfort": 2,
+      "visual": 2,
+      "world": 2
+    },
+    "reason": "A shy Parisian's small interventions turn the city into a playful network of strangers.",
+    "id": 194,
+    "media_type": "movie",
+    "minutes": 122,
+    "director": "Jean-Pierre Jeunet",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "language": "fr",
+    "slug": "amelie-2001-film",
+    "source": "https://www.themoviedb.org/movie/194",
+    "poster": "https://image.tmdb.org/t/p/w342/f0uorE7K7ggHfr8r7pUTOHWkOlE.jpg",
+    "countries": [
+      "FR",
+      "DE"
+    ],
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Moonlight",
+    "year": 2016,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "connection": 2,
+      "lonely": 2,
+      "visual": 2
+    },
+    "reason": "Three stages of a young man's life trace the space between tenderness and self-protection.",
+    "id": 376867,
+    "media_type": "movie",
+    "minutes": 111,
+    "director": "Barry Jenkins",
+    "genres": [
+      "Drama"
+    ],
+    "language": "en",
+    "slug": "moonlight-2016-film",
+    "source": "https://www.themoviedb.org/movie/376867",
+    "poster": "https://image.tmdb.org/t/p/w342/qAwFbszz0kRyTuXmMeKQZCX3Q2O.jpg",
+    "countries": [
+      "US"
+    ],
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "The Worst Person in the World",
+    "year": 2021,
+    "kind": "film",
+    "traits": {
+      "romance": 2,
+      "city": 2,
+      "connection": 2,
+      "world": 2
+    },
+    "reason": "A woman's changing relationships and ambitions unfold in sharply observed chapters.",
+    "id": 660120,
+    "media_type": "movie",
+    "minutes": 128,
+    "director": "Joachim Trier",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Comedy"
+    ],
+    "slug": "the-worst-person-in-the-world-2021-film",
+    "source": "https://www.themoviedb.org/movie/660120",
+    "poster": "https://image.tmdb.org/t/p/w500/1NxGNQchGBTHXJ6RShLY1IlZqWn.jpg",
+    "context": "Choose this for a story shaped by intimacy and complicated relationships."
+  },
+  {
+    "title": "Severance",
+    "year": 2022,
+    "kind": "series",
+    "traits": {
+      "sf": 2,
+      "reality": 2,
+      "work": 2,
+      "psychological": 2
+    },
+    "reason": "Divided work and home memories turn office routines into an unnerving mystery.",
+    "id": 95396,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Dan Erickson",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "slug": "severance-2022-series",
+    "source": "https://www.themoviedb.org/tv/95396",
+    "poster": "https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Dark",
+    "year": 2017,
+    "kind": "series",
+    "traits": {
+      "sf": 2,
+      "time": 2,
+      "mystery": 2,
+      "world": 2
+    },
+    "reason": "A missing child opens a generational puzzle in a town marked by repeating histories.",
+    "id": 70523,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Baran bo Odar",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Sci-Fi & Fantasy",
+      "Mystery"
+    ],
+    "slug": "dark-2017-series",
+    "source": "https://www.themoviedb.org/tv/70523",
+    "poster": "https://image.tmdb.org/t/p/w500/wiiyc3m6HKaQhFBYeuM7ySCNQsG.jpg",
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Black Mirror",
+    "year": 2011,
+    "kind": "series",
+    "traits": {
+      "sf": 2,
+      "reality": 2,
+      "philosophy": 2
+    },
+    "reason": "An anthology tests how technology reshapes familiar desires and anxieties.",
+    "id": 42009,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Charlie Brooker",
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama",
+      "Mystery"
+    ],
+    "slug": "black-mirror-2011-series",
+    "source": "https://www.themoviedb.org/tv/42009",
+    "poster": "https://image.tmdb.org/t/p/w500/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg",
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "The Twilight Zone",
+    "year": 1959,
+    "kind": "series",
+    "traits": {
+      "sf": 2,
+      "reality": 2,
+      "classic": 2
+    },
+    "reason": "Self-contained stories bend everyday rules to expose moral and existential questions.",
+    "id": 6357,
+    "media_type": "tv",
+    "minutes": 25,
+    "director": "Rod Serling",
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Mystery",
+      "Drama"
+    ],
+    "slug": "the-twilight-zone-1959-series",
+    "source": "https://www.themoviedb.org/tv/6357",
+    "poster": "https://image.tmdb.org/t/p/w500/7uY4pCOxbEdv4M8jTE4uMPVoSIW.jpg",
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "The Bear",
+    "year": 2022,
+    "kind": "series",
+    "traits": {
+      "work": 2,
+      "anxiety": 2,
+      "family": 2,
+      "city": 2
+    },
+    "reason": "A restaurant kitchen makes grief and ambition collide in the rhythm of service.",
+    "id": 136315,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Christopher Storer",
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "slug": "the-bear-2022-series",
+    "source": "https://www.themoviedb.org/tv/136315",
+    "poster": "https://image.tmdb.org/t/p/w500/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+    "context": "Choose this for a story centered on family relationships."
+  },
+  {
+    "title": "Fleabag",
+    "year": 2016,
+    "kind": "series",
+    "traits": {
+      "comedy": 2,
+      "lonely": 2,
+      "romance": 2,
+      "connection": 2
+    },
+    "reason": "A direct address to the viewer makes a London woman's sharp comedy a complicated confession.",
+    "id": 67070,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Phoebe Waller-Bridge",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "slug": "fleabag-2016-series",
+    "source": "https://www.themoviedb.org/tv/67070",
+    "poster": "https://image.tmdb.org/t/p/w500/vFn0nLPcIggPH5LTWWaJ2hcsGlc.jpg",
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Atlanta",
+    "year": 2016,
+    "kind": "series",
+    "traits": {
+      "comedy": 2,
+      "reality": 2,
+      "city": 2,
+      "satire": 2
+    },
+    "reason": "A music career unfolds through surreal encounters with the routines of Atlanta.",
+    "id": 65495,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Donald Glover",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "slug": "atlanta-2016-series",
+    "source": "https://www.themoviedb.org/tv/65495",
+    "poster": "https://image.tmdb.org/t/p/w500/8HZyGMnPLVVb00rmrh6A2SbK9NX.jpg",
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "Better Call Saul",
+    "year": 2015,
+    "kind": "series",
+    "traits": {
+      "crime": 2,
+      "slow": 2,
+      "work": 2,
+      "psychological": 2
+    },
+    "reason": "A lawyer's small compromises accumulate through meticulous professional rituals.",
+    "id": 60059,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Vince Gilligan",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "slug": "better-call-saul-2015-series",
+    "source": "https://www.themoviedb.org/tv/60059",
+    "poster": "https://image.tmdb.org/t/p/w500/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
+    "context": "A good fit for a night of criminal schemes and moral ambiguity."
+  },
+  {
+    "title": "Twin Peaks",
+    "year": 1990,
+    "kind": "series",
+    "traits": {
+      "mystery": 2,
+      "reality": 2,
+      "visual": 2,
+      "smalltown": 2
+    },
+    "reason": "A murder investigation opens onto the strange rituals and secrets of a small town.",
+    "id": 1920,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Mark Frost",
+    "genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "slug": "twin-peaks-1990-series",
+    "source": "https://www.themoviedb.org/tv/1920",
+    "poster": "https://image.tmdb.org/t/p/w500/lA9CNSdo50iQPZ8A2fyVpMvJZAf.jpg",
+    "context": "Expect a story that plays with perception and interpretation."
+  },
+  {
+    "title": "Cowboy Bebop",
+    "year": 1998,
+    "kind": "series",
+    "traits": {
+      "animation": 2,
+      "sf": 2,
+      "journey": 2,
+      "lonely": 2
+    },
+    "reason": "A wandering crew's episodic adventures carry the melancholy of unfinished pasts.",
+    "id": 30991,
+    "media_type": "tv",
+    "minutes": 25,
+    "director": null,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Western"
+    ],
+    "slug": "cowboy-bebop-1998-series",
+    "source": "https://www.themoviedb.org/tv/30991",
+    "poster": "https://image.tmdb.org/t/p/w500/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg",
+    "context": "Best when you are open to an introspective story about isolation."
+  },
+  {
+    "title": "Scavengers Reign",
+    "year": 2023,
+    "kind": "series",
+    "traits": {
+      "animation": 2,
+      "sf": 2,
+      "visual": 2,
+      "journey": 2
+    },
+    "reason": "Stranded survivors encounter an alien ecology rendered with extraordinary organic detail.",
+    "id": 204154,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Charles Huettner",
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama",
+      "Animation",
+      "Action & Adventure"
+    ],
+    "slug": "scavengers-reign-2023-series",
+    "source": "https://www.themoviedb.org/tv/204154",
+    "poster": "https://image.tmdb.org/t/p/w500/bFlVZV8TQbs8hcIY7PVYonYFMgK.jpg",
+    "context": "A fit for an evening exploring speculative ideas and unfamiliar worlds."
+  },
+  {
+    "title": "Over the Garden Wall",
+    "year": 2014,
+    "kind": "series",
+    "traits": {
+      "animation": 2,
+      "fantasy": 2,
+      "comfort": 2,
+      "journey": 2
+    },
+    "reason": "Two brothers wander a storybook forest where cozy songs meet autumnal unease.",
+    "id": 61617,
+    "media_type": "tv",
+    "minutes": 12,
+    "director": "Patrick McHale",
+    "genres": [
+      "Mystery",
+      "Sci-Fi & Fantasy",
+      "Animation",
+      "Family",
+      "Comedy"
+    ],
+    "slug": "over-the-garden-wall-2014-series",
+    "source": "https://www.themoviedb.org/tv/61617",
+    "poster": "https://image.tmdb.org/t/p/w500/m3lU8n7WxzMecxKZcqhq5y5ESy.jpg",
+    "context": "Choose this to explore animation as a storytelling medium."
+  },
+  {
+    "title": "Community",
+    "year": 2009,
+    "kind": "series",
+    "traits": {
+      "comedy": 2,
+      "connection": 2,
+      "comfort": 2,
+      "work": 2
+    },
+    "reason": "A study group's friendships turn genre experiments into affectionate ensemble comedy.",
+    "id": 18347,
+    "media_type": "tv",
+    "minutes": null,
+    "director": "Dan Harmon",
+    "genres": [
+      "Comedy"
+    ],
+    "slug": "community-2009-series",
+    "source": "https://www.themoviedb.org/tv/18347",
+    "poster": "https://image.tmdb.org/t/p/w500/3KUjDt8XY7w2Ku70UE0SECmv1zP.jpg",
+    "context": "A fit when you want humor to drive the viewing experience."
+  },
+  {
+    "title": "Normal People",
+    "year": 2020,
+    "kind": "series",
+    "traits": {
+      "romance": 2,
+      "connection": 2,
+      "quiet": 2,
+      "lonely": 2
+    },
+    "reason": "Two students' changing relationship is told through silences, intimacy and missed chances.",
+    "id": 89905,
+    "media_type": "tv",
+    "minutes": 30,
+    "director": null,
+    "genres": [
+      "Drama"
+    ],
+    "slug": "normal-people-2020-series",
+    "source": "https://www.themoviedb.org/tv/89905",
+    "poster": "https://image.tmdb.org/t/p/w500/tbKSsFd4ImzUgbYolttkq4pmOPQ.jpg",
+    "context": "Best when you are open to an introspective story about isolation."
+  }
 ]
-

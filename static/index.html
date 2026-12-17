@@ -19,8 +19,9 @@
   <link rel="canonical" href="/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script id="cooper-catalog" type="application/json">[]</script>
-  <link rel="stylesheet" href="/cooper.css?v=20261215-6">
-  <script defer src="/cooper.js?v=20261215-6"></script>
+  <script id="cooper-collections" type="application/json">[]</script>
+  <link rel="stylesheet" href="/cooper.css?v=20261218-1">
+  <script defer src="/cooper.js?v=20261218-1"></script>
 </head>
 <body>
   <div class="shell">
@@ -91,20 +92,23 @@
           </aside>
         </article>
         <section class="home-shelf" aria-labelledby="home-selection-title">
-          <div class="shelf-heading"><div><h2 id="home-selection-title">From the Cooper collection</h2></div><a href="#browse">Browse all <span aria-hidden="true">→</span></a></div>
+          <div class="shelf-heading"><div><h2 id="home-selection-title">Featured films</h2></div><a href="#browse">Browse all <span aria-hidden="true">→</span></a></div>
           <div id="home-catalog" class="poster-rail"></div>
         </section>
         <section class="home-shelf home-shelf--quiet" aria-labelledby="home-quiet-title">
-          <div class="shelf-heading"><div><h2 id="home-quiet-title">Quiet stories</h2></div><a href="#explore">Explore films <span aria-hidden="true">→</span></a></div>
+          <div class="shelf-heading"><div><h2 id="home-quiet-title">COOPER editorial picks</h2></div><a href="#explore">Explore films <span aria-hidden="true">→</span></a></div>
           <div id="home-quiet" class="poster-rail"></div>
         </section>
+        <section class="home-shelf"><div class="shelf-heading"><h2>Featured collections</h2><a href="#collections">All collections →</a></div><div id="home-collections" class="collection-grid"></div></section>
+        <section class="home-shelf"><div class="shelf-heading"><h2>Explore by mood</h2></div><div id="home-moods" class="topic-links"></div></section>
+        <section class="home-shelf"><div class="shelf-heading"><h2>Explore by genre</h2></div><div id="home-genres" class="topic-links"></div></section>
         <section id="constellation" class="constellation" aria-labelledby="constellation-title" hidden>
           <div class="constellation-heading"><div><p class="kicker">Related by shared qualities</p><h2 id="constellation-title">Films in conversation</h2></div><p>Shared catalogue themes suggest similarity, not documented influence.</p></div>
           <div class="constellation-layout"><div class="constellation-map" aria-hidden="true"><svg id="constellation-map-svg" viewBox="0 0 800 420" role="presentation"></svg></div><div class="constellation-alternative"><p class="eyebrow">Related titles</p><ol id="constellation-list"></ol></div></div>
         </section>
       </section>
       <section id="film-detail" hidden aria-label="Title details">
-        <a class="back-link" href="#browse">← Back to browse</a>
+        <a class="back-link" id="detail-back" href="#browse">← Back to browse</a>
         <div id="detail-content"></div>
         <div id="detail-related"></div>
       </section>
@@ -117,7 +121,10 @@
           <button type="button" data-format="series" aria-pressed="false">TV series</button>
         </div>
         <label class="sort-label">Sort by <select id="browse-sort"><option value="default">Collection order</option><option value="title">Title A–Z</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+        <div id="browse-advanced" class="advanced-filters"></div>
+        <div id="active-filters" class="topic-links"></div>
         <ul id="catalog-items" class="catalog-grid"></ul>
+        <button id="browse-more" type="button" hidden>Show more titles</button>
       </section>
       <section id="watchlist" aria-label="Watchlist" hidden>
         <div class="page-intro"><p class="kicker">Your saved cinema</p><h1>Watchlist</h1><p>A quiet place for the films and series you want to return to.</p></div>
@@ -132,8 +139,14 @@
         <div id="explore-grid" class="explore-grid"></div>
       </section>
       <section id="collections" aria-labelledby="collections-title" hidden>
-        <div class="page-intro"><p class="kicker">Film Pulse selects</p><h1 id="collections-title">Collections</h1><p>Thoughtful routes through films and series in the Cooper collection.</p></div>
+        <div class="page-intro"><h1 id="collections-title">Collections</h1><p>Editorial selections across film and television.</p></div>
+        <div id="collection-filters" class="topic-links"></div>
         <div id="collection-grid" class="collection-grid"></div>
+      </section>
+      <section id="collection-detail" hidden aria-label="Collection details"></section>
+      <section id="search-page" hidden aria-label="Search results">
+        <div class="page-intro"><h1 id="search-page-title">Search results</h1></div>
+        <div id="search-page-results"></div>
       </section>
     </main>
     </div>

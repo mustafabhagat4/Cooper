@@ -32,12 +32,33 @@ const artworkObserver = "IntersectionObserver" in window
     hydrateArtwork(record.target.dataset.title, record.target);
   }), { rootMargin: "280px 0px" })
   : null;
-const collections = [
-  { title: "City after dark", description: "Night streets and changing directions.", traits: ["city", "night"] },
-  { title: "The art of the ordinary", description: "Routines and small gestures that shape a life.", traits: ["routine", "quiet"] },
-  { title: "Friendship, slowly", description: "Companionship built through patience and repetition.", traits: ["connection", "quiet"] },
-  { title: "Journeys with no hurry", description: "A road, an errand or a traveler moving slowly.", traits: ["journey", "place"] },
+const collections = (() => {
+  try { return JSON.parse(byId("cooper-collections").textContent); } catch { return []; }
+})();
+const bySlug = new Map(catalog.map(entry => [entry.slug, entry]));
+const byTmdb = new Map(catalog.map(entry => [entry.media_type + ":" + entry.id, entry]));
+const collectionBySlug = new Map(collections.map(item => [item.slug, item]));
+const topics = [
+  ["quiet","A quiet evening"], ["visual","Visually extraordinary"], ["lonely","Stories about loneliness"],
+  ["reality","Films that challenge reality"], ["romance","Complicated love stories"], ["sf","A different kind of science fiction"],
+  ["horror","Horror"], ["journey","On the road"], ["filmmaking","Films about filmmaking"]
 ];
+let collectionCategory = "";
+let browseFilters = {};
+let browseLimit = 24;
+let pendingScroll = null;
+let pendingBrowse = null;
+function el(tag, text = "", className = "") {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function collectionEntries(item) { return item.films.map(id => bySlug.get(id)).filter(Boolean); }
+function routeLink(text, href, className = "") {
+  const link = el("a", text, className); link.href = href; return link;
+}
+function topicLink(text, href) { return routeLink(text, href, "topic-link"); }
 
 function showStatus(message, tone = "") {
   status.dataset.tone = tone;
@@ -59,23 +80,38 @@ function createArtwork(entry, className = "poster-frame") {
   return frame;
 }
 
+const fetchQueue = [];
+let activeFetches = 0;
+function limitedFetch(url) {
+  return new Promise((resolve, reject) => {
+    const run = () => {
+      activeFetches++;
+      fetch(url).then(response => {
+        if (!response.ok) throw new Error("Request failed");
+        return response.json();
+      }).then(resolve, reject).finally(() => {
+        activeFetches--; fetchQueue.shift()?.();
+      });
+    };
+    if (activeFetches < 4) run(); else fetchQueue.push(run);
+  });
+}
 async function getTmdbData(entry) {
-  const key = artworkKey(entry);
-  let artwork = tmdbCache.get(key);
-  if (!artwork) {
-    let request = tmdbPending.get(key);
-    if (!request) {
-      const params = new URLSearchParams({ title: entry.title, year: String(entry.year), kind: entry.kind });
-      request = fetch(`/api/tmdb/lookup?${params}`)
-        .then((response) => response.ok ? response.json() : { found: false })
-        .catch(() => ({ found: false }));
-      tmdbPending.set(key, request);
-    }
-    artwork = await request;
-    tmdbCache.set(key, artwork);
-    tmdbPending.delete(key);
+  if (entry.id && entry.media_type) {
+    return { configured: true, found: true, id: entry.id, media_type: entry.media_type, poster: entry.poster, title: entry.title };
   }
-  return artwork;
+  const key = artworkKey(entry);
+  if (tmdbCache.has(key)) return tmdbCache.get(key);
+  let request = tmdbPending.get(key);
+  if (!request) {
+    const params = new URLSearchParams({ title: entry.title, year: String(entry.year), kind: entry.kind });
+    request = limitedFetch("/api/tmdb/lookup?" + params).catch(() => ({ found: false, error: true }));
+    tmdbPending.set(key, request);
+  }
+  const result = await request;
+  if (result.found) tmdbCache.set(key, result);
+  tmdbPending.delete(key);
+  return result;
 }
 
 async function hydrateArtwork(entryInput, frame, options = {}) {
@@ -99,13 +135,8 @@ async function hydrateArtwork(entryInput, frame, options = {}) {
   frame.replaceChildren(image);
   frame.dataset.state = "ready";
   const card = frame.closest(".poster-card, .explore-card");
-  if (card && artwork.id) {
-    const details = await getTmdbDetails(artwork);
-    if (details.creator && card.isConnected) {
-      const meta = card.querySelector(".poster-meta");
-      if (meta) meta.textContent = `${entry.year} · ${details.creator}`;
-    }
-  }
+  const meta = card?.querySelector(".poster-meta");
+  if (meta && entry.director) meta.textContent = entry.year + " · " + entry.director;
 }
 
 function renderTmdbContext(entry, artwork) {
@@ -138,8 +169,7 @@ async function getTmdbDetails(artwork) {
   let request = tmdbDetailsPending.get(key);
   if (!request) {
     const params = new URLSearchParams({ id: String(artwork.id), type: artwork.media_type });
-    request = fetch(`/api/tmdb/details?${params}`)
-      .then((response) => response.ok ? response.json() : { found: false })
+    request = limitedFetch(`/api/tmdb/details?${params}`)
       .catch(() => ({ found: false }));
     tmdbDetailsPending.set(key, request);
   }
@@ -154,6 +184,11 @@ function renderTmdbDetails(artwork, details) {
   if (!details?.found) {
     node.replaceChildren();
     return;
+  }
+  if (details.overview) byId("tmdb-overview").textContent = details.overview;
+  if (details.rating > 0 && details.vote_count > 0) {
+    const rating = el("span", "TMDB " + details.rating.toFixed(1) + " / 10");
+    byId("tmdb-meta").prepend(rating);
   }
   const rows = [];
   if (Number.isFinite(details.runtime) && details.runtime > 0) {
@@ -266,8 +301,9 @@ function filmRoute(entry) {
 
 function openCatalogEntry(entry) {
   const route = filmRoute(entry);
-  if (location.hash === route) navigate();
-  else location.hash = route;
+  if (location.hash === route) return;
+  try { sessionStorage.setItem("cooper.return", JSON.stringify({ hash: location.hash || "#discover", scroll: window.scrollY, filters: browseFilters, format: browseFormat, limit: browseLimit, sort: byId("browse-sort").value })); } catch {}
+  location.hash = route;
 }
 
 let detailSequence = 0;
@@ -286,12 +322,16 @@ async function renderFilmDetail(parts) {
     try { title = decodeURIComponent(parts[2] || ""); } catch { title = ""; }
     entry = catalog.find(item => item.title === title && String(item.year ?? "unknown") === parts[3] && item.kind === parts[4]);
   } else if (parts[1] === "tmdb" && ["movie", "tv"].includes(parts[2]) && /^\d+$/.test(parts[3] || "")) {
+    entry = byTmdb.get(parts[2] + ":" + Number(parts[3]));
+    if (entry) artwork = await getTmdbData(entry);
+    else {
     artwork = { id: Number(parts[3]), media_type: parts[2], configured: true };
     content.textContent = "Loading title details…";
     const details = await getTmdbDetails(artwork);
     if (sequence !== detailSequence || !location.hash.startsWith("#film/")) return;
     if (details.found) {
       entry = { title: details.title, year: details.date ? Number(details.date.slice(0, 4)) : null, kind: parts[2] === "tv" ? "series" : "film", ...artwork };
+    }
     }
   }
   if (!entry) {
@@ -341,6 +381,7 @@ async function renderFilmDetail(parts) {
     const note = document.createElement("p");
     note.textContent = entry.reason;
     editorial.append(label, note);
+    if (entry.context) editorial.append(el("p", entry.context, "viewing-context"));
     info.append(editorial);
   }
   const resolved = artwork || await getTmdbData(entry);
@@ -356,19 +397,36 @@ async function renderFilmDetail(parts) {
     poster.replaceChildren(image);
   }
   const factsList = [];
-  if (details.creator) factsList.push(`${entry.kind === "series" ? "Created by" : "Directed by"} ${details.creator}`);
+  if (details.creator || entry.director) factsList.push(`${entry.kind === "series" ? "Created by" : "Directed by"} ${details.creator || entry.director}`);
   const minutes = details.runtime || entry.minutes;
   if (minutes) factsList.push(`${minutes} min${entry.kind === "series" ? " per episode" : ""}`);
-  if (details.genres?.length) factsList.push(details.genres.join(", "));
+  if ((details.genres || entry.genres)?.length) factsList.push((details.genres || entry.genres).join(", "));
+  if (details.rating > 0 && details.vote_count > 0) factsList.push("TMDB " + details.rating.toFixed(1) + "/10");
   facts.textContent = factsList.join(" · ");
   synopsis.textContent = details.overview || resolved?.overview || "";
   synopsis.hidden = !synopsis.textContent;
   for (const [label, values] of [["Cast", details.cast], ["Crew", details.crew]]) {
     if (!values?.length) continue;
-    const row = document.createElement("p");
-    row.textContent = `${label} · ${[...new Set(values)].join(", ")}`;
-    credits.append(row);
+    const section = el("section", "", "credit-section");
+    section.append(el("h2", label));
+    const list = el("ul", "", "credit-list");
+    [...new Set(values)].forEach(name => list.append(el("li", name)));
+    if (values.length > 5) {
+      const detailsList = el("details");
+      detailsList.append(el("summary", "Show all " + label.toLowerCase()), list);
+      section.append(detailsList);
+    } else section.append(list);
+    credits.append(section);
   }
+  const memberships = collections.filter(c => c.films.includes(entry.slug));
+  if (memberships.length) {
+    const section = el("section", "", "credit-section");
+    section.append(el("h2", "In collections"));
+    const links = el("div", "", "topic-links");
+    memberships.forEach(c => links.append(topicLink(c.title, "#collection/" + c.slug)));
+    section.append(links); credits.append(section);
+  }
+
   if (localRelated.length) {
     const title = document.createElement("h2");
     title.textContent = "Related films and series";
@@ -402,7 +460,7 @@ function createPosterCard(entry, options = {}) {
   title.textContent = entry.title;
   const meta = document.createElement("span");
   meta.className = "poster-meta";
-  meta.textContent = `${entry.year} · ${entry.kind === "series" ? "TV series" : "Film"}${entry.minutes ? ` · ${entry.minutes} min` : ""}`;
+  meta.textContent = [entry.year || "Year unknown", entry.director].filter(Boolean).join(" · ");
   open.append(title, meta);
   open.addEventListener("click", () => openCatalogEntry(entry));
   card.append(open);
@@ -429,16 +487,6 @@ function createPosterCard(entry, options = {}) {
     card.append(reason);
   }
   return card;
-}
-
-function renderHomeShelves() {
-  const first = catalog.slice(0, 8);
-  const quiet = catalog.filter((entry) => entry.traits?.quiet && !first.includes(entry)).slice(0, 8);
-  byId("home-catalog").replaceChildren(...first.map((entry) => createPosterCard(entry)));
-  byId("home-quiet").replaceChildren(...quiet.map((entry) => createPosterCard(entry)));
-  byId("home-selection-title").textContent = first.length ? "From the Cooper collection" : "Films to explore";
-  byId("home-quiet-title").textContent = quiet.length ? "Small moments, lasting feeling" : "Take a closer look";
-  byId("home-quiet-title").closest(".home-shelf").hidden = !quiet.length;
 }
 
 function renderConstellation(entry, related = catalogNeighbors(entry)) {
@@ -477,7 +525,8 @@ function renderConstellation(entry, related = catalogNeighbors(entry)) {
     button.type = "button";
     button.textContent = candidate.title;
     const meta = document.createElement("small");
-    meta.textContent = `${candidate.year} · ${candidate.kind === "series" ? "Series" : "Film"} · shared catalog signals`;
+    const shared = Object.keys(entry.traits || {}).filter(key => candidate.traits?.[key]).slice(0, 3);
+    meta.textContent = `${candidate.year} · ${candidate.kind === "series" ? "Series" : "Film"}${shared.length ? " · " + shared.join(", ") : ""}`;
     button.addEventListener("click", () => {
       openCatalogEntry(candidate);
     });
@@ -520,7 +569,10 @@ function renderPick(entry, traits = []) {
   byId("calmer").hidden = byId("another").hidden = !lastRequest;
   feature.querySelector(".eyebrow").textContent = lastRequest ? "Tonight’s pick" : "From the catalog";
   feature.querySelector("dt").textContent = lastRequest ? "Why it fits" : "What to expect";
-  byId("pick-tradeoff").textContent = entry.tradeoff || "Cooper has not editorially scored this TMDB title yet.";
+  const tradeoff = byId("pick-tradeoff");
+  tradeoff.textContent = entry.tradeoff || entry.context || "";
+  tradeoff.previousElementSibling.textContent = entry.tradeoff ? "The trade-off" : "Viewing context";
+  tradeoff.parentElement.hidden = !tradeoff.textContent;
   byId("source").href = entry.source || `https://www.themoviedb.org/${entry.kind === "series" ? "tv" : "movie"}`;
   const signalList = byId("pick-signals");
   const signalSource = catalogEntry.traits ?? {};
@@ -554,88 +606,148 @@ function renderPick(entry, traits = []) {
 }
 
 function renderCatalog() {
-  const entries = catalog.filter(entry => !browseFormat || entry.kind === browseFormat);
+  const filters = byId("browse-advanced");
+  if (!filters.children.length) {
+    const choices = {
+      genre: [...new Set(catalog.flatMap(x => x.genres || []))].sort(),
+      decade: [...new Set(catalog.map(x => Math.floor(x.year / 10) * 10))].sort((a,b) => b-a),
+      year: [...new Set(catalog.map(x => x.year))].sort((a,b) => b-a),
+      director: [...new Set(catalog.map(x => x.director).filter(Boolean))].sort(),
+      runtime: ["Under 90 min","90–120 min","Over 120 min"],
+      country: [...new Set(catalog.flatMap(x => x.countries || []))].sort(),
+      language: [...new Set(catalog.map(x => x.language).filter(Boolean))].sort()
+    };
+    for (const [key, values] of Object.entries(choices)) {
+      if (!values.length) continue;
+      const label = el("label", key[0].toUpperCase() + key.slice(1));
+      const select = el("select");
+      select.append(new Option("Any", ""));
+      values.forEach(value => select.append(new Option(String(value), String(value))));
+      select.dataset.filter = key;
+      select.onchange = () => { browseFilters[key] = select.value; browseLimit = 24; renderCatalog(); };
+      label.append(select); filters.append(label);
+    }
+  }
+  filters.querySelectorAll("select").forEach(select => { select.value = browseFilters[select.dataset.filter] || ""; });
+  const entries = catalog.filter(entry => {
+    if (browseFormat && entry.kind !== browseFormat) return false;
+    const f = browseFilters;
+    if (f.genre && !entry.genres?.includes(f.genre)) return false;
+    if (f.decade && Math.floor(entry.year / 10) * 10 !== Number(f.decade)) return false;
+    if (f.year && entry.year !== Number(f.year)) return false;
+    if (f.director && entry.director !== f.director) return false;
+    if (f.country && !entry.countries?.includes(f.country)) return false;
+    if (f.language && entry.language !== f.language) return false;
+    if (f.runtime && (!entry.minutes || (f.runtime === "Under 90 min" && entry.minutes >= 90) ||
+      (f.runtime === "90–120 min" && (entry.minutes < 90 || entry.minutes > 120)) ||
+      (f.runtime === "Over 120 min" && entry.minutes <= 120))) return false;
+    if (f.trait && !entry.traits?.[f.trait]) return false;
+    return true;
+  });
   const sort = byId("browse-sort").value;
-  if (sort === "title") entries.sort((a, b) => a.title.localeCompare(b.title));
-  if (sort === "newest") entries.sort((a, b) => b.year - a.year);
-  if (sort === "oldest") entries.sort((a, b) => a.year - b.year);
-  const tiles = entries.map(entry => {
-    const tile = document.createElement("li");
-    tile.append(createPosterCard(entry));
-    return tile;
+  if (sort === "title") entries.sort((a,b) => a.title.localeCompare(b.title));
+  if (sort === "newest") entries.sort((a,b) => b.year-a.year);
+  if (sort === "oldest") entries.sort((a,b) => a.year-b.year);
+  const active = byId("active-filters");
+  active.replaceChildren();
+  Object.entries(browseFilters).filter(([,v]) => v).forEach(([key,value]) => {
+    const remove = el("button", value + " ×", "topic-link");
+    remove.onclick = () => { delete browseFilters[key]; browseLimit=24; renderCatalog(); };
+    active.append(remove);
   });
-  byId("catalog-items").replaceChildren(...tiles);
-  byId("browse-count").textContent = `${tiles.length} ${tiles.length === 1 ? "title" : "titles"}`;
+  byId("catalog-items").replaceChildren(...entries.slice(0,browseLimit).map(entry => {
+    const li = el("li"); li.append(createPosterCard(entry)); return li;
+  }));
+  byId("browse-count").textContent = entries.length + (entries.length === 1 ? " title" : " titles");
+  byId("browse-more").hidden = entries.length <= browseLimit;
 }
-
+function collectionPreview(collection) {
+  const card = el("article", "", "collection-card");
+  const art = el("div", "", "collection-composition");
+  collection.covers.map(id => bySlug.get(id)).filter(Boolean).forEach(entry => art.append(createArtwork(entry, "collection-poster")));
+  const link = routeLink("", "#collection/" + collection.slug, "collection-preview-link");
+  link.append(art, el("p", collection.category + " · " + collection.films.length + " titles", "eyebrow"),
+    el("h2", collection.title), el("p", collection.description));
+  card.append(link); return card;
+}
 function renderCollections() {
-  const grid = byId("collection-grid");
-  grid.replaceChildren();
-  collections.forEach((collection, index) => {
-    const entries = catalog.filter((entry) => collection.traits.every((trait) => entry.traits?.[trait])).slice(0, 4);
-    if (!entries.length) return;
-    const card = document.createElement("article");
-    card.className = "collection-card";
-    const indexLabel = document.createElement("span");
-    indexLabel.className = "collection-index";
-    indexLabel.textContent = `${String(index + 1).padStart(2, "0")} / ${entries.length} titles`;
-    const heading = document.createElement("h2");
-    heading.textContent = collection.title;
-    const description = document.createElement("p");
-    description.textContent = collection.description;
-    const list = document.createElement("ul");
-    list.className = "collection-list";
-    entries.forEach((entry) => {
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      const title = document.createElement("span");
-      title.textContent = entry.title;
-      const meta = document.createElement("small");
-      meta.textContent = `${entry.year} · ${entry.kind === "series" ? "Series" : "Film"}`;
-      button.append(title, meta);
-      button.addEventListener("click", () => openCatalogEntry(entry));
-      item.append(button);
-      list.append(item);
-    });
-    const artwork = document.createElement("div");
-    artwork.className = "collection-composition";
-    entries.slice(0, 3).forEach(entry => artwork.append(createArtwork(entry, "collection-poster")));
-    card.append(artwork, indexLabel, heading, description, list);
-    grid.append(card);
+  const filters = byId("collection-filters");
+  filters.replaceChildren();
+  ["", ...new Set(collections.map(c => c.category))].forEach(category => {
+    const button = el("button", category || "All collections", "topic-link");
+    button.setAttribute("aria-pressed", String(category === collectionCategory));
+    button.onclick = () => { collectionCategory = category; renderCollections(); };
+    filters.append(button);
   });
+  byId("collection-grid").replaceChildren(...collections.filter(c => !collectionCategory || c.category === collectionCategory).map(collectionPreview));
 }
-
+function renderCollectionPage(slug) {
+  const page = byId("collection-detail");
+  const collection = collectionBySlug.get(slug);
+  page.replaceChildren(routeLink("← All collections", "#collections", "back-link"));
+  if (!collection) { page.append(el("p", "Collection not found.")); return; }
+  const intro = el("div", "", "collection-intro");
+  const copy = el("div");
+  copy.append(el("p", collection.category + " · " + collection.attribution, "eyebrow"),
+    el("h1", collection.title), el("p", collection.description), el("p", collection.films.length + " titles", "eyebrow"));
+  const art = el("div", "", "collection-composition");
+  collection.covers.map(id => bySlug.get(id)).filter(Boolean).forEach(entry => art.append(createArtwork(entry, "collection-poster")));
+  intro.append(copy, art);
+  const grid = el("div", "", "detail-related-grid collection-film-grid");
+  collectionEntries(collection).forEach(entry => grid.append(createPosterCard(entry)));
+  page.append(intro, grid);
+  const related = collections.filter(c => c !== collection && c.films.some(id => collection.films.includes(id))).slice(0,3);
+  if (related.length) {
+    page.append(el("h2", "Related collections", "section-title"));
+    const row = el("div", "", "collection-grid");
+    row.append(...related.map(collectionPreview)); page.append(row);
+  }
+}
 function renderExplore() {
   const grid = byId("explore-grid");
-  const groups = [
-    ["quiet", "Quiet observation", "Stories that make room for stillness."],
-    ["city", "Through the city", "Urban spaces and the lives moving through them."],
-    ["connection", "Human connections", "Friendships and relationships at the centre."],
-    ["journey", "On the road", "Stories shaped by movement and place."],
-    ["mystery", "Unanswered questions", "Mysteries and the search for an answer."]
-  ];
-  const shown = new Set();
+  const groups = [...topics, ["city","City stories"], ["connection","Human connection"], ["suspense","Tension and suspense"]].filter(([trait]) => !exploreTrait || exploreTrait === trait);
   const sections = [];
-  for (const [trait, title, description] of groups) {
-    if (exploreTrait && exploreTrait !== trait) continue;
-    const entries = catalog.filter(entry => entry.traits?.[trait] && (exploreTrait || !shown.has(entry)));
+  for (const [trait, title] of groups) {
+    const entries = catalog.filter(entry => entry.traits?.[trait]);
     if (!entries.length) continue;
-    entries.forEach(entry => shown.add(entry));
-    const section = document.createElement("section");
-    section.className = "explore-group";
-    const heading = document.createElement("h2");
-    heading.textContent = title;
-    const note = document.createElement("p");
-    note.textContent = description;
-    const rail = document.createElement("div");
-    rail.className = "poster-rail";
-    rail.append(...entries.map(entry => createPosterCard(entry)));
-    section.append(heading, note, rail);
-    sections.push(section);
+    const section = el("section", "", "explore-group");
+    const header = el("div", "", "shelf-heading");
+    header.append(el("h2", title), routeLink("View titles →", "#browse/trait/" + trait));
+    const rail = el("div", "", "poster-rail");
+    rail.append(...entries.slice(0,8).map(entry => createPosterCard(entry)));
+    section.append(header, rail); sections.push(section);
   }
+  if (!exploreTrait) {
+    for (const [label, values, key] of [
+      ["Genres", [...new Set(catalog.flatMap(x => x.genres || []))].sort(), "genre"],
+      ["Filmmakers", [...new Set(catalog.map(x => x.director).filter(Boolean))].sort(), "director"],
+      ["Across the decades", [...new Set(catalog.map(x => Math.floor(x.year / 10) * 10))].sort((a,b) => b-a), "decade"]
+    ]) {
+      const section = el("section", "", "explore-group");
+      const links = el("div", "", "topic-links");
+      values.forEach(value => links.append(topicLink(String(value) + (key === "decade" ? "s" : ""), "#browse/" + key + "/" + encodeURIComponent(value))));
+      section.append(el("h2", label), links); sections.push(section);
+    }
+    const section = el("section", "", "explore-group");
+    const row = el("div", "", "collection-grid");
+    row.append(...collections.filter(c => c.featured).slice(0,3).map(collectionPreview));
+    section.append(el("h2", "Related collections"), row); sections.push(section);
+  }
+  document.querySelectorAll("[data-explore]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.explore === exploreTrait)));
   grid.replaceChildren(...sections);
-  byId("explore-count").textContent = `${shown.size} titles across ${sections.length} ${sections.length === 1 ? "theme" : "themes"}`;
+  byId("explore-count").textContent = sections.length + " themes";
+}
+function renderHomeShelves() {
+  const select = titles => titles.map(title => catalog.find(x => x.title === title)).filter(Boolean);
+  const first = select(["Interstellar","In the Mood for Love","The Godfather","Spirited Away","Arrival","The Grand Budapest Hotel","Parasite","Blade Runner"]);
+  const second = select(["Perfect Days","The Conversation","Pather Panchali","Aftersun","The Red Shoes","Severance","The Lunchbox","Stalker"]);
+  byId("home-catalog").replaceChildren(...first.map(x => createPosterCard(x)));
+  byId("home-quiet").replaceChildren(...second.map(x => createPosterCard(x)));
+  byId("home-collections").replaceChildren(...collections.filter(c => c.featured).slice(0,3).map(collectionPreview));
+  const moods = [["Quiet","quiet"],["Lonely","lonely"],["Suspenseful","suspense"],["Comforting","comfort"]];
+  byId("home-moods").replaceChildren(...moods.map(([label,trait]) => topicLink(label, "#explore/" + trait)));
+  const genres = ["Science Fiction","Drama","Comedy","Horror","Crime","Animation"];
+  byId("home-genres").replaceChildren(...genres.map(name => topicLink(name, "#browse/genre/" + encodeURIComponent(name))));
 }
 
 async function recommend(request, initial = false) {
@@ -698,22 +810,54 @@ document.querySelectorAll("[data-query]").forEach((button) => {
 });
 
 function navigate() {
-  const film = location.hash.startsWith("#film/");
-  const section = film ? "film-detail" : ["#browse", "#watchlist", "#collections", "#explore"].includes(location.hash) ? location.hash.slice(1) : "discover";
+  const hash = location.hash || "#discover";
+  const parts = hash.slice(1).split("/");
+  const section = parts[0] === "film" ? "film-detail" : parts[0] === "collection" ? "collection-detail" :
+    parts[0] === "search" ? "search-page" : ["browse","watchlist","collections","explore"].includes(parts[0]) ? parts[0] : "discover";
   document.querySelector("main").dataset.view = section;
-  for (const id of ["discover", "browse", "explore", "collections", "watchlist", "film-detail"]) {
+  for (const id of ["discover","browse","explore","collections","watchlist","film-detail","collection-detail","search-page"]) {
     byId(id).hidden = id !== section;
-    if (id === "film-detail") continue;
-    if (id === section) byId(id + "-link").setAttribute("aria-current", "page");
-    else byId(id + "-link").removeAttribute("aria-current");
+    const link = byId(id + "-link");
+    if (link) { if (id === section) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current"); }
   }
-  if (film) renderFilmDetail(location.hash.slice(1).split("/"));
-  else {
+  if (section === "film-detail") {
+    let origin;
+    try { origin = JSON.parse(sessionStorage.getItem("cooper.return") || "null"); } catch {}
+    const back = byId("detail-back");
+    back.href = origin?.hash || "#browse";
+    back.textContent = origin?.hash?.startsWith("#collection/") ? "← Back to collection" : "← Back";
+    renderFilmDetail(parts);
+  } else {
     detailSequence++;
     byId("discover").append(byId("constellation"));
+    if (section === "browse") {
+      browseFilters = {}; browseFormat = "";
+      if (parts[1] === "genre" && parts[2]) browseFilters = { genre: decodeURIComponent(parts[2]) };
+      if (parts[1] === "trait" && parts[2]) browseFilters = { trait: parts[2] };
+      if (["director","decade"].includes(parts[1]) && parts[2]) browseFilters = { [parts[1]]: decodeURIComponent(parts[2]) };
+      if (pendingBrowse) {
+        browseFilters = pendingBrowse.filters || {}; browseFormat = pendingBrowse.format || "";
+        browseLimit = pendingBrowse.limit || 24; byId("browse-sort").value = pendingBrowse.sort || "default";
+        pendingBrowse = null;
+      } else browseLimit = 24;
+      document.querySelectorAll("[data-format]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.format === browseFormat)));
+      renderCatalog();
+    }
+    if (section === "explore") { exploreTrait = parts[1] || ""; renderExplore(); }
+    if (section === "collections") renderCollections();
+    if (section === "collection-detail") renderCollectionPage(parts[1] || "");
+    if (section === "search-page") renderSearchPage(decodeURIComponent(parts.slice(1).join("/")));
   }
-  window.scrollTo({ top: 0, behavior: "instant" });
+  window.scrollTo({ top: pendingScroll || 0, behavior: "instant" });
+  pendingScroll = null;
 }
+byId("detail-back").addEventListener("click", () => {
+  try {
+    const origin = JSON.parse(sessionStorage.getItem("cooper.return") || "null");
+    if (origin?.hash) { pendingScroll = origin.scroll; if (origin.hash.startsWith("#browse")) pendingBrowse = origin; }
+  } catch {}
+});
+byId("browse-more").onclick = () => { browseLimit += 24; renderCatalog(); };
 
 byId("browse-sort").addEventListener("change", renderCatalog);
 form.addEventListener("submit", (event) => {
@@ -736,6 +880,7 @@ const formats = document.querySelectorAll("[data-format]");
 for (const button of formats) {
   button.addEventListener("click", () => {
     browseFormat = button.dataset.format;
+    browseLimit = 24;
     for (const option of formats) option.setAttribute("aria-pressed", String(option === button));
     renderCatalog();
   });
@@ -757,8 +902,7 @@ async function searchTmdb(query) {
   const key = query.trim().toLowerCase();
   if (tmdbSearchCache.has(key)) return tmdbSearchCache.get(key);
   const params = new URLSearchParams({ query: key });
-  const result = await fetch(`/api/tmdb/search?${params}`)
-    .then(async (response) => response.ok ? response.json() : { results: [], error: true })
+  const result = await limitedFetch("/api/tmdb/search?" + params)
     .catch(() => ({ results: [], error: true }));
   if (!result.error && result.configured !== false) tmdbSearchCache.set(key, result);
   return result;
@@ -831,6 +975,67 @@ function rememberSearch(value) {
   try { localStorage.setItem(recentSearchKey, JSON.stringify(values)); } catch { /* Search remains available without storage. */ }
 }
 
+function matchingCollections(query) {
+  const q = query.trim().toLowerCase();
+  return q ? collections.filter(c => (c.title + " " + c.description + " " + c.category).toLowerCase().includes(q)) : [];
+}
+function openSearchPage(query) {
+  const q = query.trim().slice(0, 100);
+  if (!q) return;
+  rememberSearch(q);
+  if (searchDialog.open) searchDialog.close();
+  location.hash = "#search/" + encodeURIComponent(q);
+}
+let pageSearchSequence = 0;
+async function renderSearchPage(query) {
+  const sequence = ++pageSearchSequence;
+  const q = query.trim().toLowerCase();
+  byId("search-page-title").textContent = "Results for “" + query + "”";
+  const target = byId("search-page-results");
+  target.replaceChildren();
+  if (!q) { target.append(el("p", "Enter a search to find titles.")); return; }
+  const titles = catalog.filter(x => x.title.toLowerCase().includes(q));
+  const editorial = catalog.filter(x => !titles.includes(x) &&
+    (x.reason + " " + Object.keys(x.traits || {}).join(" ")).toLowerCase().includes(q));
+  function addGrid(label, entries) {
+    if (!entries.length) return;
+    const section = el("section", "", "search-section");
+    const grid = el("div", "", "detail-related-grid collection-film-grid");
+    entries.forEach(x => grid.append(createPosterCard(x)));
+    section.append(el("h2", label), grid); target.append(section);
+  }
+  addGrid("Matching titles", titles);
+  addGrid("COOPER editorial matches", editorial);
+  const matches = matchingCollections(q);
+  if (matches.length) {
+    const section = el("section", "", "search-section");
+    const grid = el("div", "", "collection-grid");
+    grid.append(...matches.map(collectionPreview));
+    section.append(el("h2", "Collections"), grid); target.append(section);
+  }
+  const themes = topics.filter(([key,label]) => (key + " " + label).toLowerCase().includes(q));
+  if (themes.length) {
+    const section = el("section", "", "search-section");
+    const links = el("div", "", "topic-links");
+    themes.forEach(([key,label]) => links.append(topicLink(label, "#explore/" + key)));
+    section.append(el("h2", "Themes"), links); target.append(section);
+  }
+  if (q.length < 2) return;
+  const status = el("p", "Searching TMDB…", "search-empty"); target.append(status);
+  const remote = await searchTmdb(q);
+  if (sequence !== pageSearchSequence || !location.hash.startsWith("#search/")) return;
+  status.remove();
+  if (remote.error || remote.configured === false) {
+    const retry = el("button", "Retry TMDB search", "topic-link");
+    retry.onclick = () => renderSearchPage(query);
+    target.append(el("p", "TMDB search is unavailable."), retry);
+  } else {
+    const seen = new Set([...titles, ...editorial].map(x => x.media_type + ":" + x.id));
+    addGrid("From TMDB", (remote.results || []).filter(x => !seen.has(x.media_type + ":" + x.id)));
+  }
+  if (!target.children.length) target.append(el("p", "No matching titles or collections."));
+}
+
 async function renderSearchResults(query = "") {
   const sequence = ++searchSequence;
   const normalized = query.trim().toLowerCase();
@@ -860,6 +1065,17 @@ async function renderSearchResults(query = "") {
   if (localResults.length) {
     appendSearchLabel("Cooper catalog");
     localResults.forEach((entry) => appendSearchResult(entry));
+  }
+  if (normalized) {
+    const matches = matchingCollections(normalized);
+    if (matches.length) {
+      appendSearchLabel("Collections");
+      matches.slice(0, 4).forEach(c => globalSearchResults.append(routeLink(c.title, "#collection/" + c.slug, "search-result")));
+      globalSearchResults.querySelectorAll("a.search-result").forEach(a => a.onclick = () => { rememberSearch(normalized); searchDialog.close(); });
+    }
+    const viewAll = el("button", "View all results →", "search-retry");
+    viewAll.onclick = () => openSearchPage(query);
+    globalSearchResults.append(viewAll);
   }
   if (normalized.length < 2) {
     if (!localResults.length) {
@@ -937,7 +1153,7 @@ globalSearchInput.addEventListener("input", () => {
 byId("global-search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const selected = globalSearchResults.querySelector('button[aria-selected="true"]');
-  (selected || globalSearchResults.querySelector(".search-result:not(.search-recent)"))?.click();
+  if (selected) selected.click(); else openSearchPage(globalSearchInput.value);
 });
 window.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -948,8 +1164,5 @@ window.addEventListener("keydown", (event) => {
 });
 window.addEventListener("hashchange", navigate);
 renderWatchlist();
-renderCatalog();
-renderExplore();
-renderCollections();
 renderHomeShelves();
 navigate();

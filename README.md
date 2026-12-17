@@ -30,7 +30,9 @@ When hosting Cooper on a public domain, set `COOPER_PUBLIC_URL` to its public or
 
 Try “A city at night. Less romance.” and then select **Make it calmer**. For a series, try “gentle comedy about friendship” and set the maximum to 35 minutes. The TV filter uses the premiere runtime.
 
-The original catalog and ranker live in `catalog.json` and `film_pulse.py`. The current ranker uses weighted editorial signals, runtime, format, calmer exclusions, and seen-title exclusions. Each recommendation links to its reference. The catalog is intentionally small and curated so the recommendation voice can be tuned before expanding the data model.
+The catalog contains 136 films and series with editorial notes and viewing context. The ranker in `film_pulse.py` uses editorial signals, runtime, format, calmer exclusions, and seen-title exclusions. The ordered selections in `collections.json` are maintained separately from automatic similarity matches. Collection pages are available through links such as `#collection/beyond-the-stars`.
+
+Catalog identities and artwork references were checked against TMDB metadata, including a public TMDB metadata snapshot and the existing TMDB integration. Editorial notes and collection memberships are COOPER selections pending Film Pulse review. Similarity connections describe shared catalog traits and do not imply documented artistic influence.
 
 ## TMDB artwork
 
@@ -59,6 +61,6 @@ Never commit a token or a `.env` file. Use `/healthz` as the service health chec
 ```powershell
 python -m py_compile server.py film_pulse.py
 node --check static/cooper.js
+python -m unittest test_phase4
 git diff --check
 ```
-
