@@ -180,7 +180,7 @@ def tmdb_details(tmdb_id, media_type):
         "overview": payload.get("overview") or "",
         "date": payload.get("release_date") or payload.get("first_air_date") or "",
         "poster": f"{TMDB_IMAGE}/w500{payload['poster_path']}" if payload.get("poster_path") else None,
-        "crew": [person.get("name") for person in crew if person.get("job") in ("Director", "Writer", "Screenplay") and person.get("name")][:5],
+        "crew": list(dict.fromkeys(person.get("name") for person in crew if person.get("job") in ("Director", "Writer", "Screenplay") and person.get("name")))[:5],
         "runtime": runtime,
         "genres": [genre.get("name") for genre in payload.get("genres") or [] if genre.get("name")],
         "creator": creator,

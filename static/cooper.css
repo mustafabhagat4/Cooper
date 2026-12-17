@@ -357,3 +357,13 @@ img { max-width: 100%; }
   .film-info > .film-synopsis { margin: 0; }
   .orbit-stage { flex: 0 0 auto; }
 }
+.feature-copy { display: grid; grid-template-columns: minmax(85px, 125px) minmax(0, 1fr); align-content: start; gap: 0 16px; }
+.feature-copy > :not(.pick-art) { grid-column: 2; }
+.feature .pick-art { grid-column: 1; grid-row: 1 / span 8; width: 100%; height: auto; max-height: none; aspect-ratio: 2 / 3; margin: 0; border-radius: 4px; }
+.feature .pick-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature-copy .source { justify-self: start; }
+@media (max-width: 700px) {
+  .feature { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .feature-copy { grid-template-columns: 85px minmax(0, 1fr); gap: 0 12px; }
+  .feature .actions button { padding-inline: 7px; }
+}

@@ -366,7 +366,7 @@ async function renderFilmDetail(parts) {
   for (const [label, values] of [["Cast", details.cast], ["Crew", details.crew]]) {
     if (!values?.length) continue;
     const row = document.createElement("p");
-    row.textContent = `${label} · ${values.join(", ")}`;
+    row.textContent = `${label} · ${[...new Set(values)].join(", ")}`;
     credits.append(row);
   }
   if (localRelated.length) {
@@ -502,7 +502,7 @@ function renderConstellation(entry, related = catalogNeighbors(entry)) {
 function renderPick(entry, traits = []) {
   byId("discover").append(byId("constellation"));
   pick = entry;
-  hydrateArtwork(entry, byId("pick-art"), { backdrop: true });
+  hydrateArtwork(entry, byId("pick-art"));
   getTmdbData(entry).then((artwork) => {
     if (pick !== entry) return;
     renderTmdbContext(entry, artwork);
