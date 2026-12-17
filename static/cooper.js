@@ -38,6 +38,93 @@ const collections = (() => {
 const bySlug = new Map(catalog.map(entry => [entry.slug, entry]));
 const byTmdb = new Map(catalog.map(entry => [entry.media_type + ":" + entry.id, entry]));
 const collectionBySlug = new Map(collections.map(item => [item.slug, item]));
+// Current TMDB poster paths for catalog artwork references that no longer resolve.
+const posterCorrections = {
+  "movie:10843": "https://image.tmdb.org/t/p/w342/8upjM945SVY99tu2Z8OG27Jd4m6.jpg",
+  "movie:191714": "https://image.tmdb.org/t/p/w342/jSOiz1h97i3qwjZJXY8SeLvjPsl.jpg",
+  "movie:49964": "https://image.tmdb.org/t/p/w342/xt7eYl1kFZO0ULyegrLLoNRw6DJ.jpg",
+  "movie:62": "https://image.tmdb.org/t/p/w342/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg",
+  "movie:348": "https://image.tmdb.org/t/p/w342/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
+  "movie:78": "https://image.tmdb.org/t/p/w342/63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg",
+  "movie:329865": "https://image.tmdb.org/t/p/w342/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+  "movie:157336": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+  "movie:593": "https://image.tmdb.org/t/p/w342/pgqj7QoBPWFLLKtLEpPmFYFRMgB.jpg",
+  "movie:1398": "https://image.tmdb.org/t/p/w342/1qhOyf5C4s9ZdvY8d5JDx9DFMeT.jpg",
+  "movie:17431": "https://image.tmdb.org/t/p/w342/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg",
+  "movie:264660": "https://image.tmdb.org/t/p/w342/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
+  "movie:603": "https://image.tmdb.org/t/p/w342/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+  "movie:1091": "https://image.tmdb.org/t/p/w342/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+  "movie:694": "https://image.tmdb.org/t/p/w342/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+  "movie:419430": "https://image.tmdb.org/t/p/w342/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
+  "movie:310131": "https://image.tmdb.org/t/p/w342/zap5hpFCWSvdWSuPGAQyjUv2wAC.jpg",
+  "movie:242224": "https://image.tmdb.org/t/p/w342/qt3fqapeo94TfvMyld8P7gkpXLz.jpg",
+  "movie:274": "https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
+  "movie:807": "https://image.tmdb.org/t/p/w342/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+  "movie:1949": "https://image.tmdb.org/t/p/w342/6YmeO4pB7XTh8P8F960O1uA14JO.jpg",
+  "movie:949": "https://image.tmdb.org/t/p/w342/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
+  "movie:769": "https://image.tmdb.org/t/p/w342/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg",
+  "movie:592": "https://image.tmdb.org/t/p/w342/dHqVBwcv1SGymOpUueRoKzcmdes.jpg",
+  "movie:11423": "https://image.tmdb.org/t/p/w342/jcgUjx1QcupGzjntTVlnQ15lHqy.jpg",
+  "movie:6977": "https://image.tmdb.org/t/p/w342/6d5XOczc226jECq0LIX0siKtgHR.jpg",
+  "movie:275": "https://image.tmdb.org/t/p/w342/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
+  "movie:120467": "https://image.tmdb.org/t/p/w342/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+  "movie:239": "https://image.tmdb.org/t/p/w342/hVIKyTK13AvOGv7ICmJjK44DTzp.jpg",
+  "movie:137": "https://image.tmdb.org/t/p/w342/gCgt1WARPZaXnq523ySQEUKinCs.jpg",
+  "movie:284": "https://image.tmdb.org/t/p/w342/hhSRt1KKfRT0yEhEtRW3qp31JFU.jpg",
+  "movie:115": "https://image.tmdb.org/t/p/w342/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
+  "movie:773": "https://image.tmdb.org/t/p/w342/niNdhTpPHSgw22tK0PLjQMV640v.jpg",
+  "movie:212778": "https://image.tmdb.org/t/p/w342/hyp8EXDmO4dSC8V6Q5jU7gD1kcg.jpg",
+  "movie:37165": "https://image.tmdb.org/t/p/w342/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+  "movie:1018": "https://image.tmdb.org/t/p/w342/x7A59t6ySylr1L7aubOQEA480vM.jpg",
+  "movie:38": "https://image.tmdb.org/t/p/w342/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg",
+  "movie:27205": "https://image.tmdb.org/t/p/w342/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+  "movie:1600": "https://image.tmdb.org/t/p/w342/oqRyO9xrNBRaxqF9pCHHgLuaATx.jpg",
+  "movie:797": "https://image.tmdb.org/t/p/w342/cl0HEZT8UfzLqaMrYTvGNHOfPYj.jpg",
+  "movie:843": "https://image.tmdb.org/t/p/w342/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+  "movie:11104": "https://image.tmdb.org/t/p/w342/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+  "movie:18329": "https://image.tmdb.org/t/p/w342/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+  "movie:60243": "https://image.tmdb.org/t/p/w342/xQadpnoLokxzN3hRpCPbBGpxsiz.jpg",
+  "movie:37903": "https://image.tmdb.org/t/p/w342/rb9FNjaJ2mtDJQD3CtPHrTpT8yO.jpg",
+  "movie:290098": "https://image.tmdb.org/t/p/w342/dLlH4aNHdnmf62umnInL8xPlPzw.jpg",
+  "movie:1417": "https://image.tmdb.org/t/p/w342/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg",
+  "movie:25376": "https://image.tmdb.org/t/p/w342/dkeAwfZzwL3WvToydE3CXiY80E0.jpg",
+  "movie:17295": "https://image.tmdb.org/t/p/w342/2p3AFtOHFvP6OeVMqlnL1zLKOqL.jpg",
+  "movie:346": "https://image.tmdb.org/t/p/w342/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+  "movie:149": "https://image.tmdb.org/t/p/w342/neZ0ykEsPqxamsX6o5QNUFILQrz.jpg",
+  "movie:2011": "https://image.tmdb.org/t/p/w342/aU8i2QAdTyRR1nYb36Gq51xXP8p.jpg",
+  "movie:8885": "https://image.tmdb.org/t/p/w342/zQaCv7lKwHsh0YSHkt1QNjIOZ1c.jpg",
+  "movie:10315": "https://image.tmdb.org/t/p/w342/bOVr292mwn3jxr1e0NmUPM1rcjo.jpg",
+  "movie:10386": "https://image.tmdb.org/t/p/w342/k1Cv5CHJvqGWK1xJDUJz8DojFEy.jpg",
+  "movie:10681": "https://image.tmdb.org/t/p/w342/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
+  "movie:19542": "https://image.tmdb.org/t/p/w342/vPvpBWFWDvEXuQBkoYgA6A89GVp.jpg",
+  "movie:147": "https://image.tmdb.org/t/p/w342/12PuU23kkDLvTd0nb8hMlE3oShB.jpg",
+  "movie:426": "https://image.tmdb.org/t/p/w342/15uOEfqBNTVtDUT7hGBVCka0rZz.jpg",
+  "movie:567": "https://image.tmdb.org/t/p/w342/ILVF0eJxHMddjxeQhswFtpMtqx.jpg",
+  "movie:15": "https://image.tmdb.org/t/p/w342/sav0jxhqiH0bPr2vZFU0Kjt2nZL.jpg",
+  "movie:599": "https://image.tmdb.org/t/p/w342/zt8aQ6ksqK6p1AopC5zVTDS9pKT.jpg",
+  "movie:422": "https://image.tmdb.org/t/p/w342/23VIf7zNxAgaXwIlvzd3IvOd9sY.jpg",
+  "movie:1675": "https://image.tmdb.org/t/p/w342/e5xDrSx6zDEUlMe2dWKGhv88PDZ.jpg",
+  "movie:10403": "https://image.tmdb.org/t/p/w342/tZ3kDut2dhFVGkWNEn9xoCHCNAx.jpg",
+  "movie:11216": "https://image.tmdb.org/t/p/w342/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg",
+  "movie:153": "https://image.tmdb.org/t/p/w342/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg",
+  "movie:152601": "https://image.tmdb.org/t/p/w342/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
+  "movie:655": "https://image.tmdb.org/t/p/w342/sP27Qm4THyRZyHjHYMfIDtJP6YE.jpg",
+  "movie:8942": "https://image.tmdb.org/t/p/w342/cSe2AuFL6hL7EYd3jFAdsPtoaqS.jpg",
+  "movie:1653": "https://image.tmdb.org/t/p/w342/qz2aBYT8CAiJYvX4fRZpJ5G0Oz1.jpg",
+  "movie:1391": "https://image.tmdb.org/t/p/w342/aj3rqjab8jfc2fWmcS3H3c5qbur.jpg",
+  "movie:5156": "https://image.tmdb.org/t/p/w342/fGvWNHxCaYX4UgnByZXytPjZRzP.jpg",
+  "movie:15804": "https://image.tmdb.org/t/p/w342/3l8fOAwiN3N5n3hHnZ51eog7Zu2.jpg",
+  "movie:25538": "https://image.tmdb.org/t/p/w342/mR8dSQZI8X6Z1NClJhFrtJp636z.jpg",
+  "movie:490": "https://image.tmdb.org/t/p/w342/wcZ21zrOsy0b52AfAF50XpTiv75.jpg",
+  "movie:967": "https://image.tmdb.org/t/p/w342/xLPpQlFWE12cbqNJQ5Vf4eJU8ij.jpg",
+  "movie:947": "https://image.tmdb.org/t/p/w342/AiAm0EtDvyGqNpVoieRw4u65vD1.jpg",
+  "movie:3175": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg",
+  "movie:25188": "https://image.tmdb.org/t/p/w342/7NYePZc0lZrRomtmQsjOJMePTEb.jpg",
+  "movie:8967": "https://image.tmdb.org/t/p/w342/l8cwuB5WJSoj4uMAsnzuHBOMaSJ.jpg",
+  "movie:132344": "https://image.tmdb.org/t/p/w342/qbGKJmNUroDz75kh5Oafoall89e.jpg",
+  "movie:194": "https://image.tmdb.org/t/p/w342/nSxDa3M9aMvGVLoItzWTepQ5h5d.jpg",
+  "movie:376867": "https://image.tmdb.org/t/p/w342/qLnfEmPrDjJfPyyddLJPkXmshkp.jpg"
+};
 const topics = [
   ["quiet","A quiet evening"], ["visual","Visually extraordinary"], ["lonely","Stories about loneliness"],
   ["reality","Films that challenge reality"], ["romance","Complicated love stories"], ["sf","A different kind of science fiction"],
@@ -48,6 +135,14 @@ let browseFilters = {};
 let browseLimit = 24;
 let pendingScroll = null;
 let pendingBrowse = null;
+let announcementTimer;
+function announceInteraction(message) {
+  const status = byId("interaction-status");
+  status.textContent = message;
+  status.classList.add("is-visible");
+  clearTimeout(announcementTimer);
+  announcementTimer = setTimeout(() => status.classList.remove("is-visible"), 2200);
+}
 function el(tag, text = "", className = "") {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -98,7 +193,7 @@ function limitedFetch(url) {
 }
 async function getTmdbData(entry) {
   if (entry.id && entry.media_type) {
-    return { configured: true, found: true, id: entry.id, media_type: entry.media_type, poster: entry.poster, title: entry.title };
+    return { configured: true, found: true, id: entry.id, media_type: entry.media_type, poster: posterCorrections[entry.media_type + ":" + entry.id] || entry.poster, title: entry.title };
   }
   const key = artworkKey(entry);
   if (tmdbCache.has(key)) return tmdbCache.get(key);
@@ -124,16 +219,25 @@ async function hydrateArtwork(entryInput, frame, options = {}) {
     return;
   }
   const image = document.createElement("img");
-  image.src = source;
   image.alt = `${entry.title} ${options.backdrop ? "backdrop" : "poster"}`;
   image.loading = options.backdrop ? "eager" : "lazy";
   image.decoding = "async";
-  image.addEventListener("error", () => {
+  image.addEventListener("load", () => { frame.dataset.state = "ready"; }, { once: true });
+  let retried = false;
+  image.addEventListener("error", async () => {
+    if (!retried && artwork.id) {
+      retried = true;
+      const details = await getTmdbDetails(artwork);
+      if (details.poster && details.poster !== source && frame.isConnected) {
+        image.src = details.poster;
+        return;
+      }
+    }
     frame.dataset.state = "fallback";
     frame.replaceChildren(document.createTextNode(entry.title));
-  }, { once: true });
+  });
+  image.src = source;
   frame.replaceChildren(image);
-  frame.dataset.state = "ready";
   const card = frame.closest(".poster-card, .explore-card");
   const meta = card?.querySelector(".poster-meta");
   if (meta && entry.director) meta.textContent = entry.year + " · " + entry.director;
@@ -282,6 +386,7 @@ function toggleSaved(entry) {
   }
   renderWatchlist();
   syncBookmarks();
+  announceInteraction(entry.title + (isSaved(entry) ? " added to watchlist." : " removed from watchlist."));
 }
 
 function catalogNeighbors(entry) {
@@ -390,7 +495,7 @@ async function renderFilmDetail(parts) {
   if (sequence !== detailSequence || !location.hash.startsWith("#film/")) return;
   if (resolved?.poster || details.poster) {
     const image = document.createElement("img");
-    image.src = resolved.poster || details.poster;
+    image.src = details.poster || resolved.poster;
     image.alt = `${entry.title} poster`;
     image.decoding = "async";
     image.onerror = () => { poster.textContent = entry.title; };
@@ -436,7 +541,7 @@ async function renderFilmDetail(parts) {
     const mapButton = document.createElement("button");
     mapButton.type = "button";
     mapButton.className = "back-link";
-    mapButton.textContent = "View film constellation";
+    mapButton.textContent = "Explore connections";
     mapButton.onclick = () => {
       renderConstellation(entry, localRelated);
       constellation.hidden = false;
@@ -497,6 +602,14 @@ function renderConstellation(entry, related = catalogNeighbors(entry)) {
   list.replaceChildren();
   const center = { x: 400, y: 210 };
   const positions = [{ x: 150, y: 95 }, { x: 650, y: 100 }, { x: 650, y: 320 }];
+  const namespaceElement = (tag, attrs) => {
+    const node = document.createElementNS(namespace, tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    return node;
+  };
+  for (const radius of [82, 145, 205]) {
+    svg.append(namespaceElement("ellipse", { cx: center.x, cy: center.y, rx: radius * 1.5, ry: radius * .72, class: "constellation-orbit" }));
+  }
   const label = (value, limit = 18) => value.length > limit ? `${value.slice(0, limit - 1)}…` : value;
   for (const [index, { candidate }] of related.entries()) {
     const position = positions[index];
@@ -506,12 +619,15 @@ function renderConstellation(entry, related = catalogNeighbors(entry)) {
     line.setAttribute("x2", position.x);
     line.setAttribute("y2", position.y);
     line.setAttribute("class", "constellation-line");
+    line.setAttribute("pathLength", "1");
+    line.dataset.index = index;
     svg.append(line);
     const node = document.createElementNS(namespace, "circle");
     node.setAttribute("cx", position.x);
     node.setAttribute("cy", position.y);
     node.setAttribute("r", "25");
     node.setAttribute("class", "constellation-node");
+    node.dataset.index = index;
     svg.append(node);
     const text = document.createElementNS(namespace, "text");
     text.setAttribute("x", position.x);
@@ -530,6 +646,15 @@ function renderConstellation(entry, related = catalogNeighbors(entry)) {
     button.addEventListener("click", () => {
       openCatalogEntry(candidate);
     });
+    const select = active => {
+      svg.querySelectorAll("[data-index]").forEach(element => {
+        element.classList.toggle("is-selected", active && element.dataset.index === String(index));
+      });
+    };
+    button.addEventListener("focus", () => select(true));
+    button.addEventListener("blur", () => select(false));
+    button.addEventListener("pointerenter", () => select(true));
+    button.addEventListener("pointerleave", () => { if (document.activeElement !== button) select(false); });
     item.append(button, meta);
     list.append(item);
   }
@@ -568,7 +693,7 @@ function renderPick(entry, traits = []) {
   byId("pick-reason").textContent = qualities ? `${reason} Matched qualities include ${qualities.toLowerCase()}.` : reason;
   byId("calmer").hidden = byId("another").hidden = !lastRequest;
   feature.querySelector(".eyebrow").textContent = lastRequest ? "Tonight’s pick" : "From the catalog";
-  feature.querySelector("dt").textContent = lastRequest ? "Why it fits" : "What to expect";
+  feature.querySelector("dt").textContent = lastRequest ? "Why this film?" : "Cooper’s note";
   const tradeoff = byId("pick-tradeoff");
   tradeoff.textContent = entry.tradeoff || entry.context || "";
   tradeoff.previousElementSibling.textContent = entry.tradeoff ? "The trade-off" : "Viewing context";
@@ -662,12 +787,16 @@ function renderCatalog() {
   byId("browse-more").hidden = entries.length <= browseLimit;
 }
 function collectionPreview(collection) {
-  const card = el("article", "", "collection-card");
+  const variants = ["triptych", "strip", "text", "standard"];
+  const variant = variants[collections.indexOf(collection) % variants.length] || "standard";
+  const card = el("article", "", "collection-card collection-card--" + variant);
   const art = el("div", "", "collection-composition");
   collection.covers.map(id => bySlug.get(id)).filter(Boolean).forEach(entry => art.append(createArtwork(entry, "collection-poster")));
   const link = routeLink("", "#collection/" + collection.slug, "collection-preview-link");
-  link.append(art, el("p", collection.category + " · " + collection.films.length + " titles", "eyebrow"),
-    el("h2", collection.title), el("p", collection.description));
+  const copy = el("div", "", "collection-preview-copy");
+  copy.append(el("p", collection.category + " · " + collection.films.length + " titles", "eyebrow"),
+    el("h2", collection.title), el("p", collection.description, "collection-description"));
+  link.append(art, copy);
   card.append(link); return card;
 }
 function renderCollections() {
@@ -850,7 +979,20 @@ function navigate() {
   }
   window.scrollTo({ top: pendingScroll || 0, behavior: "instant" });
   pendingScroll = null;
+  updateNavIndicator();
 }
+function updateNavIndicator() {
+  const nav = document.querySelector(".rail");
+  const indicator = nav.querySelector(".nav-indicator");
+  const active = nav.querySelector('[aria-current="page"]');
+  if (!active) { indicator.classList.remove("is-active"); return; }
+  const parent = nav.getBoundingClientRect();
+  const item = active.getBoundingClientRect();
+  indicator.style.setProperty("--indicator-x", (item.left - parent.left) + "px");
+  indicator.style.setProperty("--indicator-width", item.width + "px");
+  indicator.classList.add("is-active");
+}
+window.addEventListener("resize", updateNavIndicator, { passive: true });
 byId("detail-back").addEventListener("click", () => {
   try {
     const origin = JSON.parse(sessionStorage.getItem("cooper.return") || "null");
@@ -1162,7 +1304,56 @@ window.addEventListener("keydown", (event) => {
   }
   if (event.key === "Escape" && searchDialog.open) searchDialog.close();
 });
-window.addEventListener("hashchange", navigate);
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const historyViews = new Map();
+function historyKey() {
+  let key = history.state?.cooperKey;
+  if (!key) {
+    key = Date.now().toString(36) + Math.random().toString(36).slice(2);
+    history.replaceState({ ...history.state, cooperKey: key }, "");
+  }
+  return key;
+}
+history.scrollRestoration = "manual";
+let activeHistoryKey = historyKey();
+let lastScroll = window.scrollY;
+window.addEventListener("scroll", () => { lastScroll = window.scrollY; }, { passive: true });
+let heroVisible = true;
+function updateEnvironmentalMotion() {
+  document.documentElement.toggleAttribute("data-motion-paused", document.hidden || !heroVisible || reducedMotion.matches);
+}
+document.addEventListener("visibilitychange", updateEnvironmentalMotion);
+reducedMotion.addEventListener("change", updateEnvironmentalMotion);
+if ("IntersectionObserver" in window) {
+  const heroObserver = new IntersectionObserver(([record]) => {
+    heroVisible = record.isIntersecting;
+    updateEnvironmentalMotion();
+  });
+  heroObserver.observe(document.querySelector(".orbit-stage"));
+}
+updateEnvironmentalMotion();
+window.addEventListener("hashchange", () => {
+  historyViews.set(activeHistoryKey, { scroll: lastScroll, filters: { ...browseFilters }, format: browseFormat, limit: browseLimit, sort: byId("browse-sort").value });
+  activeHistoryKey = historyKey();
+  const previous = historyViews.get(activeHistoryKey);
+  if (previous && pendingScroll === null) {
+    pendingScroll = previous.scroll;
+    if (location.hash.startsWith("#browse")) pendingBrowse = previous;
+  }
+  if (document.startViewTransition && !reducedMotion.matches && !document.hidden) {
+    document.startViewTransition(() => navigate());
+  } else navigate();
+});
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const reveals = new IntersectionObserver(records => {
+    records.forEach(record => {
+      if (!record.isIntersecting) return;
+      reveals.unobserve(record.target);
+      record.target.classList.add("has-entered");
+    });
+  }, { threshold: .08 });
+  document.querySelectorAll("#discover .home-shelf:nth-of-type(n+3)").forEach(section => reveals.observe(section));
+}
 renderWatchlist();
 renderHomeShelves();
 navigate();
