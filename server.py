@@ -21,6 +21,7 @@ ASSETS = {
     "/cooper.css": ("cooper.css", "text/css; charset=utf-8"),
     "/cooper.js": ("cooper.js", "text/javascript; charset=utf-8"),
     "/cooper-share.png": ("cooper-share.png", "image/png"),
+    "/gargantua.webp": ("gargantua.webp", "image/webp"),
     "/gargantua.png": ("gargantua.png", "image/png"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
 }
@@ -113,7 +114,7 @@ def tmdb_search(query_text, kind=""):
         with urlopen(request, timeout=8) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except (HTTPError, URLError, TimeoutError, ValueError):
-        return {"configured": True, "results": []}
+        return {"configured": True, "results": [], "error": True}
     results = []
     for item in payload.get("results") or []:
         item_type = item.get("media_type") or media_type
@@ -175,6 +176,11 @@ def tmdb_details(tmdb_id, media_type):
     result = {
         "configured": True,
         "found": True,
+        "title": payload.get("title") or payload.get("name"),
+        "overview": payload.get("overview") or "",
+        "date": payload.get("release_date") or payload.get("first_air_date") or "",
+        "poster": f"{TMDB_IMAGE}/w500{payload['poster_path']}" if payload.get("poster_path") else None,
+        "crew": [person.get("name") for person in crew if person.get("job") in ("Director", "Writer", "Screenplay") and person.get("name")][:5],
         "runtime": runtime,
         "genres": [genre.get("name") for genre in payload.get("genres") or [] if genre.get("name")],
         "creator": creator,
@@ -343,4 +349,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

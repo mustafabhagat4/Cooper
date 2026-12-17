@@ -98,6 +98,14 @@ async function hydrateArtwork(entryInput, frame, options = {}) {
   }, { once: true });
   frame.replaceChildren(image);
   frame.dataset.state = "ready";
+  const card = frame.closest(".poster-card, .explore-card");
+  if (card && artwork.id) {
+    const details = await getTmdbDetails(artwork);
+    if (details.creator && card.isConnected) {
+      const meta = card.querySelector(".poster-meta");
+      if (meta) meta.textContent = `${entry.year} · ${details.creator}`;
+    }
+  }
 }
 
 function renderTmdbContext(entry, artwork) {
@@ -136,7 +144,7 @@ async function getTmdbDetails(artwork) {
     tmdbDetailsPending.set(key, request);
   }
   const details = await request;
-  tmdbDetailsCache.set(key, details);
+  if (details.found) tmdbDetailsCache.set(key, details);
   tmdbDetailsPending.delete(key);
   return details;
 }
@@ -164,14 +172,30 @@ function renderTmdbDetails(artwork, details) {
 try {
   const stored = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
   if (Array.isArray(stored)) {
-    saved = stored.filter((entry) => entry && typeof entry.title === "string" && Number.isInteger(entry.year));
+    saved = stored.filter((entry) => entry && typeof entry.title === "string" && (Number.isInteger(entry.year) || entry.year === null));
   }
 } catch {
   saved = [];
 }
 
+function sameTitle(a, b) {
+  if (a.id && b.id) return a.id === b.id && a.media_type === b.media_type;
+  return a.title === b.title && a.year === b.year && (!a.kind || !b.kind || a.kind === b.kind);
+}
+
+function syncBookmarks() {
+  document.querySelectorAll(".poster-save").forEach(button => {
+    const entry = button.cooperEntry;
+    if (!entry) return;
+    const active = isSaved(entry);
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute("aria-label", `${active ? "Remove" : "Add"} ${entry.title} ${active ? "from" : "to"} watchlist`);
+    button.textContent = active ? "✓" : "+";
+  });
+}
+
 function isSaved(entry) {
-  return saved.some((item) => item.title === entry.title && item.year === entry.year);
+  return saved.some((item) => sameTitle(item, entry));
 }
 
 function renderWatchlist() {
@@ -180,13 +204,16 @@ function renderWatchlist() {
   byId("empty-watchlist").hidden = saved.length > 0;
   const rows = saved.map((item) => {
     const row = document.createElement("li");
-    const catalogEntry = catalog.find((entry) => entry.title === item.title && entry.year === item.year);
+    const catalogEntry = catalog.find((entry) => sameTitle(entry, item));
     const art = catalogEntry ? createArtwork(catalogEntry, "saved-art") : null;
     const copy = document.createElement("div");
     copy.className = "saved-copy";
     const label = document.createElement("span");
     label.className = "saved-title";
-    label.textContent = item.title;
+    const link = document.createElement("a");
+    link.href = filmRoute(catalogEntry || item);
+    link.textContent = item.title;
+    label.append(link);
     const meta = document.createElement("span");
     meta.className = "saved-meta";
     meta.textContent = catalogEntry
@@ -209,9 +236,9 @@ function renderWatchlist() {
 
 function toggleSaved(entry) {
   if (isSaved(entry)) {
-    saved = saved.filter((item) => item.title !== entry.title || item.year !== entry.year);
+    saved = saved.filter((item) => !sameTitle(item, entry));
   } else {
-    saved.push({ title: entry.title, year: entry.year });
+    saved.push({ title: entry.title, year: entry.year ?? null, kind: entry.kind, ...(entry.id ? { id: entry.id, media_type: entry.media_type } : {}) });
   }
   try {
     localStorage.setItem(storageKey, JSON.stringify(saved));
@@ -219,6 +246,7 @@ function toggleSaved(entry) {
     showStatus("Watchlist changes will last until you close this page.", "error");
   }
   renderWatchlist();
+  syncBookmarks();
 }
 
 function catalogNeighbors(entry) {
@@ -230,14 +258,135 @@ function catalogNeighbors(entry) {
   }).sort((a, b) => b.shared - a.shared).filter(({ shared }) => shared > 0).slice(0, 3);
 }
 
+function filmRoute(entry) {
+  return entry.id && entry.media_type
+    ? `#film/tmdb/${entry.media_type}/${entry.id}`
+    : `#film/catalog/${encodeURIComponent(entry.title)}/${entry.year ?? "unknown"}/${entry.kind || "film"}`;
+}
+
 function openCatalogEntry(entry) {
-  lastRequest = null;
-  renderPick(entry);
-  location.hash = "#discover";
-  navigate();
-  const heading = byId("pick-title");
+  const route = filmRoute(entry);
+  if (location.hash === route) navigate();
+  else location.hash = route;
+}
+
+let detailSequence = 0;
+async function renderFilmDetail(parts) {
+  const sequence = ++detailSequence;
+  const content = byId("detail-content");
+  const relatedNode = byId("detail-related");
+  const constellation = byId("constellation");
+  constellation.hidden = true;
+  byId("discover").append(constellation);
+  content.replaceChildren();
+  relatedNode.replaceChildren();
+  let entry, artwork;
+  if (parts[1] === "catalog") {
+    let title;
+    try { title = decodeURIComponent(parts[2] || ""); } catch { title = ""; }
+    entry = catalog.find(item => item.title === title && String(item.year ?? "unknown") === parts[3] && item.kind === parts[4]);
+  } else if (parts[1] === "tmdb" && ["movie", "tv"].includes(parts[2]) && /^\d+$/.test(parts[3] || "")) {
+    artwork = { id: Number(parts[3]), media_type: parts[2], configured: true };
+    content.textContent = "Loading title details…";
+    const details = await getTmdbDetails(artwork);
+    if (sequence !== detailSequence || !location.hash.startsWith("#film/")) return;
+    if (details.found) {
+      entry = { title: details.title, year: details.date ? Number(details.date.slice(0, 4)) : null, kind: parts[2] === "tv" ? "series" : "film", ...artwork };
+    }
+  }
+  if (!entry) {
+    content.textContent = "This title could not be loaded. Try again or return to Browse.";
+    const retry = document.createElement("button");
+    retry.textContent = "Try again";
+    retry.onclick = () => { tmdbDetailsCache.clear(); renderFilmDetail(parts); };
+    content.append(" ", retry);
+    return;
+  }
+  const layout = document.createElement("div");
+  layout.className = "film-layout";
+  const poster = document.createElement("div");
+  poster.className = "detail-poster poster-frame";
+  poster.textContent = entry.title;
+  const info = document.createElement("div");
+  info.className = "film-info";
+  const heading = document.createElement("h1");
+  heading.textContent = entry.title;
   heading.tabIndex = -1;
-  heading.focus();
+  const meta = document.createElement("p");
+  meta.className = "film-meta";
+  meta.textContent = [entry.year || "Year unknown", entry.kind === "series" ? "TV series" : "Film"].join(" · ");
+  const save = document.createElement("button");
+  save.className = "primary";
+  const updateSave = () => {
+    save.textContent = isSaved(entry) ? "✓ In watchlist" : "+ Watchlist";
+    save.setAttribute("aria-pressed", String(isSaved(entry)));
+  };
+  updateSave();
+  save.onclick = () => { toggleSaved(entry); updateSave(); };
+  const facts = document.createElement("p");
+  facts.className = "film-meta";
+  const synopsis = document.createElement("p");
+  synopsis.className = "film-synopsis";
+  const credits = document.createElement("div");
+  credits.className = "film-credits";
+  info.append(heading, meta, facts, save, synopsis, credits);
+  layout.append(poster, info);
+  content.replaceChildren(layout);
+  const localRelated = catalogNeighbors(entry);
+  if (entry.reason) {
+    const editorial = document.createElement("section");
+    editorial.className = "detail-editorial";
+    const label = document.createElement("h2");
+    label.textContent = "Cooper’s notes";
+    const note = document.createElement("p");
+    note.textContent = entry.reason;
+    editorial.append(label, note);
+    info.append(editorial);
+  }
+  const resolved = artwork || await getTmdbData(entry);
+  if (sequence !== detailSequence || !location.hash.startsWith("#film/")) return;
+  const details = resolved?.id ? await getTmdbDetails(resolved) : {};
+  if (sequence !== detailSequence || !location.hash.startsWith("#film/")) return;
+  if (resolved?.poster || details.poster) {
+    const image = document.createElement("img");
+    image.src = resolved.poster || details.poster;
+    image.alt = `${entry.title} poster`;
+    image.decoding = "async";
+    image.onerror = () => { poster.textContent = entry.title; };
+    poster.replaceChildren(image);
+  }
+  const factsList = [];
+  if (details.creator) factsList.push(`${entry.kind === "series" ? "Created by" : "Directed by"} ${details.creator}`);
+  const minutes = details.runtime || entry.minutes;
+  if (minutes) factsList.push(`${minutes} min${entry.kind === "series" ? " per episode" : ""}`);
+  if (details.genres?.length) factsList.push(details.genres.join(", "));
+  facts.textContent = factsList.join(" · ");
+  synopsis.textContent = details.overview || resolved?.overview || "";
+  synopsis.hidden = !synopsis.textContent;
+  for (const [label, values] of [["Cast", details.cast], ["Crew", details.crew]]) {
+    if (!values?.length) continue;
+    const row = document.createElement("p");
+    row.textContent = `${label} · ${values.join(", ")}`;
+    credits.append(row);
+  }
+  if (localRelated.length) {
+    const title = document.createElement("h2");
+    title.textContent = "Related films and series";
+    const grid = document.createElement("div");
+    grid.className = "detail-related-grid";
+    grid.append(...localRelated.map(({ candidate }) => createPosterCard(candidate)));
+    const mapButton = document.createElement("button");
+    mapButton.type = "button";
+    mapButton.className = "back-link";
+    mapButton.textContent = "View film constellation";
+    mapButton.onclick = () => {
+      renderConstellation(entry, localRelated);
+      constellation.hidden = false;
+      byId("film-detail").append(constellation);
+      constellation.scrollIntoView({ block: "start" });
+    };
+    relatedNode.append(title, grid, mapButton);
+  }
 }
 
 function createPosterCard(entry, options = {}) {
@@ -261,6 +410,7 @@ function createPosterCard(entry, options = {}) {
     const save = document.createElement("button");
     save.type = "button";
     save.className = "poster-save";
+    save.cooperEntry = entry;
     save.setAttribute("aria-label", `${isSaved(entry) ? "Remove" : "Add"} ${entry.title} ${isSaved(entry) ? "from" : "to"} watchlist`);
     save.setAttribute("aria-pressed", String(isSaved(entry)));
     save.textContent = isSaved(entry) ? "✓" : "+";
@@ -283,7 +433,7 @@ function createPosterCard(entry, options = {}) {
 
 function renderHomeShelves() {
   const first = catalog.slice(0, 8);
-  const quiet = catalog.filter((entry) => entry.traits?.quiet).slice(0, 8);
+  const quiet = catalog.filter((entry) => entry.traits?.quiet && !first.includes(entry)).slice(0, 8);
   byId("home-catalog").replaceChildren(...first.map((entry) => createPosterCard(entry)));
   byId("home-quiet").replaceChildren(...quiet.map((entry) => createPosterCard(entry)));
   byId("home-selection-title").textContent = first.length ? "From the Cooper collection" : "Films to explore";
@@ -329,10 +479,7 @@ function renderConstellation(entry, related = catalogNeighbors(entry)) {
     const meta = document.createElement("small");
     meta.textContent = `${candidate.year} · ${candidate.kind === "series" ? "Series" : "Film"} · shared catalog signals`;
     button.addEventListener("click", () => {
-      lastRequest = null;
-      renderPick(candidate);
-      byId("pick-title").tabIndex = -1;
-      byId("pick-title").focus();
+      openCatalogEntry(candidate);
     });
     item.append(button, meta);
     list.append(item);
@@ -353,6 +500,7 @@ function renderConstellation(entry, related = catalogNeighbors(entry)) {
 }
 
 function renderPick(entry, traits = []) {
+  byId("discover").append(byId("constellation"));
   pick = entry;
   hydrateArtwork(entry, byId("pick-art"), { backdrop: true });
   getTmdbData(entry).then((artwork) => {
@@ -394,21 +542,24 @@ function renderPick(entry, traits = []) {
     meta.textContent = `${candidate.year} · ${candidate.kind === "series" ? "Series" : "Film"}`;
     button.append(title, meta);
     button.addEventListener("click", () => {
-      lastRequest = null;
-      renderPick(candidate);
-      byId("pick-title").tabIndex = -1;
-      byId("pick-title").focus();
+      openCatalogEntry(candidate);
     });
     return button;
   }));
   renderConstellation(entry, related);
   byId("constellation").hidden = true;
+  byId("open-constellation").hidden = !related.length;
   feature.hidden = false;
   renderWatchlist();
 }
 
 function renderCatalog() {
-  const tiles = catalog.filter(entry => !browseFormat || entry.kind === browseFormat).map(entry => {
+  const entries = catalog.filter(entry => !browseFormat || entry.kind === browseFormat);
+  const sort = byId("browse-sort").value;
+  if (sort === "title") entries.sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === "newest") entries.sort((a, b) => b.year - a.year);
+  if (sort === "oldest") entries.sort((a, b) => a.year - b.year);
+  const tiles = entries.map(entry => {
     const tile = document.createElement("li");
     tile.append(createPosterCard(entry));
     return tile;
@@ -447,16 +598,44 @@ function renderCollections() {
       item.append(button);
       list.append(item);
     });
-    card.append(createArtwork(entries[0], "collection-art"), indexLabel, heading, description, list);
+    const artwork = document.createElement("div");
+    artwork.className = "collection-composition";
+    entries.slice(0, 3).forEach(entry => artwork.append(createArtwork(entry, "collection-poster")));
+    card.append(artwork, indexLabel, heading, description, list);
     grid.append(card);
   });
 }
 
 function renderExplore() {
   const grid = byId("explore-grid");
-  const entries = catalog.filter((entry) => !exploreTrait || entry.traits?.[exploreTrait]);
-  grid.replaceChildren(...entries.map((entry) => createPosterCard(entry, { className: "explore-card", reason: true })));
-  byId("explore-count").textContent = `${entries.length} ${entries.length === 1 ? "title" : "titles"}`;
+  const groups = [
+    ["quiet", "Quiet observation", "Stories that make room for stillness."],
+    ["city", "Through the city", "Urban spaces and the lives moving through them."],
+    ["connection", "Human connections", "Friendships and relationships at the centre."],
+    ["journey", "On the road", "Stories shaped by movement and place."],
+    ["mystery", "Unanswered questions", "Mysteries and the search for an answer."]
+  ];
+  const shown = new Set();
+  const sections = [];
+  for (const [trait, title, description] of groups) {
+    if (exploreTrait && exploreTrait !== trait) continue;
+    const entries = catalog.filter(entry => entry.traits?.[trait] && (exploreTrait || !shown.has(entry)));
+    if (!entries.length) continue;
+    entries.forEach(entry => shown.add(entry));
+    const section = document.createElement("section");
+    section.className = "explore-group";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const note = document.createElement("p");
+    note.textContent = description;
+    const rail = document.createElement("div");
+    rail.className = "poster-rail";
+    rail.append(...entries.map(entry => createPosterCard(entry)));
+    section.append(heading, note, rail);
+    sections.push(section);
+  }
+  grid.replaceChildren(...sections);
+  byId("explore-count").textContent = `${shown.size} titles across ${sections.length} ${sections.length === 1 ? "theme" : "themes"}`;
 }
 
 async function recommend(request, initial = false) {
@@ -464,6 +643,12 @@ async function recommend(request, initial = false) {
   busy = true;
   const processing = [form.querySelector("button"), byId("calmer"), byId("another")];
   for (const button of processing) button.disabled = true;
+  if (!initial) {
+    feature.hidden = true;
+    byId("constellation").hidden = true;
+    feature.classList.add("is-loading");
+    feature.hidden = false;
+  }
   showStatus(initial ? "" : "Finding a pick…");
   try {
     const response = await fetch("/api/recommend", {
@@ -479,17 +664,18 @@ async function recommend(request, initial = false) {
     }
     if (!response.ok) throw new Error(result.error ?? "Cooper couldn’t read that request.");
     if (!result.pick) {
-      showStatus(feature.hidden
-        ? "No match in the pilot catalog. Try a different mood or runtime."
-        : "No matching pick for that request. The previous pick is below.");
+      feature.hidden = true;
+      showStatus("No matching pick. Try a different mood or runtime.");
       return;
     }
     lastRequest = request;
     renderPick(result.pick, result.matches);
     showStatus(initial ? "" : `Cooper picked ${result.pick.title}.`, "success");
   } catch (error) {
+    feature.hidden = true;
     showStatus(error instanceof Error ? error.message : "Cooper couldn’t load a pick.", "error");
   } finally {
+    feature.classList.remove("is-loading");
     busy = false;
     for (const button of processing) button.disabled = false;
   }
@@ -512,15 +698,24 @@ document.querySelectorAll("[data-query]").forEach((button) => {
 });
 
 function navigate() {
-  const section = ["#browse", "#watchlist", "#collections", "#explore"].includes(location.hash) ? location.hash.slice(1) : "discover";
+  const film = location.hash.startsWith("#film/");
+  const section = film ? "film-detail" : ["#browse", "#watchlist", "#collections", "#explore"].includes(location.hash) ? location.hash.slice(1) : "discover";
   document.querySelector("main").dataset.view = section;
-  for (const id of ["discover", "browse", "explore", "collections", "watchlist"]) {
+  for (const id of ["discover", "browse", "explore", "collections", "watchlist", "film-detail"]) {
     byId(id).hidden = id !== section;
+    if (id === "film-detail") continue;
     if (id === section) byId(id + "-link").setAttribute("aria-current", "page");
     else byId(id + "-link").removeAttribute("aria-current");
   }
+  if (film) renderFilmDetail(location.hash.slice(1).split("/"));
+  else {
+    detailSequence++;
+    byId("discover").append(byId("constellation"));
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
+byId("browse-sort").addEventListener("change", renderCatalog);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   recommend(readBrief());
@@ -565,19 +760,14 @@ async function searchTmdb(query) {
   const result = await fetch(`/api/tmdb/search?${params}`)
     .then(async (response) => response.ok ? response.json() : { results: [], error: true })
     .catch(() => ({ results: [], error: true }));
-  tmdbSearchCache.set(key, result);
+  if (!result.error && result.configured !== false) tmdbSearchCache.set(key, result);
   return result;
 }
 
 function openSearchEntry(entry) {
   rememberSearch(globalSearchInput.value);
   searchDialog.close();
-  lastRequest = null;
-  renderPick(entry);
-  location.hash = "#discover";
-  navigate();
-  byId("pick-title").tabIndex = -1;
-  byId("pick-title").focus();
+  openCatalogEntry(entry);
 }
 
 function appendSearchLabel(text) {
@@ -612,7 +802,9 @@ function appendSearchResult(entry, remote = false) {
     if (!remote) return openSearchEntry(entry);
     openSearchEntry({
       title: entry.title,
-      year: entry.year || 2000,
+      year: entry.year ?? null,
+      id: entry.id,
+      media_type: entry.media_type,
       kind: entry.kind,
       minutes: null,
       overview: entry.overview,
@@ -691,6 +883,13 @@ async function renderSearchResults(query = "") {
     appendSearchLabel("From TMDB");
     remoteResults.forEach((entry) => appendSearchResult(entry, true));
   }
+  if (remote.error) {
+    const retry = document.createElement("button");
+    retry.className = "search-retry";
+    retry.textContent = "Retry TMDB search";
+    retry.onclick = () => renderSearchResults(normalized);
+    globalSearchResults.append(retry);
+  }
   if ((remote.error || remote.configured === false) && localResults.length) {
     const note = document.createElement("p");
     note.className = "search-empty";
@@ -754,4 +953,3 @@ renderExplore();
 renderCollections();
 renderHomeShelves();
 navigate();
-
